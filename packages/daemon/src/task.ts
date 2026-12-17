@@ -112,7 +112,7 @@ function steps(ctx: Context): Record<Step, () => Promise<unknown>> {
       if (verdict.status !== "failed") return verdict;
       if (ledger.spent(night.id).tokens >= night.budgetTokens) return verdict;
 
-      ledger.event(night.id, "retry", `${task.id}: ${verdict.reason.split("\n")[0]}`);
+      ledger.event(night.id, "retry", `${task.id}: ${verdict.reason.replace(/\s+/g, " ").slice(0, 300)}`);
       // Recorded as its own sub-step, so a kill after the retry's Tirion run does not pay for it twice.
       const retry = await ledger.once(night.id, task.id, "retry", () =>
         work(`${task.prompt}\n\nA previous attempt is in the working tree and did not pass verification. Fix it.\n${verdict.reason}`),

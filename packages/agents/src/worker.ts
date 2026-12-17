@@ -24,6 +24,13 @@ export function tokensFromUsage(usage: unknown): number | null {
   return found ? total : null;
 }
 
+/** Tells Tirion how the tests are run, so it does not burn turns on a shell that cannot run them. */
+function withTestHint(config: Config, prompt: string): string {
+  if (!config.testCommand) return prompt;
+  const windows = process.platform === "win32" ? " On Windows, if PowerShell refuses to run npm scripts, use npm.cmd instead." : "";
+  return `${prompt}\n\nThe tests are run with: ${config.testCommand}${windows}`;
+}
+
 export async function runTirion(
   config: Config,
   options: { worktree: string; prompt: string; resultFile: string; pidFile: string },
@@ -36,7 +43,7 @@ export async function runTirion(
     command,
     [
       ...prefix,
-      "--prompt", options.prompt,
+      "--prompt", withTestHint(config, options.prompt),
       "--format", "text",
       "--result-file", options.resultFile,
       "--cd", options.worktree,
@@ -59,7 +66,12 @@ export async function runTirion(
   }
   const reported = tokensFromUsage(report?.usage?.session);
   const summary = String(report?.final_text ?? result.stdout).trim();
-  const completed = result.code === 0 && (report?.outcome?.status ?? "completed") === "completed";
+  const status = report?.outcome?.status ?? "completed";
+  // Tirion calls a run "incomplete" when its own check fails, for example because its shell cannot run
+  // the test command. That says nothing about the code, and the Verifier runs the real tests next, so
+  // an incomplete run that did change things goes on to the Verifier instead of being redone.
+  const wentOnToWork = result.code === 1 && status === "incomplete" && report?.incomplete?.had_tool_successes === true;
+  const completed = (result.code === 0 && status === "completed") || wentOnToWork;
   return {
     ok: completed,
     summary: completed ? summary : `${summary}\n${result.stderr}`.trim().slice(-4000),

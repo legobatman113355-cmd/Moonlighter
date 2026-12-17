@@ -18,6 +18,9 @@ const file = process.argv[process.argv.indexOf("--result-file") + 1];
 if (mode === "report") fs.writeFileSync(file, JSON.stringify({ final_text: " done ", usage: { session: { input_tokens: 7, output_tokens: 3 } } }));
 if (mode === "incomplete") fs.writeFileSync(file, JSON.stringify({ final_text: "gave up", outcome: { status: "failed" } }));
 if (mode === "plain") console.log("hello");
+if (mode === "echo") fs.writeFileSync(file, JSON.stringify({ final_text: process.argv[process.argv.indexOf("--prompt") + 1] }));
+if (mode === "incomplete-after-work") { fs.writeFileSync(file, JSON.stringify({ final_text: "edited, but npm test failed", outcome: { status: "incomplete", reason: "recovery_exhausted" }, incomplete: { had_tool_successes: true } })); process.exit(1); }
+if (mode === "incomplete-no-work") { fs.writeFileSync(file, JSON.stringify({ final_text: "nothing", outcome: { status: "incomplete" }, incomplete: { had_tool_successes: false } })); process.exit(1); }
 if (mode === "fail") { console.error("boom"); process.exit(1); }
 `,
 );
@@ -49,6 +52,24 @@ describe("runTirion", () => {
     const result = await call("incomplete");
     expect(result.ok).toBe(false);
     expect(result.summary).toContain("gave up");
+  });
+
+  it("hands an incomplete run that changed things to the Verifier", async () => {
+    // Tirion's own check failed (its shell could not run the tests), which says nothing about the code.
+    expect(await call("incomplete-after-work")).toMatchObject({ ok: true, summary: "edited, but npm test failed" });
+  });
+
+  it("does not hand over an incomplete run that did nothing", async () => {
+    expect((await call("incomplete-no-work")).ok).toBe(false);
+  });
+
+  it("tells Tirion how the tests are run", async () => {
+    const withTests = { tirionCommand: [process.execPath, script, "echo"], taskTimeoutMinutes: 1, testCommand: "npm test" } as unknown as Config;
+    const result = await runTirion(withTests, {
+      worktree: root, prompt: "do it", resultFile: join(root, "echo.json"), pidFile: join(root, "e.pid"),
+    });
+    expect(result.summary).toContain("do it");
+    expect(result.summary).toContain("The tests are run with: npm test");
   });
 
   it("is not ok on a non-zero exit and keeps stderr", async () => {
