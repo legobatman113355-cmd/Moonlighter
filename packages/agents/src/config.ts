@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { parse } from "yaml";
 
 export interface Config {
@@ -25,7 +25,7 @@ export interface Config {
 
 function expandHome(value: string): string {
   if (value === "~") return homedir();
-  return value.startsWith("~/") || value.startsWith("~\\") ? homedir() + value.slice(1) : value;
+  return value.startsWith("~/") || value.startsWith("~\\") ? join(homedir(), value.slice(2)) : value;
 }
 
 function trimTrailingSlashes(value: string): string {
