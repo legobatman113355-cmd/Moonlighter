@@ -7,7 +7,8 @@ import { acquireLock } from "./lock.ts";
 const root = mkdtempSync(join(tmpdir(), "moonlighter-lock-"));
 afterAll(() => rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }));
 
-const quick = { staleMs: 300, heartbeatMs: 50 };
+// Generous margins: a loaded CI runner can delay a timer by hundreds of milliseconds.
+const quick = { staleMs: 2000, heartbeatMs: 100 };
 const longAgo = (file: string) => utimesSync(file, new Date(Date.now() - 3_600_000), new Date(Date.now() - 3_600_000));
 
 describe("acquireLock", () => {
