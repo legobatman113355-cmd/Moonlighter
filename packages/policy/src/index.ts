@@ -32,6 +32,7 @@ export interface Violation {
   detail: string;
 }
 
+/** Reads a policy YAML file, fills in defaults, and requires at least one allowed path glob. */
 export function loadPolicy(file: string): Policy {
   const raw = (parse(readFileSync(file, "utf8")) ?? {}) as Partial<Policy>;
   if (!Array.isArray(raw.allowed_paths) || raw.allowed_paths.length === 0) {
@@ -104,6 +105,7 @@ const CUSTOM_DETECTORS: Record<string, Detector> = {
   "package.json major version change": (c) => (/(^|\/)package\.json$/.test(c.path) ? majorBumps(c) : []),
 };
 
+/** Checks a set of file changes against the policy and returns every violation found. */
 export function checkChanges(policy: Policy, changes: FileChange[]): Violation[] {
   const out: Violation[] = [];
   const p = policy.presets;
