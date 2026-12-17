@@ -23,6 +23,17 @@ export interface Config {
   sonar: { url: string; projectKey: string | null; gateTimeoutMinutes: number };
 }
 
+function expandHome(value: string): string {
+  if (value === "~") return homedir();
+  return value.startsWith("~/") || value.startsWith("~\\") ? homedir() + value.slice(1) : value;
+}
+
+function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") end--;
+  return value.slice(0, end);
+}
+
 export function loadConfig(file: string): Config {
   const path = resolve(file);
   const root = dirname(path);
@@ -31,7 +42,7 @@ export function loadConfig(file: string): Config {
     if (typeof raw[key] !== "string" || raw[key] === "") throw new Error(`${path}: "${key}" is required`);
     return raw[key];
   };
-  const dir = (value: string) => resolve(root, value.replace(/^~(?=[/\\]|$)/, homedir()));
+  const dir = (value: string) => resolve(root, expandHome(value));
   return {
     repo: dir(need("repo")),
     baseBranch: raw.base_branch ?? "main",
@@ -46,7 +57,7 @@ export function loadConfig(file: string): Config {
     maxTasks: raw.max_tasks ?? 25,
     publish: raw.publish ?? false,
     sonar: {
-      url: (raw.sonar?.url ?? "https://sonarcloud.io").replace(/\/+$/, ""),
+      url: trimTrailingSlashes(raw.sonar?.url ?? "https://sonarcloud.io"),
       projectKey: raw.sonar?.project_key ?? null,
       gateTimeoutMinutes: raw.sonar?.gate_timeout_minutes ?? 15,
     },

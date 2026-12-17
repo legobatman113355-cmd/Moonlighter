@@ -1,5 +1,6 @@
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 export interface ExecResult {
   code: number;
@@ -19,7 +20,8 @@ export interface ExecOptions {
 
 export function killTree(pid: number): void {
   if (process.platform === "win32") {
-    spawnSync("taskkill", ["/pid", String(pid), "/T", "/F"], { stdio: "ignore" });
+    const taskkill = join(process.env.SystemRoot ?? "C:\\Windows", "System32", "taskkill.exe");
+    spawnSync(taskkill, ["/pid", String(pid), "/T", "/F"], { stdio: "ignore" });
     return;
   }
   try {

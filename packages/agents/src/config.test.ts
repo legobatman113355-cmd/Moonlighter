@@ -1,0 +1,63 @@
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { afterAll, describe, expect, it } from "vitest";
+import { loadConfig } from "./config.ts";
+
+const root = mkdtempSync(join(tmpdir(), "moonlighter-config-"));
+afterAll(() => rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }));
+
+let count = 0;
+function load(raw: Record<string, unknown> | string) {
+  const file = join(root, `c${count++}.yaml`);
+  writeFileSync(file, typeof raw === "string" ? raw : JSON.stringify(raw));
+  return loadConfig(file);
+}
+
+describe("loadConfig", () => {
+  it("fills in defaults", () => {
+    const config = load({ repo: "r", test_command: "npm test" });
+    expect(config).toMatchObject({
+      repo: resolve(root, "r"),
+      baseBranch: "main",
+      stateDir: resolve(homedir(), ".moonlighter"),
+      runsDir: resolve(root, "runs"),
+      guardrailsFile: resolve(root, "guardrails.yaml"),
+      setupCommand: null,
+      testCommand: "npm test",
+      tirionCommand: ["tirion"],
+      taskTimeoutMinutes: 30,
+      budgetTokens: 2_000_000,
+      maxTasks: 25,
+      publish: false,
+      sonar: { url: "https://sonarcloud.io", projectKey: null, gateTimeoutMinutes: 15 },
+    });
+  });
+
+  it("reads every override", () => {
+    const config = load({
+      repo: "r", test_command: "t", base_branch: "dev", setup_command: "s", tirion_command: ["a", "b"],
+      task_timeout_minutes: 5, budget_tokens: 9, max_tasks: 2, publish: true,
+      sonar: { url: "https://sonar.example///", project_key: "k", gate_timeout_minutes: 3 },
+    });
+    expect(config).toMatchObject({
+      baseBranch: "dev", setupCommand: "s", tirionCommand: ["a", "b"], taskTimeoutMinutes: 5,
+      budgetTokens: 9, maxTasks: 2, publish: true,
+      sonar: { url: "https://sonar.example", projectKey: "k", gateTimeoutMinutes: 3 },
+    });
+  });
+
+  it("expands a leading ~ only", () => {
+    expect(load({ repo: "~", test_command: "t" }).repo).toBe(resolve(homedir()));
+    expect(load({ repo: "~/x", test_command: "t" }).repo).toBe(resolve(homedir(), "x"));
+    expect(load({ repo: "~\\y", test_command: "t" }).repo).toBe(resolve(homedir(), "y"));
+    expect(load({ repo: "~other", test_command: "t" }).repo).toBe(resolve(root, "~other"));
+    expect(load({ repo: "a/~", test_command: "t" }).repo).toBe(resolve(root, "a/~"));
+  });
+
+  it("requires repo and test_command", () => {
+    expect(() => load({ test_command: "t" })).toThrow('"repo" is required');
+    expect(() => load({ repo: "r", test_command: "" })).toThrow('"test_command" is required');
+    expect(() => load("")).toThrow("is required");
+  });
+});

@@ -63,5 +63,10 @@ export function planTasks(issues: SonarIssue[], coverage: FileCoverage[], maxTas
 }
 
 function slug(path: string): string {
-  return path.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(-60);
+  const dashed = path.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  let start = 0;
+  let end = dashed.length;
+  while (start < end && dashed[start] === "-") start++;
+  while (end > start && dashed[end - 1] === "-") end--;
+  return dashed.slice(start, end).slice(-60);
 }

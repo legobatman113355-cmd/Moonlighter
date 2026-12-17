@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomInt } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { nextTask } from "@moonlighter/budget";
@@ -41,7 +41,7 @@ export function reportDir(config: Config, night: Night): string {
 
 export async function runNight(config: Config, options: NightOptions): Promise<"finished" | "tripwire"> {
   const policy = loadPolicy(config.guardrailsFile);
-  const release = acquireLock(join(config.stateDir, "daemon.lock"));
+  const release = await acquireLock(join(config.stateDir, "daemon.lock"));
   const ledger = new Ledger(ledgerPath(config));
   try {
     let night = ledger.activeNight();
@@ -63,7 +63,7 @@ export async function runNight(config: Config, options: NightOptions): Promise<"
 
     const alreadyPulled = ledger.events(id).some((e) => e.kind === "pull-the-plug");
     if (options.pullThePlugWithinMinutes && !alreadyPulled) {
-      const delay = Math.random() * options.pullThePlugWithinMinutes * 60_000;
+      const delay = randomInt(0, Math.max(1, Math.ceil(options.pullThePlugWithinMinutes * 60_000)));
       setTimeout(() => {
         log("daemon", "pull-the-plug test: killing this process now");
         ledger.event(id, "pull-the-plug", `daemon pid ${process.pid} sent itself SIGKILL`);
