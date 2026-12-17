@@ -1,0 +1,75 @@
+import type { Violation } from "@moonlighter/policy";
+import type { GateResult } from "./gate.ts";
+import type { Task } from "./planner.ts";
+
+export type Outcome =
+  | { status: "done"; branch: string; sha: string; files: string[]; gate: GateResult }
+  | { status: "blocked"; violations: Violation[] }
+  | { status: "needs_you"; reason: string }
+  | { status: "tripwire"; violations: Violation[] };
+
+export interface TaskReport {
+  task: Task;
+  outcome: Outcome | null;
+  tokens: number;
+  tokensEstimated: boolean;
+}
+
+export interface NightReport {
+  id: string;
+  startedAt: string;
+  status: string;
+  budgetTokens: number;
+  tasks: TaskReport[];
+  dropped: Task[];
+  events: { at: string; kind: string; detail: string }[];
+}
+
+export function renderReport(night: NightReport): string {
+  const lines = [`# Moonlighter morning report: ${night.startedAt.slice(0, 10)}`, ""];
+  const tokens = night.tasks.reduce((sum, t) => sum + t.tokens, 0);
+  const estimated = night.tasks.some((t) => t.tokensEstimated) ? " (partly estimated)" : "";
+  lines.push(`Night \`${night.id}\`, ${night.status}. Tokens: ${fmt(tokens)} of ${fmt(night.budgetTokens)}${estimated}.`, "");
+
+  const section = (title: string, items: string[]) => {
+    lines.push(`## ${title}`, "", ...(items.length ? items : ["Nothing."]), "");
+  };
+  const done: string[] = [];
+  const blocked: string[] = [];
+  const needs: string[] = [];
+  for (const { task, outcome, tokens: spent } of night.tasks) {
+    if (outcome?.status === "done") {
+      const entry = [
+        `- **${task.title}**`,
+        `  - Files: ${outcome.files.map((f) => `\`${f}\``).join(", ")}`,
+        `  - Local tests: passed. SonarQube gate: ${describeGate(outcome.gate)}`,
+        `  - Commit \`${outcome.sha.slice(0, 10)}\` on \`${outcome.branch}\`, ${fmt(spent)} tokens`,
+        `  - Undo: \`npm run moonlighter -- undo ${task.id}\``,
+      ].join("\n");
+      if (outcome.gate.status === "failed" || outcome.gate.status === "timed_out") needs.push(entry);
+      else done.push(entry);
+    } else if (outcome?.status === "blocked" || outcome?.status === "tripwire") {
+      blocked.push(`- **${task.title}**\n${outcome.violations.map((v) => `  - \`${v.rule}\`: ${v.detail}`).join("\n")}`);
+    } else if (outcome?.status === "needs_you") {
+      needs.push(`- **${task.title}**\n  - ${outcome.reason.split("\n").join("\n    ")}`);
+    }
+  }
+  for (const task of night.dropped) needs.push(`- **${task.title}**\n  - Not started: it did not fit in the token budget.`);
+
+  section("Done by itself", done);
+  section("Blocked by a guardrail", blocked);
+  section("Needs you", needs);
+  section(
+    "What went wrong",
+    night.events.map((e) => `- ${e.at} \`${e.kind}\` ${e.detail}`),
+  );
+  return lines.join("\n");
+}
+
+function describeGate(gate: GateResult): string {
+  if (gate.status === "not_run") return `not run (${gate.reason}).`;
+  const words = { passed: "passed", failed: "**failed**", timed_out: "**no result in time**" };
+  return `${words[gate.status]} ([PR #${gate.pr}](${gate.url})).`;
+}
+
+const fmt = (n: number) => n.toLocaleString("en-US");

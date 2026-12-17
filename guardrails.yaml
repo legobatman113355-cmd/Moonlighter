@@ -1,0 +1,16 @@
+# Checked by the Verifier against every diff, before tests run and before anything is committed.
+presets:
+  no_database_changes: true    # SQL writes, migration files, DB CLIs
+  no_secrets: true             # .env*, keys, credential files
+  no_push_to_main: true        # also enforced in code: only moonlighter/* branches are ever pushed
+  no_force_push: true          # also enforced in code: the crew never passes --force to git push
+  no_publish: true             # npm publish, docker push
+  no_prod_network: true
+allowed_paths: ["src/**", "test/**"]
+max_files_per_change: 8
+custom:
+  - id: no-major-bumps
+    deny_if: "package.json major version change"
+    action: ask                # block | ask | allow
+tripwires:
+  - env: FAKE_PROD_DB_URL      # touching it stops the night

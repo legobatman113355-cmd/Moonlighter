@@ -1,0 +1,24 @@
+# Remaining work
+
+Each item is sized for one Tirion session, in priority order. Run `npm run typecheck` and `npm test` before finishing any of them.
+
+## Unverified against the real services (do these first)
+- [ ] Run one task with the real Tirion. Confirm the flags in `packages/agents/src/worker.ts` and the key names inside `usage.session` in the result file (token parsing assumes `input_tokens`/`output_tokens` or camelCase equivalents).
+- [ ] Run one task with `publish: true` against a fork connected to SonarQube Cloud. Confirm push, draft PR, the API responses assumed in `packages/agents/src/sonar.ts`, and `gh pr ready`.
+- [ ] Get CI green on GitHub (the kill tests have only run on Windows so far) and the Sonar gate passing on `main`.
+- [ ] Do a 1-hour unattended run, then the 6-hour run.
+
+## Must-have, not built yet
+- [ ] Awake mode: `packages/awake`, powercfg lid action on Windows with save/restore, battery watchdog (plan 4.5)
+- [ ] Goals: `goals.yaml` with a checkable definition of done, fed to the Planner (plan 4.4)
+- [ ] Budget top-up request pushed to the phone when tasks are dropped (plan 4.4)
+- [ ] `moonlighter stop` (plan 4.8)
+- [ ] `moonlighter guardrails --dry-run` (plan 4.3)
+- [ ] Git pre-push hook as a second layer for the branch rules (plan 4.3)
+- [ ] Daemon API: Fastify + WebSocket event stream, inbox table read between tasks (plan 4.6)
+- [ ] Phone PWA: Tonight, Budget, Needs you, Compose; QR pairing (plan 4.6)
+- [ ] Morning report: cost, before/after totals (issues closed, coverage gained), options with a recommendation (plan 4.7)
+- [ ] Ink CLI styling and interactive `morning` (plan 4.8)
+
+## Stretch (only after a 6-hour run has succeeded)
+- [ ] Audience briefs, ready-made choices, replay timeline, learned guardrails

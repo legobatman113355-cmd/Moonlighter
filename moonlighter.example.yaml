@@ -1,0 +1,23 @@
+# Copy to moonlighter.yaml and edit.
+repo: ~/code/your-target-repo        # local clone of the repo to work on
+base_branch: main
+setup_command: npm ci                # run once in each task's fresh worktree (remove if not needed)
+test_command: npm test               # must exit 0 for a change to be kept
+
+tirion_command: ["tirion"]
+task_timeout_minutes: 30
+budget_tokens: 2000000
+max_tasks: 25
+
+# false: everything stays on your laptop as local branches.
+# true:  push moonlighter/* branches, open draft PRs, mark them ready only if the Sonar gate passes.
+publish: false
+
+sonar:
+  url: https://sonarcloud.io
+  project_key: your-org_your-project
+  gate_timeout_minutes: 15
+
+guardrails: guardrails.yaml
+runs_dir: runs
+state_dir: ~/.moonlighter            # ledger, checkpoints, worktrees

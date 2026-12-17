@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+.env
+.env.*
+!.env.example
+moonlighter.yaml
+.omega/
+*.db
+*.db-wal
+*.db-shm

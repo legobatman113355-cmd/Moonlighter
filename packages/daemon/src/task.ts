@@ -1,0 +1,230 @@
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import {
+  AgentWorkflowRunner,
+  OmegaRuntime,
+  ProviderRegistry,
+  ToolRegistry,
+  defineWorkflow,
+  inputStep,
+  outputStep,
+  tool,
+  toolStep,
+  type AgentWorkflowCheckpoint,
+} from "@future-agi/omega-core";
+import {
+  freshWorktree,
+  git,
+  killOrphan,
+  resetWorktree,
+  run,
+  runTirion,
+  snapshot,
+  sonarGate,
+  untrustedEnv,
+  verify,
+  type Config,
+  type GateResult,
+  type Outcome,
+  type Task,
+  type Verdict,
+} from "@moonlighter/agents";
+import type { Policy } from "@moonlighter/policy";
+import type { Ledger, Night } from "./ledger.ts";
+import type { Log } from "./log.ts";
+
+export const STEPS = ["plan", "worktree", "tirion", "verify", "commit", "gate", "record"] as const;
+type Step = (typeof STEPS)[number];
+
+const AGENT: Record<Step, string> = {
+  plan: "planner", worktree: "worker", tirion: "worker", verify: "verifier",
+  commit: "verifier", gate: "verifier", record: "reporter",
+};
+
+interface Plan { base: string; branch: string }
+interface Work { ok: boolean; summary: string; tree: string }
+type Commit = { sha: string } | null;
+
+interface Context {
+  config: Config;
+  policy: Policy;
+  ledger: Ledger;
+  log: Log;
+  night: Night;
+  task: Task;
+}
+
+function steps(ctx: Context): Record<Step, () => Promise<unknown>> {
+  const { config, ledger, night, task } = ctx;
+  const worktree = join(config.stateDir, "work", night.id, task.id);
+  const pidFile = `${worktree}.pid`;
+  const get = <T>(step: Step): T => {
+    const value = ledger.step<T>(night.id, task.id, step);
+    if (value === undefined) throw new Error(`step "${step}" has no recorded result`);
+    return value;
+  };
+
+  const work = async (prompt: string): Promise<Work> => {
+    const result = await runTirion(config, { worktree, prompt, pidFile, resultFile: `${worktree}.result.json` });
+    ledger.addSpend(night.id, task.id, result.tokens, result.tokensEstimated);
+    const { tree } = await snapshot(worktree, get<Plan>("plan").base);
+    return { ok: result.ok, summary: result.summary, tree };
+  };
+
+  const check = async (attempt: Work): Promise<Verdict> => {
+    if (!attempt.ok) return { status: "failed", reason: `Tirion did not complete:\n${attempt.summary}` };
+    // Start from exactly what the worker produced, even if a killed test run left files behind.
+    await git(worktree, "read-tree", "--reset", "-u", attempt.tree);
+    await git(worktree, "clean", "-fd");
+    return verify(config, ctx.policy, worktree, get<Plan>("plan").base, pidFile);
+  };
+
+  return {
+    plan: async (): Promise<Plan> => ({
+      base: (await git(config.repo, "rev-parse", `${config.baseBranch}^{commit}`)).trim(),
+      branch: `moonlighter/${night.id}/${task.id}`,
+    }),
+
+    worktree: async () => {
+      killOrphan(pidFile);
+      mkdirSync(dirname(worktree), { recursive: true });
+      await freshWorktree(config.repo, worktree, get<Plan>("plan").base);
+      if (config.setupCommand) {
+        const setup = await run(config.setupCommand, [], {
+          cwd: worktree, env: untrustedEnv(), shell: true, pidFile,
+          timeoutMs: config.taskTimeoutMinutes * 60_000,
+        });
+        if (setup.code !== 0) throw new Error(`setup_command failed:\n${(setup.stdout + setup.stderr).slice(-2000)}`);
+      }
+      return { dir: worktree };
+    },
+
+    tirion: async () => {
+      killOrphan(pidFile);
+      await resetWorktree(worktree, get<Plan>("plan").base);
+      return work(task.prompt);
+    },
+
+    verify: async (): Promise<Verdict> => {
+      killOrphan(pidFile);
+      const first = get<Work>("tirion");
+      const verdict = await check(first);
+      if (verdict.status !== "failed") return verdict;
+      if (ledger.spent(night.id).tokens >= night.budgetTokens) return verdict;
+
+      ledger.event(night.id, "retry", `${task.id}: ${verdict.reason.split("\n")[0]}`);
+      // Recorded as its own sub-step, so a kill after the retry's Tirion run does not pay for it twice.
+      const retry = await ledger.once(night.id, task.id, "retry", () =>
+        work(`${task.prompt}\n\nA previous attempt is in the working tree and did not pass verification. Fix it.\n${verdict.reason}`),
+      );
+      return check(retry);
+    },
+
+    commit: async (): Promise<Commit> => {
+      const verdict = get<Verdict>("verify");
+      if (verdict.status !== "pass") return null;
+      const message = `${task.title}\n\nMoonlighter-Night: ${night.id}\nMoonlighter-Task: ${task.id}`;
+      const sha = (await git(config.repo, "commit-tree", verdict.tree, "-p", get<Plan>("plan").base, "-m", message)).trim();
+      await git(config.repo, "update-ref", `refs/heads/${get<Plan>("plan").branch}`, sha);
+      return { sha };
+    },
+
+    gate: async (): Promise<GateResult> => {
+      const commit = get<Commit>("commit");
+      if (!commit) return { status: "not_run", reason: "no commit was made" };
+      return sonarGate(config, { title: task.title, branch: get<Plan>("plan").branch, sha: commit.sha });
+    },
+
+    record: async (): Promise<Outcome> => {
+      const verdict = get<Verdict>("verify");
+      const commit = get<Commit>("commit");
+      await removeWorktree(config, worktree);
+      if (verdict.status === "pass" && commit) {
+        return { status: "done", branch: get<Plan>("plan").branch, sha: commit.sha, files: verdict.files, gate: get<GateResult>("gate") };
+      }
+      if (verdict.status === "failed") return { status: "needs_you", reason: verdict.reason };
+      if (verdict.status === "pass") throw new Error("verification passed but no commit was recorded");
+      if (verdict.status === "needs_you") {
+        return { status: "needs_you", reason: verdict.violations.map((v) => `${v.rule}: ${v.detail}`).join("\n") };
+      }
+      return { status: verdict.status, violations: verdict.violations };
+    },
+  };
+}
+
+async function removeWorktree(config: Config, dir: string): Promise<void> {
+  if (!existsSync(dir)) return;
+  try {
+    await git(config.repo, "worktree", "remove", "--force", dir);
+  } catch {
+    // Windows can hold files open briefly. Leftovers are harmless and pruned later.
+  }
+  rmSync(`${dir}.result.json`, { force: true });
+}
+
+/** Runs one task as an Omega workflow, resuming from its checkpoint if a previous process died. */
+export async function runTask(ctx: Context): Promise<Outcome> {
+  const { config, ledger, log, night, task } = ctx;
+  const actions = steps(ctx);
+
+  const tools = new ToolRegistry();
+  for (const [index, name] of STEPS.entries()) {
+    tools.register(
+      tool({
+        name,
+        description: `Moonlighter step: ${name}`,
+        inputSchema: {},
+        execute: async () => {
+          log(AGENT[name], `${task.id}: step ${index + 1} of ${STEPS.length}, ${name}`);
+          return (await ledger.once(night.id, task.id, name, actions[name])) as any;
+        },
+      }),
+    );
+  }
+
+  const workflow = defineWorkflow({
+    id: "moonlighter-task",
+    name: "Moonlighter task",
+    steps: [
+      inputStep(),
+      ...STEPS.map((name) => toolStep(name, name, { arguments: {} })),
+      outputStep("final", { inputFrom: "nodes.record.content" }),
+    ],
+  }).workflow;
+
+  const checkpointFile = join(config.stateDir, "checkpoints", night.id, `${task.id}.json`);
+  mkdirSync(dirname(checkpointFile), { recursive: true });
+  const runner = new AgentWorkflowRunner({
+    runtime: new OmegaRuntime({ tools, providers: new ProviderRegistry() }),
+    agents: [],
+    onEvent: (event) => {
+      if (event.kind !== "workflow.checkpointed") return;
+      writeFileSync(`${checkpointFile}.tmp`, JSON.stringify(event.checkpoint));
+      renameSync(`${checkpointFile}.tmp`, checkpointFile);
+    },
+  });
+
+  const done = ledger.completedSteps(night.id, task.id).filter((s) => (STEPS as readonly string[]).includes(s));
+  if (done.length > 0) {
+    const message = `${task.id}: resumed at step ${Math.min(done.length + 1, STEPS.length)} of ${STEPS.length}; skipping ${done.join(", ")}`;
+    log("daemon", message);
+    ledger.event(night.id, "resume", message);
+  }
+
+  let result;
+  if (existsSync(checkpointFile)) {
+    const checkpoint = JSON.parse(readFileSync(checkpointFile, "utf8")) as AgentWorkflowCheckpoint;
+    result = await runner.resume(workflow, { input: { task: task.id } }, { checkpoint });
+  } else {
+    result = await runner.run(workflow, { input: { task: task.id } });
+  }
+
+  const recorded = ledger.step<Outcome>(night.id, task.id, "record");
+  if (recorded) return recorded;
+
+  // A step threw (git, gh, a missing binary). Close the task out instead of retrying it all night.
+  const reason = `Stopped by an error: ${JSON.stringify((result.output as any)?.error ?? result.status)}`;
+  log("daemon", `${task.id}: ${reason}`);
+  ledger.event(night.id, "error", `${task.id}: ${reason}`);
+  return ledger.once(night.id, task.id, "record", async (): Promise<Outcome> => ({ status: "needs_you", reason }));
+}

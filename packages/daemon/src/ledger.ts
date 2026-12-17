@@ -1,0 +1,135 @@
+import { createHash } from "node:crypto";
+import { mkdirSync } from "node:fs";
+import { dirname } from "node:path";
+import Database from "better-sqlite3";
+import type { NightReport, Outcome, Task, TaskReport } from "@moonlighter/agents";
+import { killPoint } from "./chaos.ts";
+
+export interface Night {
+  id: string;
+  startedAt: string;
+  budgetTokens: number;
+  tasks: Task[];
+}
+
+/** Append-mostly record of the night. Every write is committed before the call returns. */
+export class Ledger {
+  private readonly db: Database.Database;
+
+  constructor(file: string) {
+    mkdirSync(dirname(file), { recursive: true });
+    this.db = new Database(file);
+    this.db.pragma("journal_mode = WAL");
+    this.db.pragma("synchronous = FULL");
+    this.db.exec(`
+      CREATE TABLE IF NOT EXISTS nights (
+        id TEXT PRIMARY KEY, started_at TEXT NOT NULL, status TEXT NOT NULL,
+        budget INTEGER NOT NULL, tasks TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS steps (
+        night TEXT NOT NULL, task TEXT NOT NULL, step TEXT NOT NULL,
+        output TEXT NOT NULL, hash TEXT NOT NULL, at TEXT NOT NULL,
+        PRIMARY KEY (night, task, step));
+      CREATE TABLE IF NOT EXISTS spend (
+        night TEXT NOT NULL, task TEXT NOT NULL, tokens INTEGER NOT NULL, estimated INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS events (
+        night TEXT NOT NULL, at TEXT NOT NULL, kind TEXT NOT NULL, detail TEXT NOT NULL);
+    `);
+  }
+
+  close(): void {
+    this.db.close();
+  }
+
+  activeNight(): Night | null {
+    const row: any = this.db.prepare("SELECT * FROM nights WHERE status = 'running'").get();
+    return row ? toNight(row) : null;
+  }
+
+  latestNight(): (Night & { status: string }) | null {
+    const row: any = this.db.prepare("SELECT * FROM nights ORDER BY started_at DESC LIMIT 1").get();
+    return row ? { ...toNight(row), status: row.status } : null;
+  }
+
+  createNight(night: Night): void {
+    this.db
+      .prepare("INSERT INTO nights VALUES (?, ?, 'running', ?, ?)")
+      .run(night.id, night.startedAt, night.budgetTokens, JSON.stringify(night.tasks));
+  }
+
+  setNightStatus(id: string, status: "finished" | "tripwire"): void {
+    this.db.prepare("UPDATE nights SET status = ? WHERE id = ?").run(status, id);
+  }
+
+  step<T>(night: string, task: string, step: string): T | undefined {
+    const row: any = this.db
+      .prepare("SELECT output FROM steps WHERE night = ? AND task = ? AND step = ?")
+      .get(night, task, step);
+    return row ? (JSON.parse(row.output) as T) : undefined;
+  }
+
+  completedSteps(night: string, task: string): string[] {
+    return this.db
+      .prepare("SELECT step FROM steps WHERE night = ? AND task = ? ORDER BY rowid")
+      .all(night, task)
+      .map((row: any) => row.step as string);
+  }
+
+  /**
+   * Runs `work` unless this step already has a recorded result, in which case that result is returned.
+   * This is what makes a kill between "the step finished" and "Omega saved its checkpoint" harmless.
+   */
+  async once<T>(night: string, task: string, step: string, work: () => Promise<T>): Promise<T> {
+    const recorded = this.step<T>(night, task, step);
+    if (recorded !== undefined) return recorded;
+    killPoint(step, "before");
+    this.event(night, "step.start", `${task} ${step}`);
+    const result = await work();
+    killPoint(step, "during");
+    const output = JSON.stringify(result);
+    this.db
+      .prepare("INSERT INTO steps VALUES (?, ?, ?, ?, ?, ?)")
+      .run(night, task, step, output, createHash("sha256").update(output).digest("hex"), new Date().toISOString());
+    killPoint(step, "after");
+    return result;
+  }
+
+  addSpend(night: string, task: string, tokens: number, estimated: boolean): void {
+    this.db.prepare("INSERT INTO spend VALUES (?, ?, ?, ?)").run(night, task, tokens, estimated ? 1 : 0);
+  }
+
+  spent(night: string, task?: string): { tokens: number; estimated: boolean } {
+    const row: any = this.db
+      .prepare(
+        `SELECT COALESCE(SUM(tokens), 0) AS tokens, COALESCE(MAX(estimated), 0) AS estimated
+         FROM spend WHERE night = @night AND (@task IS NULL OR task = @task)`,
+      )
+      .get({ night, task: task ?? null });
+    return { tokens: row.tokens, estimated: row.estimated === 1 };
+  }
+
+  event(night: string, kind: string, detail: string): void {
+    this.db.prepare("INSERT INTO events VALUES (?, ?, ?, ?)").run(night, new Date().toISOString(), kind, detail);
+  }
+
+  events(night: string): { at: string; kind: string; detail: string }[] {
+    return this.db.prepare("SELECT at, kind, detail FROM events WHERE night = ? ORDER BY rowid").all(night) as any;
+  }
+
+  report(night: Night, status: string): NightReport {
+    const tasks: TaskReport[] = [];
+    const dropped: Task[] = [];
+    for (const task of night.tasks) {
+      const outcome = this.step<Outcome>(night.id, task.id, "record") ?? null;
+      const started = outcome !== null || this.completedSteps(night.id, task.id).length > 0;
+      const spend = this.spent(night.id, task.id);
+      if (started) tasks.push({ task, outcome, tokens: spend.tokens, tokensEstimated: spend.estimated });
+      else if (status === "finished") dropped.push(task);
+    }
+    const notable = this.events(night.id).filter((e) => !["step.start", "night.start"].includes(e.kind));
+    return { id: night.id, startedAt: night.startedAt, status, budgetTokens: night.budgetTokens, tasks, dropped, events: notable };
+  }
+}
+
+function toNight(row: any): Night {
+  return { id: row.id, startedAt: row.started_at, budgetTokens: row.budget, tasks: JSON.parse(row.tasks) };
+}
