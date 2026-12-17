@@ -5,7 +5,7 @@ import { snapshot } from "./git.ts";
 
 export type Verdict =
   | { status: "pass"; tree: string; files: string[] }
-  | { status: "failed"; reason: string }
+  | { status: "failed"; reason: string; noChanges?: true }
   | { status: "blocked"; violations: Violation[] }
   | { status: "needs_you"; violations: Violation[] }
   | { status: "tripwire"; violations: Violation[] };
@@ -19,7 +19,7 @@ export async function verify(
   pidFile: string,
 ): Promise<Verdict> {
   const { tree, changes } = await snapshot(worktree, base);
-  if (changes.length === 0) return { status: "failed", reason: "The worker made no changes." };
+  if (changes.length === 0) return { status: "failed", reason: "The worker made no changes.", noChanges: true };
 
   const violations = checkChanges(policy, changes);
   const of = (action: Violation["action"]) => violations.filter((v) => v.action === action);

@@ -8,6 +8,17 @@ export interface WorkerResult {
   summary: string;
   tokens: number;
   tokensEstimated: boolean;
+  /** Tirion never got going (provider outage, lost connection): waiting and trying again is worthwhile. */
+  transient?: true;
+}
+
+const OUTAGE = /unavailable|server error|overloaded|rate.?limit|too many requests|connection (lost|reset|refused)|stream failed|temporar|try again|ECONN|ENOTFOUND/i;
+
+/** Exit 75 is Tirion's own "connection lost, safe to run again". Otherwise it must have done nothing at all. */
+export function isTransient(code: number, report: any, text: string): boolean {
+  if (code === 75) return true;
+  const didNothing = (report?.tools?.calls ?? 0) === 0;
+  return didNothing && OUTAGE.test(text);
 }
 
 /** Sums input and output token counts from Tirion's `usage.session`, whatever their exact key style. */
@@ -72,10 +83,13 @@ export async function runTirion(
   // an incomplete run that did change things goes on to the Verifier instead of being redone.
   const wentOnToWork = result.code === 1 && status === "incomplete" && report?.incomplete?.had_tool_successes === true;
   const completed = (result.code === 0 && status === "completed") || wentOnToWork;
+  const failure = `${summary}\n${result.stderr}`.trim().slice(-4000);
+  const transient = !completed && !result.timedOut && isTransient(result.code, report, failure);
   return {
     ok: completed,
-    summary: completed ? summary : `${summary}\n${result.stderr}`.trim().slice(-4000),
+    summary: completed ? summary : failure,
     tokens: reported ?? tokensFromChars(options.prompt.length + result.stdout.length + result.stderr.length),
     tokensEstimated: reported === null,
+    ...(transient ? { transient: true as const } : {}),
   };
 }

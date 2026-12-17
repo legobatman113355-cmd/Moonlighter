@@ -4,6 +4,8 @@ coverage/
 .env.*
 !.env.example
 moonlighter.yaml
+moonlighter.*.yaml
+!moonlighter.example.yaml
 .omega/
 *.db
 *.db-wal

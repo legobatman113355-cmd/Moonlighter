@@ -18,6 +18,9 @@ const file = process.argv[process.argv.indexOf("--result-file") + 1];
 if (mode === "report") fs.writeFileSync(file, JSON.stringify({ final_text: " done ", usage: { session: { input_tokens: 7, output_tokens: 3 } } }));
 if (mode === "incomplete") fs.writeFileSync(file, JSON.stringify({ final_text: "gave up", outcome: { status: "failed" } }));
 if (mode === "plain") console.log("hello");
+if (mode === "outage") { console.error("error: This Claude plan is unavailable. Try again."); process.exit(1); }
+if (mode === "lost") process.exit(75);
+if (mode === "outage-after-work") { fs.writeFileSync(file, JSON.stringify({ final_text: "x", outcome: { status: "failed" }, tools: { calls: 3 } })); console.error("server error"); process.exit(1); }
 if (mode === "echo") fs.writeFileSync(file, JSON.stringify({ final_text: process.argv[process.argv.indexOf("--prompt") + 1] }));
 if (mode === "incomplete-after-work") { fs.writeFileSync(file, JSON.stringify({ final_text: "edited, but npm test failed", outcome: { status: "incomplete", reason: "recovery_exhausted" }, incomplete: { had_tool_successes: true } })); process.exit(1); }
 if (mode === "incomplete-no-work") { fs.writeFileSync(file, JSON.stringify({ final_text: "nothing", outcome: { status: "incomplete" }, incomplete: { had_tool_successes: false } })); process.exit(1); }
@@ -70,6 +73,17 @@ describe("runTirion", () => {
     });
     expect(result.summary).toContain("do it");
     expect(result.summary).toContain("The tests are run with: npm test");
+  });
+
+  it("calls a failure before any work transient, so it can be waited out", async () => {
+    expect(await call("outage")).toMatchObject({ ok: false, transient: true });
+    expect(await call("lost")).toMatchObject({ ok: false, transient: true });
+  });
+
+  it("does not call a failure transient once Tirion has done work, or for an ordinary crash", async () => {
+    expect((await call("outage-after-work")).transient).toBeUndefined();
+    expect((await call("fail")).transient).toBeUndefined();
+    expect((await call("report")).transient).toBeUndefined();
   });
 
   it("is not ok on a non-zero exit and keeps stderr", async () => {

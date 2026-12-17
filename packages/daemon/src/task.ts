@@ -55,7 +55,7 @@ interface Context {
 }
 
 function steps(ctx: Context): Record<Step, () => Promise<unknown>> {
-  const { config, ledger, night, task } = ctx;
+  const { config, ledger, log, night, task } = ctx;
   const worktree = join(config.stateDir, "work", night.id, task.id);
   const pidFile = `${worktree}.pid`;
   const get = <T>(step: Step): T => {
@@ -65,8 +65,18 @@ function steps(ctx: Context): Record<Step, () => Promise<unknown>> {
   };
 
   const work = async (prompt: string): Promise<Work> => {
-    const result = await runTirion(config, { worktree, prompt, pidFile, resultFile: `${worktree}.result.json` });
-    ledger.addSpend(night.id, task.id, result.tokens, result.tokensEstimated);
+    let result;
+    for (let waits = 0; ; waits++) {
+      result = await runTirion(config, { worktree, prompt, pidFile, resultFile: `${worktree}.result.json` });
+      ledger.addSpend(night.id, task.id, result.tokens, result.tokensEstimated);
+      if (!result.transient || waits >= config.providerRetries) break;
+      // A provider outage says nothing about the task. Wait it out instead of giving up on the night's work.
+      const seconds = config.providerBackoffSeconds * (waits + 1);
+      const note = `${task.id}: Tirion's provider failed (${result.summary.replace(/\s+/g, " ").slice(-160)}); waiting ${seconds}s, try ${waits + 2} of ${config.providerRetries + 1}`;
+      log("worker", note);
+      ledger.event(night.id, "provider-wait", note);
+      await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+    }
     const { tree } = await snapshot(worktree, get<Plan>("plan").base);
     return { ok: result.ok, summary: result.summary, tree };
   };
@@ -110,6 +120,13 @@ function steps(ctx: Context): Record<Step, () => Promise<unknown>> {
       const first = get<Work>("tirion");
       const verdict = await check(first);
       if (verdict.status !== "failed") return verdict;
+      // If Tirion itself produced nothing, asking it to "fix its attempt" would only repeat the outage.
+      if (!first.ok) return verdict;
+      // Tirion finished normally and changed nothing: it decided there was nothing to do. Asking again
+      // would only cost tokens, so report its own explanation to a human instead.
+      if (verdict.noChanges) {
+        return { status: "failed", reason: `Tirion made no changes. It said: ${first.summary.replace(/\s+/g, " ").slice(0, 600)}` };
+      }
       if (ledger.spent(night.id).tokens >= night.budgetTokens) return verdict;
 
       ledger.event(night.id, "retry", `${task.id}: ${verdict.reason.replace(/\s+/g, " ").slice(0, 300)}`);

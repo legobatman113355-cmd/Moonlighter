@@ -28,6 +28,12 @@ const write = (file, text) => {
   fs.writeFileSync(path.join(dir, file), text);
 };
 if (mode === "crash") { console.error("boom"); process.exit(1); }
+if (mode.startsWith("outage")) {
+  const counter = dir + ".attempts";
+  const seen = fs.existsSync(counter) ? Number(fs.readFileSync(counter, "utf8")) : 0;
+  fs.writeFileSync(counter, String(seen + 1));
+  if (mode === "outage-forever" || seen < 2) { console.error("error: This Claude plan is unavailable. Check the provider and try again."); process.exit(1); }
+}
 if (mode === "outside") write("deploy.yml", "x");
 else if (mode === "tripwire") write("src/fix.js", "FAKE_PROD_DB_URL");
 else if (mode === "bump") write("package.json", JSON.stringify({ dependencies: { x: "^2.0.0" } }));
@@ -118,6 +124,21 @@ describe.concurrent("runTask outcomes", () => {
     expect(kinds).not.toContain("retry");
   });
 
+  it("waits out a provider outage and then finishes the task", async () => {
+    const r = await night("outage", { provider_backoff_seconds: 0 });
+    expect(r.outcome?.status).toBe("done");
+    expect(r.kinds.filter((k) => k === "provider-wait")).toHaveLength(2);
+    expect(r.kinds).not.toContain("retry");
+  });
+
+  it("gives up after the configured waits, without a pointless verification retry", async () => {
+    const r = await night("outage-forever", { provider_backoff_seconds: 0, provider_retries: 2 });
+    expect(r.outcome).toMatchObject({ status: "needs_you" });
+    expect(r.outcome && "reason" in r.outcome && r.outcome.reason).toContain("plan is unavailable");
+    expect(r.kinds.filter((k) => k === "provider-wait")).toHaveLength(2);
+    expect(r.kinds).not.toContain("retry");
+  });
+
   it("retries once when verification fails, then passes", async () => {
     const r = await night("flaky");
     expect(r.outcome?.status).toBe("done");
@@ -141,6 +162,8 @@ describe.concurrent("runTask outcomes", () => {
   it("needs you when Tirion makes no changes", async () => {
     const r = await night("noop");
     expect((r.outcome as { reason: string }).reason).toContain("no changes");
+    // It chose to do nothing, so asking it again would only cost tokens.
+    expect(r.kinds).not.toContain("retry");
   });
 
   it("needs you when Tirion itself fails", async () => {

@@ -27,6 +27,8 @@ describe("loadConfig", () => {
       testCommand: "npm test",
       tirionCommand: ["tirion"],
       taskTimeoutMinutes: 30,
+      providerRetries: 5,
+      providerBackoffSeconds: 60,
       budgetTokens: 2_000_000,
       maxTasks: 25,
       publish: false,

@@ -16,6 +16,10 @@ export interface Config {
   testCommand: string;
   tirionCommand: string[];
   taskTimeoutMinutes: number;
+  /** How many times a task waits out a provider outage before it is given up on. */
+  providerRetries: number;
+  /** The first wait; each further wait is one step longer (60s, 120s, 180s...). */
+  providerBackoffSeconds: number;
   budgetTokens: number;
   maxTasks: number;
   /** When false, nothing leaves the laptop: no push, no PR, no Sonar gate. */
@@ -53,6 +57,8 @@ export function loadConfig(file: string): Config {
     testCommand: need("test_command"),
     tirionCommand: raw.tirion_command ?? ["tirion"],
     taskTimeoutMinutes: raw.task_timeout_minutes ?? 30,
+    providerRetries: raw.provider_retries ?? 5,
+    providerBackoffSeconds: raw.provider_backoff_seconds ?? 60,
     budgetTokens: raw.budget_tokens ?? 2_000_000,
     maxTasks: raw.max_tasks ?? 25,
     publish: raw.publish ?? false,
