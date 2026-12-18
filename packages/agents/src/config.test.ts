@@ -23,6 +23,7 @@ describe("loadConfig", () => {
       stateDir: resolve(homedir(), ".moonlighter"),
       runsDir: resolve(root, "runs"),
       guardrailsFile: resolve(root, "guardrails.yaml"),
+      goalsFile: null,
       setupCommand: null,
       testCommand: "npm test",
       tirionCommand: ["tirion"],
@@ -32,6 +33,10 @@ describe("loadConfig", () => {
       budgetTokens: 2_000_000,
       maxTasks: 25,
       publish: false,
+      awake: true,
+      minBatteryPercent: 20,
+      topupWaitMinutes: 30,
+      maxTopupTokens: 1_000_000,
       sonar: { url: "https://sonarcloud.io", projectKey: null, gateTimeoutMinutes: 15 },
     });
   });
@@ -40,13 +45,21 @@ describe("loadConfig", () => {
     const config = load({
       repo: "r", test_command: "t", base_branch: "dev", setup_command: "s", tirion_command: ["a", "b"],
       task_timeout_minutes: 5, budget_tokens: 9, max_tasks: 2, publish: true,
+      awake: false, min_battery_percent: 35, topup_wait_minutes: 0, max_topup_tokens: 500, goals: "~/g.yaml",
       sonar: { url: "https://sonar.example///", project_key: "k", gate_timeout_minutes: 3 },
     });
     expect(config).toMatchObject({
       baseBranch: "dev", setupCommand: "s", tirionCommand: ["a", "b"], taskTimeoutMinutes: 5,
-      budgetTokens: 9, maxTasks: 2, publish: true,
+      budgetTokens: 9, maxTasks: 2, publish: true, awake: false, minBatteryPercent: 35,
+      topupWaitMinutes: 0, maxTopupTokens: 500,
+      goalsFile: resolve(homedir(), "g.yaml"),
       sonar: { url: "https://sonar.example", projectKey: "k", gateTimeoutMinutes: 3 },
     });
+  });
+
+  it("rejects negative or non-numeric top-up settings", () => {
+    expect(() => load({ repo: "r", test_command: "t", topup_wait_minutes: -1 })).toThrow('"topup_wait_minutes" must be a number');
+    expect(() => load({ repo: "r", test_command: "t", max_topup_tokens: "lots" })).toThrow('"max_topup_tokens" must be a number');
   });
 
   it("expands a leading ~ only", () => {

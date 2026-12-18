@@ -95,6 +95,30 @@ describe("Reporter", () => {
     expect(part("## Blocked", "## Needs")).toContain("no_secrets");
     expect(part("## Needs", "## What")).toContain("too-big");
     expect(md).toContain("partly estimated");
+    expect(md).not.toContain("## Goals");
+  });
+
+  it("shows a goals section with planned task counts", () => {
+    const md = renderReport({
+      id: "n2", startedAt: "2026-12-18T00:00:00Z", status: "finished", budgetTokens: 10, tasks: [], dropped: [], events: [],
+      goals: [
+        { title: "Cover it", met: false, detail: "2 files below 80%", planned: 2 },
+        { title: "One fix", met: false, detail: "1 open (max 0)", planned: 1 },
+        { title: "Clean", met: true, detail: "0 open (max 0)", planned: 0 },
+      ],
+    });
+    expect(md).toContain("## Goals");
+    expect(md).toContain("- [ ] Cover it — 2 files below 80% (planned: 2 tasks)");
+    expect(md).toContain("- [ ] One fix — 1 open (max 0) (planned: 1 task)");
+    expect(md).toContain("- [x] Clean — 0 open (max 0)\n");
+  });
+
+  it("shows the budget line only when the night was topped up", () => {
+    const base: NightReport = { id: "n3", startedAt: "2026-12-18T00:00:00Z", status: "finished", budgetTokens: 1500, tasks: [], dropped: [], events: [] };
+    expect(renderReport(base)).not.toContain("Budget:");
+    const md = renderReport({ ...base, toppedUpTokens: 500 });
+    expect(md).toContain("Budget: 1,500 tokens (original 1,000 + 500 topped up)");
+    expect(md).toContain("of 1,500");
   });
 });
 

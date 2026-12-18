@@ -15,13 +15,25 @@ export interface TaskReport {
   tokensEstimated: boolean;
 }
 
+export interface GoalReport {
+  title: string;
+  met: boolean;
+  detail: string;
+  /** How many tasks of this night serve the goal. */
+  planned: number;
+}
+
 export interface NightReport {
   id: string;
   startedAt: string;
   status: string;
+  /** The effective budget: the original plus any top-ups. */
   budgetTokens: number;
+  /** Tokens added by approved top-ups; absent when there were none. */
+  toppedUpTokens?: number;
   tasks: TaskReport[];
   dropped: Task[];
+  goals?: GoalReport[];
   events: { at: string; kind: string; detail: string }[];
 }
 
@@ -29,7 +41,21 @@ export function renderReport(night: NightReport): string {
   const lines = [`# Moonlighter morning report: ${night.startedAt.slice(0, 10)}`, ""];
   const tokens = night.tasks.reduce((sum, t) => sum + t.tokens, 0);
   const estimated = night.tasks.some((t) => t.tokensEstimated) ? " (partly estimated)" : "";
-  lines.push(`Night \`${night.id}\`, ${night.status}. Tokens: ${fmt(tokens)} of ${fmt(night.budgetTokens)}${estimated}.`, "");
+  lines.push(`Night \`${night.id}\`, ${night.status}. Tokens: ${fmt(tokens)} of ${fmt(night.budgetTokens)}${estimated}.`);
+  if (night.toppedUpTokens) {
+    const original = night.budgetTokens - night.toppedUpTokens;
+    lines.push(`Budget: ${fmt(night.budgetTokens)} tokens (original ${fmt(original)} + ${fmt(night.toppedUpTokens)} topped up)`);
+  }
+  lines.push("");
+
+  if (night.goals?.length) {
+    lines.push(
+      "## Goals",
+      "",
+      ...night.goals.map((g) => `- [${g.met ? "x" : " "}] ${g.title} — ${g.detail}${g.planned > 0 ? ` (planned: ${g.planned} task${g.planned === 1 ? "" : "s"})` : ""}`),
+      "",
+    );
+  }
 
   const section = (title: string, items: string[]) => {
     lines.push(`## ${title}`, "", ...(items.length ? items : ["Nothing."]), "");

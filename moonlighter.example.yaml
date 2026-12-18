@@ -8,6 +8,13 @@ tirion_command: ["tirion"]
 task_timeout_minutes: 30
 budget_tokens: 2000000
 max_tasks: 25
+topup_wait_minutes: 30               # when tasks do not fit the budget, wait this long for `moonlighter topup <tokens>` (0 = never ask)
+max_topup_tokens: 1000000            # most extra tokens one night accepts in total, however many top-ups arrive
+
+# Awake mode: keep the machine awake with the lid closed while a night runs, and put the
+# settings back afterwards. On battery below the limit, no new task is started until power is back.
+awake: true
+min_battery_percent: 20
 
 # false: everything stays on your laptop as local branches.
 # true:  push moonlighter/* branches, open draft PRs, mark them ready only if the Sonar gate passes.
@@ -19,5 +26,7 @@ sonar:
   gate_timeout_minutes: 15
 
 guardrails: guardrails.yaml
+# Goals the night works toward (coverage targets, issue limits); their tasks are planned first.
+# goals: goals.yaml
 runs_dir: runs
 state_dir: ~/.moonlighter            # ledger, checkpoints, worktrees

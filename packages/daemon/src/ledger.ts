@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import Database from "better-sqlite3";
-import type { NightReport, Outcome, Task, TaskReport } from "@moonlighter/agents";
+import type { GoalReport, NightReport, Outcome, Task, TaskReport } from "@moonlighter/agents";
 import { killPoint } from "./chaos.ts";
 
 export interface Night {
@@ -115,6 +115,22 @@ export class Ledger {
     return this.db.prepare("SELECT at, kind, detail FROM events WHERE night = ? ORDER BY rowid").all(night) as any;
   }
 
+  /** The night's effective budget: the original plus every approved top-up. */
+  budget(night: string): number {
+    const row: any = this.db.prepare("SELECT budget FROM nights WHERE id = ?").get(night);
+    let total: number = row?.budget ?? 0;
+    for (const event of this.events(night)) {
+      if (event.kind !== "topup") continue;
+      try {
+        const tokens = JSON.parse(event.detail).tokens;
+        if (Number.isInteger(tokens) && tokens > 0) total += tokens;
+      } catch {
+        // A malformed detail adds nothing.
+      }
+    }
+    return total;
+  }
+
   report(night: Night, status: string): NightReport {
     const tasks: TaskReport[] = [];
     const dropped: Task[] = [];
@@ -125,8 +141,20 @@ export class Ledger {
       if (started) tasks.push({ task, outcome, tokens: spend.tokens, tokensEstimated: spend.estimated });
       else if (status === "finished") dropped.push(task);
     }
-    const notable = this.events(night.id).filter((e) => !["step.start", "night.start"].includes(e.kind));
-    return { id: night.id, startedAt: night.startedAt, status, budgetTokens: night.budgetTokens, tasks, dropped, events: notable };
+    const events = this.events(night.id);
+    const notable = events.filter((e) => !["step.start", "night.start", "goals"].includes(e.kind));
+    const saved = events.find((e) => e.kind === "goals");
+    const goals: GoalReport[] = saved
+      ? (JSON.parse(saved.detail) as Omit<GoalReport, "planned">[]).map((g) => ({
+          ...g,
+          planned: night.tasks.filter((t) => t.goal === g.title).length,
+        }))
+      : [];
+    const budgetTokens = this.budget(night.id);
+    const toppedUp = budgetTokens - night.budgetTokens;
+    const report: NightReport = { id: night.id, startedAt: night.startedAt, status, budgetTokens, tasks, dropped, events: notable };
+    if (toppedUp > 0) report.toppedUpTokens = toppedUp;
+    return goals.length ? { ...report, goals } : report;
   }
 }
 

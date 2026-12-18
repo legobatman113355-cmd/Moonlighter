@@ -127,7 +127,7 @@ function steps(ctx: Context): Record<Step, () => Promise<unknown>> {
       if (verdict.noChanges) {
         return { status: "failed", reason: `Tirion made no changes. It said: ${first.summary.replace(/\s+/g, " ").slice(0, 600)}` };
       }
-      if (ledger.spent(night.id).tokens >= night.budgetTokens) return verdict;
+      if (ledger.spent(night.id).tokens >= ledger.budget(night.id)) return verdict;
 
       ledger.event(night.id, "retry", `${task.id}: ${verdict.reason.replace(/\s+/g, " ").slice(0, 300)}`);
       // Recorded as its own sub-step, so a kill after the retry's Tirion run does not pay for it twice.

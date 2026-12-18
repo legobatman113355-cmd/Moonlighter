@@ -4,8 +4,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { git, loadConfig, type Config, type Outcome, type Task } from "@moonlighter/agents";
-import { Ledger, ledgerPath, planFromSonar, reportDir, runNight } from "@moonlighter/daemon";
+import { describeGoals, git, loadConfig, type Config, type Outcome, type Task } from "@moonlighter/agents";
+import { Ledger, goalStatuses, ledgerPath, planFromSonar, planWithGoals, reportDir, requestStop, requestTopup, runNight } from "@moonlighter/daemon";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
 
@@ -14,7 +14,15 @@ const HELP = `moonlighter: a night crew for your tech debt
   moonlighter start [--tasks file.json] [--pull-the-plug <minutes>]
       Run a night under a supervisor that restarts it if it dies.
       An unfinished night is resumed automatically.
+  moonlighter stop
+      Stop the running night after its current task (waits up to 60s) and restore the
+      machine's power settings. The next start resumes the night.
+  moonlighter topup <tokens> [--force]
+      Approve extra tokens for the running night after it dropped tasks for lack of budget.
+      Refused when no night is running unless --force is given.
   moonlighter plan      Show the tasks a new night would get from SonarQube.
+  moonlighter goals     Show how far each goal in goals.yaml is, the tasks that serve it and
+                        whether they fit the token budget.
   moonlighter morning   Print the latest morning report.
   moonlighter undo <task-id>
       Delete the local branch a finished task produced.
@@ -27,6 +35,7 @@ const { values, positionals } = parseArgs({
     config: { type: "string", default: "moonlighter.yaml" },
     tasks: { type: "string" },
     "pull-the-plug": { type: "string" },
+    force: { type: "boolean", default: false },
     help: { type: "boolean", short: "h" },
   },
 });
@@ -47,6 +56,7 @@ async function night(config: Config): Promise<number> {
   const file = values.tasks;
   try {
     const status = await runNight(config, {
+      goals: file ? undefined : () => goalStatuses(config),
       plan: file ? async () => JSON.parse(readFileSync(file, "utf8")) as Task[] : () => planFromSonar(config),
       pullThePlugWithinMinutes: minutes,
     });
@@ -54,6 +64,12 @@ async function night(config: Config): Promise<number> {
   } catch (error) {
     fail((error as Error).message);
   }
+}
+
+async function stop(config: Config): Promise<number> {
+  const { result, messages } = await requestStop(config.stateDir);
+  for (const message of messages) console.log(message);
+  return result === "timeout" ? 1 : 0;
 }
 
 async function supervise(): Promise<number> {
@@ -92,10 +108,23 @@ async function main(): Promise<number> {
   switch (command) {
     case "night":
       return night(config);
+    case "stop":
+      return stop(config);
+    case "topup": {
+      if (argument === undefined) fail("usage: moonlighter topup <tokens>");
+      const result = requestTopup(config.stateDir, Number(argument), { force: values.force });
+      (result.ok ? console.log : console.error)(result.message);
+      return result.ok ? 0 : 1;
+    }
     case "plan": {
       const tasks = await planFromSonar(config);
       for (const t of tasks) console.log(`${t.id}  ~${t.estimatedTokens.toLocaleString("en-US")} tokens  ${t.risk}  ${t.title}`);
       console.log(`${tasks.length} task(s); budget ${config.budgetTokens.toLocaleString("en-US")} tokens`);
+      return 0;
+    }
+    case "goals": {
+      const { tasks, goals } = await planWithGoals(config);
+      console.log(describeGoals(goals, tasks, config.budgetTokens));
       return 0;
     }
     case "morning":

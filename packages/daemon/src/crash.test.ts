@@ -57,6 +57,7 @@ function fixture(mode = "good") {
     JSON.stringify({
       repo,
       state_dir: join(root, "state"),
+      awake: false,
       runs_dir: join(root, "runs"),
       test_command: "node check.cjs",
       tirion_command: [process.execPath, join(root, "tirion.cjs"), mode],

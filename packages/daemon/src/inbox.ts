@@ -1,0 +1,77 @@
+import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { randomBytes } from "node:crypto";
+import { join } from "node:path";
+import { daemonRunning } from "./stop.ts";
+
+/** Messages for the running daemon. A union so more kinds (from the phone API, say) can be added. */
+export type InboxMessage = { type: "topup"; tokens: number; at: string };
+
+export function inboxDir(stateDir: string): string {
+  return join(stateDir, "inbox");
+}
+
+/** Writes one message file atomically (temp file, then rename) and returns its path. */
+export function postToInbox(stateDir: string, message: InboxMessage): string {
+  const dir = inboxDir(stateDir);
+  mkdirSync(dir, { recursive: true });
+  const file = join(dir, `${Date.now()}-${randomBytes(4).toString("hex")}.json`);
+  writeFileSync(`${file}.tmp`, JSON.stringify(message));
+  renameSync(`${file}.tmp`, file);
+  return file;
+}
+
+function parseMessage(text: string): InboxMessage | null {
+  const value: any = JSON.parse(text);
+  if (value?.type === "topup" && Number.isInteger(value.tokens) && value.tokens > 0 && typeof value.at === "string") {
+    return { type: "topup", tokens: value.tokens, at: value.at };
+  }
+  return null;
+}
+
+const stamp = (name: string): number => Number.parseInt(name, 10) || 0;
+
+/** Reads and deletes every message, oldest first. Unreadable or invalid files are deleted and ignored. Never throws. */
+export function takeInbox(stateDir: string): InboxMessage[] {
+  const dir = inboxDir(stateDir);
+  let names: string[];
+  try {
+    names = readdirSync(dir).filter((name) => name.endsWith(".json"));
+  } catch {
+    return [];
+  }
+  names.sort((a, b) => stamp(a) - stamp(b) || a.localeCompare(b));
+  const messages: InboxMessage[] = [];
+  for (const name of names) {
+    const file = join(dir, name);
+    try {
+      const message = parseMessage(readFileSync(file, "utf8"));
+      if (message) messages.push(message);
+    } catch {
+      // Unreadable or not JSON: dropped below.
+    }
+    try {
+      rmSync(file, { force: true, recursive: true });
+    } catch {
+      // A file that cannot be deleted is retried on the next call.
+    }
+  }
+  return messages;
+}
+
+export interface TopupResult {
+  ok: boolean;
+  /** The line to print. */
+  message: string;
+}
+
+/** What `moonlighter topup <tokens>` does: checks the amount and that a night runs, then posts to the inbox. */
+export function requestTopup(stateDir: string, tokens: number, options: { force?: boolean } = {}): TopupResult {
+  if (!Number.isInteger(tokens) || tokens <= 0) {
+    return { ok: false, message: "usage: moonlighter topup <tokens> (a positive whole number)" };
+  }
+  if (!options.force && !daemonRunning(stateDir)) {
+    return { ok: false, message: "No Moonlighter night is running. Use --force to leave the top-up for the next night anyway." };
+  }
+  postToInbox(stateDir, { type: "topup", tokens, at: new Date().toISOString() });
+  return { ok: true, message: `Top-up of ${tokens} tokens sent. The daemon applies it between tasks.` };
+}

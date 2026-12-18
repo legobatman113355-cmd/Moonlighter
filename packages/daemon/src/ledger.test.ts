@@ -108,6 +108,27 @@ describe("events", () => {
   });
 });
 
+describe("budget", () => {
+  it("is the original budget without top-ups", () => {
+    ledger.createNight(night("b", "2026-01-01T00:00:00.000Z"));
+    expect(ledger.budget("b")).toBe(1000);
+    expect(ledger.budget("unknown")).toBe(0);
+  });
+
+  it("adds approved top-ups of that night only and ignores malformed ones", () => {
+    ledger.createNight(night("b", "2026-01-01T00:00:00.000Z"));
+    ledger.createNight(night("c", "2026-01-02T00:00:00.000Z"));
+    ledger.event("b", "topup", JSON.stringify({ tokens: 200 }));
+    ledger.event("b", "topup", JSON.stringify({ tokens: 50 }));
+    ledger.event("b", "topup", "not json");
+    ledger.event("b", "topup", JSON.stringify({ tokens: -5 }));
+    ledger.event("b", "topup-request", JSON.stringify({ needed: 999, tasks: [] }));
+    ledger.event("c", "topup", JSON.stringify({ tokens: 7 }));
+    expect(ledger.budget("b")).toBe(1250);
+    expect(ledger.budget("c")).toBe(1007);
+  });
+});
+
 describe("report", () => {
   const setup = async () => {
     const n = night("n", "2026-01-01T00:00:00.000Z", [task("done"), task("started"), task("untouched")]);
@@ -129,6 +150,13 @@ describe("report", () => {
     expect(report.dropped.map((t) => t.id)).toEqual(["untouched"]);
     expect(report.events.map((e) => e.kind)).toEqual(["tripwire"]);
     expect(report).toMatchObject({ id: "n", status: "finished", budgetTokens: 1000 });
+  });
+
+  it("shows the effective budget and the top-up", async () => {
+    const n = await setup();
+    expect(ledger.report(n, "finished").toppedUpTokens).toBeUndefined();
+    ledger.event("n", "topup", JSON.stringify({ tokens: 250 }));
+    expect(ledger.report(n, "finished")).toMatchObject({ budgetTokens: 1250, toppedUpTokens: 250 });
   });
 
   it("does not drop untouched tasks when the night was not finished", async () => {

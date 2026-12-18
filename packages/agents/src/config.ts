@@ -12,6 +12,8 @@ export interface Config {
   /** Where night logs and morning reports are written. */
   runsDir: string;
   guardrailsFile: string;
+  /** Optional goals.yaml; null when no goals are set. */
+  goalsFile: string | null;
   setupCommand: string | null;
   testCommand: string;
   tirionCommand: string[];
@@ -24,6 +26,14 @@ export interface Config {
   maxTasks: number;
   /** When false, nothing leaves the laptop: no push, no PR, no Sonar gate. */
   publish: boolean;
+  /** Keep the machine awake (lid closed, no sleep) and watch the battery while a night runs. */
+  awake: boolean;
+  /** On battery below this charge, no new task is started until power is back. */
+  minBatteryPercent: number;
+  /** How long a night waits for a top-up reply when the budget runs out. 0 = do not ask or wait. */
+  topupWaitMinutes: number;
+  /** Most extra tokens a night accepts in total, however many top-ups arrive. */
+  maxTopupTokens: number;
   sonar: { url: string; projectKey: string | null; gateTimeoutMinutes: number };
 }
 
@@ -46,6 +56,13 @@ export function loadConfig(file: string): Config {
     if (typeof raw[key] !== "string" || raw[key] === "") throw new Error(`${path}: "${key}" is required`);
     return raw[key];
   };
+  const nonNegative = (key: string, fallback: number): number => {
+    const value = raw[key] ?? fallback;
+    if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
+      throw new Error(`${path}: "${key}" must be a number, zero or more`);
+    }
+    return value;
+  };
   const dir = (value: string) => resolve(root, expandHome(value));
   return {
     repo: dir(need("repo")),
@@ -53,6 +70,7 @@ export function loadConfig(file: string): Config {
     stateDir: dir(raw.state_dir ?? "~/.moonlighter"),
     runsDir: dir(raw.runs_dir ?? "runs"),
     guardrailsFile: dir(raw.guardrails ?? "guardrails.yaml"),
+    goalsFile: raw.goals ? dir(raw.goals) : null,
     setupCommand: raw.setup_command ?? null,
     testCommand: need("test_command"),
     tirionCommand: raw.tirion_command ?? ["tirion"],
@@ -62,6 +80,10 @@ export function loadConfig(file: string): Config {
     budgetTokens: raw.budget_tokens ?? 2_000_000,
     maxTasks: raw.max_tasks ?? 25,
     publish: raw.publish ?? false,
+    awake: raw.awake ?? true,
+    minBatteryPercent: raw.min_battery_percent ?? 20,
+    topupWaitMinutes: nonNegative("topup_wait_minutes", 30),
+    maxTopupTokens: nonNegative("max_topup_tokens", 1_000_000),
     sonar: {
       url: trimTrailingSlashes(raw.sonar?.url ?? "https://sonarcloud.io"),
       projectKey: raw.sonar?.project_key ?? null,

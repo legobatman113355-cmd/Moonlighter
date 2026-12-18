@@ -81,6 +81,7 @@ function fixture(mode: string, extra: Record<string, unknown> = {}, testCommand 
     JSON.stringify({
       repo,
       state_dir: join(root, "state"),
+      awake: false,
       runs_dir: join(root, "runs"),
       test_command: testCommand,
       tirion_command: [process.execPath, join(root, "tirion.cjs"), mode],
@@ -109,7 +110,10 @@ function fixture(mode: string, extra: Record<string, unknown> = {}, testCommand 
 async function night(mode: string, extra: Record<string, unknown> = {}, testCommand?: string) {
   const f = fixture(mode, extra, testCommand);
   const status = await runNight(f.config, { plan: async () => [TASK] });
-  return { ...f, status, ...f.inspect() };
+  const seen = f.inspect();
+  // Shown when an assertion fails, so a flaky night explains itself instead of just saying "finished".
+  const why = JSON.stringify({ outcome: seen.outcome, events: seen.events.filter((e) => e.kind !== "step.start") });
+  return { ...f, status, ...seen, why };
 }
 
 describe.concurrent("runTask outcomes", () => {
@@ -161,7 +165,7 @@ describe.concurrent("runTask outcomes", () => {
 
   it("needs you when Tirion makes no changes", async () => {
     const r = await night("noop");
-    expect((r.outcome as { reason: string }).reason).toContain("no changes");
+    expect((r.outcome as { reason: string }).reason, r.why).toContain("no changes");
     // It chose to do nothing, so asking it again would only cost tokens.
     expect(r.kinds).not.toContain("retry");
   });
@@ -186,8 +190,8 @@ describe.concurrent("runTask outcomes", () => {
 
   it("stops the night at a tripwire", async () => {
     const r = await night("tripwire");
-    expect(r.status).toBe("tripwire");
-    expect(r.outcome?.status).toBe("tripwire");
+    expect(r.outcome?.status, r.why).toBe("tripwire");
+    expect(r.status, r.why).toBe("tripwire");
     expect(r.night.status).toBe("tripwire");
     expect(r.kinds).toContain("tripwire");
   });
@@ -199,7 +203,7 @@ describe.concurrent("runTask outcomes", () => {
 
   it("runs the setup command in the worktree before Tirion", async () => {
     const r = await night("good", { setup_command: `node -e "process.exit(0)"` });
-    expect(r.outcome?.status).toBe("done");
+    expect(r.outcome?.status, r.why).toBe("done");
   });
 
   it("closes the task out with an error when a step throws", async () => {

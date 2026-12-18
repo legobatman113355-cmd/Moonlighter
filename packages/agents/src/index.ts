@@ -3,6 +3,7 @@ export * from "./dispatcher.ts";
 export * from "./exec.ts";
 export * from "./gate.ts";
 export * from "./git.ts";
+export * from "./goals.ts";
 export * from "./planner.ts";
 export * from "./reporter.ts";
 export * from "./sonar.ts";
