@@ -1,4 +1,5 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -24,6 +25,8 @@ if (mode === "outage-after-work") { fs.writeFileSync(file, JSON.stringify({ fina
 if (mode === "echo") fs.writeFileSync(file, JSON.stringify({ final_text: process.argv[process.argv.indexOf("--prompt") + 1] }));
 if (mode === "incomplete-after-work") { fs.writeFileSync(file, JSON.stringify({ final_text: "edited, but npm test failed", outcome: { status: "incomplete", reason: "recovery_exhausted" }, incomplete: { had_tool_successes: true } })); process.exit(1); }
 if (mode === "incomplete-no-work") { fs.writeFileSync(file, JSON.stringify({ final_text: "nothing", outcome: { status: "incomplete" }, incomplete: { had_tool_successes: false } })); process.exit(1); }
+if (mode === "provider-died") { console.error("error: provider stream failed: Claude Code stopped before it answered · try again"); process.exit(1); }
+if (mode === "provider-died-edited") { fs.writeFileSync("edited.txt", "x"); console.error("error: provider stream failed: Claude Code stopped before it answered"); process.exit(1); }
 if (mode === "fail") { console.error("boom"); process.exit(1); }
 `,
 );
@@ -84,6 +87,34 @@ describe("runTirion", () => {
     expect((await call("outage-after-work")).transient).toBeUndefined();
     expect((await call("fail")).transient).toBeUndefined();
     expect((await call("report")).transient).toBeUndefined();
+  });
+
+  describe("when the provider dies at the end of a run", () => {
+    const repo = join(root, "repo");
+    mkdirSync(repo, { recursive: true });
+    execFileSync("git", ["init", "-q"], { cwd: repo });
+    const inRepo = (mode: string) =>
+      runTirion(config(process.execPath, script, mode), {
+        worktree: repo, prompt: "do it", resultFile: join(root, "result2.json"), pidFile: join(root, "w2.pid"),
+      });
+
+    it("hands the edited files to the Verifier instead of throwing the work away", async () => {
+      const result = await inRepo("provider-died-edited");
+      expect(result.ok).toBe(true);
+      expect(result.summary).toContain("changes go to verification");
+      expect(result.transient).toBeUndefined();
+      rmSync(join(repo, "edited.txt"), { force: true });
+    });
+
+    it("waits and tries again when nothing was edited", async () => {
+      const result = await inRepo("provider-died");
+      expect(result).toMatchObject({ ok: false, transient: true });
+    });
+
+    it("does not hand anything over when the folder is not a git worktree", async () => {
+      const result = await call("provider-died");
+      expect(result.ok).toBe(false);
+    });
   });
 
   it("is not ok on a non-zero exit and keeps stderr", async () => {

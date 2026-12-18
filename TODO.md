@@ -22,7 +22,7 @@ Each item is sized for one Tirion session, in priority order. Run `npm run typec
 
 ## Known gaps in what was built
 - [ ] Instructions and goals sent from the phone are saved and shown in the morning report, but the Planner does not act on them yet
-- [ ] Awake mode and the power watchdog are only tested with fake runners; try them for real with the lid closed
+- [ ] Awake mode: checked for real on the dev laptop (settings identical before and after). Windows hides the lid-close setting there and un-hiding it needs an administrator terminal, so without admin the lid is left alone and closing it still sleeps the machine. Try it from an elevated terminal, and the power watchdog on a real battery drain
 - [ ] The phone app has not been tried on a real phone over Tailscale (headless Chrome only)
 
 ## Stretch (only after a 6-hour run has succeeded)

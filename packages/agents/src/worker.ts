@@ -35,6 +35,18 @@ export function tokensFromUsage(usage: unknown): number | null {
   return found ? total : null;
 }
 
+/**
+ * Tirion's provider connection dying. It often happens in Tirion's closing step, after the work is done,
+ * and Tirion then reports the whole run as failed.
+ */
+const PROVIDER_DIED = /provider stream failed|stopped before it answered/i;
+
+/** Whether the worktree holds changes. Null when that cannot be told (not a git worktree). */
+async function hasChanges(worktree: string): Promise<boolean | null> {
+  const status = await run("git", ["status", "--porcelain"], { cwd: worktree, timeoutMs: 30_000 });
+  return status.code === 0 ? status.stdout.trim().length > 0 : null;
+}
+
 /** Tells Tirion how the tests are run, so it does not burn turns on a shell that cannot run them. */
 function withTestHint(config: Config, prompt: string): string {
   if (!config.testCommand) return prompt;
@@ -84,10 +96,18 @@ export async function runTirion(
   const wentOnToWork = result.code === 1 && status === "incomplete" && report?.incomplete?.had_tool_successes === true;
   const completed = (result.code === 0 && status === "completed") || wentOnToWork;
   const failure = `${summary}\n${result.stderr}`.trim().slice(-4000);
-  const transient = !completed && !result.timedOut && isTransient(result.code, report, failure);
+  let transient = !completed && !result.timedOut && isTransient(result.code, report, failure);
+  let handedOver = false;
+  if (!completed && !result.timedOut && PROVIDER_DIED.test(failure)) {
+    // The provider died. If files were edited first, the Verifier's real tests decide whether the work is
+    // good; if nothing was edited, the run is worth repeating once the provider is back.
+    const changed = await hasChanges(options.worktree);
+    handedOver = changed === true;
+    transient = !handedOver && (transient || changed === false);
+  }
   return {
-    ok: completed,
-    summary: completed ? summary : failure,
+    ok: completed || handedOver,
+    summary: completed ? summary : handedOver ? `Tirion's provider failed after Tirion had edited files; the changes go to verification.\n${failure.slice(-600)}` : failure,
     tokens: reported ?? tokensFromChars(options.prompt.length + result.stdout.length + result.stderr.length),
     tokensEstimated: reported === null,
     ...(transient ? { transient: true as const } : {}),
