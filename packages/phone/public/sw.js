@@ -27,7 +27,11 @@ self.addEventListener("fetch", (event) => {
       .then((response) => {
         if (response.ok) {
           const copy = response.clone();
-          self.caches.open(CACHE).then((cache) => cache.put(request, copy));
+          // A failed cache write must not break the response that is already on its way.
+          void self.caches
+            .open(CACHE)
+            .then((cache) => cache.put(request, copy))
+            .catch(() => undefined);
         }
         return response;
       })

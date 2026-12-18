@@ -159,8 +159,8 @@ describe("basics", () => {
 
   it("closes cleanly twice", async () => {
     const h = await start();
-    await h.server.close();
-    await h.server.close();
+    await expect(h.server.close()).resolves.toBeUndefined();
+    await expect(h.server.close()).resolves.toBeUndefined();
   });
 });
 
