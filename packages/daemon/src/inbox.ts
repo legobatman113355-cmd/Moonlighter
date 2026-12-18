@@ -10,11 +10,14 @@ export function inboxDir(stateDir: string): string {
   return join(stateDir, "inbox");
 }
 
+/** Keeps messages posted in the same millisecond in the order they were posted. */
+let posted = 0;
+
 /** Writes one message file atomically (temp file, then rename) and returns its path. */
 export function postToInbox(stateDir: string, message: InboxMessage): string {
   const dir = inboxDir(stateDir);
   mkdirSync(dir, { recursive: true });
-  const file = join(dir, `${Date.now()}-${randomBytes(4).toString("hex")}.json`);
+  const file = join(dir, `${Date.now()}-${String(posted++).padStart(8, "0")}-${randomBytes(4).toString("hex")}.json`);
   writeFileSync(`${file}.tmp`, JSON.stringify(message));
   renameSync(`${file}.tmp`, file);
   return file;

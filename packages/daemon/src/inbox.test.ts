@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it, vi } from "vitest";
 import { inboxDir, postToInbox, requestTopup, takeInbox } from "./inbox.ts";
 
 const root = mkdtempSync(join(tmpdir(), "moonlighter-inbox-"));
@@ -25,7 +25,7 @@ describe("inbox", () => {
     const d = dir();
     const file = postToInbox(d, topup(500));
     expect(file.startsWith(inboxDir(d))).toBe(true);
-    expect(basename(file)).toMatch(/^\d+-[0-9a-f]+\.json$/);
+    expect(basename(file)).toMatch(/^\d+-\d{8}-[0-9a-f]+\.json$/);
     expect(takeInbox(d)).toEqual([topup(500)]);
     expect(existsSync(file)).toBe(false);
     expect(takeInbox(d)).toEqual([]);
@@ -98,5 +98,20 @@ describe("requestTopup", () => {
     writeFileSync(join(d, "daemon.lock"), String(process.pid));
     expect(requestTopup(d, 250)).toEqual({ ok: true, message: "Top-up of 250 tokens sent. The daemon applies it between tasks." });
     expect(takeInbox(d)).toMatchObject([{ type: "topup", tokens: 250 }]);
+  });
+});
+
+describe("inbox order", () => {
+  it("keeps messages posted in the same millisecond in the order they were posted", () => {
+    const d = mkdtempSync(join(tmpdir(), "moonlighter-inbox-order-"));
+    const now = vi.spyOn(Date, "now").mockReturnValue(1_700_000_000_000);
+    try {
+      const sent = Array.from({ length: 30 }, (_, i) => i + 1);
+      for (const tokens of sent) postToInbox(d, topup(tokens));
+      expect(takeInbox(d).map((m) => m.tokens)).toEqual(sent);
+    } finally {
+      now.mockRestore();
+      rmSync(d, { recursive: true, force: true });
+    }
   });
 });
