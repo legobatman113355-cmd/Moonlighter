@@ -14,6 +14,13 @@ export interface GoalStatus {
   detail: string;
 }
 
+/** Linear-time: a regex like /[/\\]+$/ backtracks badly on long runs of slashes. */
+function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && (value[end - 1] === "/" || value[end - 1] === "\\")) end--;
+  return value.slice(0, end);
+}
+
 export function parseGoals(text: string): Goal[] {
   const raw = (parse(text) ?? {}) as Record<string, any>;
   if (raw.goals === undefined || raw.goals === null) return [];
@@ -23,7 +30,7 @@ export function parseGoals(text: string): Goal[] {
     const name = title ? `goal ${index + 1} ("${title}")` : `goal ${index + 1}`;
     if (!title) throw new Error(`${name}: "title" is required`);
     if (entry.kind === "coverage") {
-      const path = typeof entry.path === "string" ? entry.path.trim().replace(/[/\\]+$/, "") : "";
+      const path = typeof entry.path === "string" ? trimTrailingSlashes(entry.path.trim()) : "";
       if (!path) throw new Error(`${name}: "path" is required`);
       if (/^([/\\]|[a-zA-Z]:)/.test(path)) throw new Error(`${name}: "path" must be relative to the repo`);
       if (path.split(/[/\\]/).includes("..")) throw new Error(`${name}: "path" must not contain ".."`);
@@ -72,7 +79,7 @@ export function evaluateGoals(goals: Goal[], issues: SonarIssue[], coverage: Fil
     if (files.length === 0) return { goal, met: false, detail: `no coverage data for ${goal.path}` };
     const below = files.filter((f) => f.coverage < goal.target);
     if (below.length === 0) return { goal, met: true, detail: `all ${files.length} files at ${goal.target}% or more` };
-    const lowest = below.reduce((a, b) => (b.coverage < a.coverage ? b : a));
+    const lowest = below.reduce((a, b) => (b.coverage < a.coverage ? b : a), below[0]!);
     return {
       goal,
       met: false,

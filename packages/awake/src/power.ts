@@ -80,7 +80,7 @@ function readText(file: string): string | null {
 export function readLinuxSupplies(dir: string): LinuxSupply[] {
   let names: string[];
   try {
-    names = readdirSync(dir).filter((name) => name.startsWith("BAT")).sort();
+    names = readdirSync(dir).filter((name) => name.startsWith("BAT")).sort((a, b) => a.localeCompare(b));
   } catch {
     return [];
   }
