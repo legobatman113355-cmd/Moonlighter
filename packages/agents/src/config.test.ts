@@ -38,7 +38,22 @@ describe("loadConfig", () => {
       topupWaitMinutes: 30,
       maxTopupTokens: 1_000_000,
       sonar: { url: "https://sonarcloud.io", projectKey: null, gateTimeoutMinutes: 15 },
+      api: { enabled: false, host: "127.0.0.1", port: 8787 },
     });
+  });
+
+  it("reads the api section", () => {
+    const config = load({ repo: "r", test_command: "t", api: { enabled: true, host: "100.64.0.1", port: 9000 } });
+    expect(config.api).toEqual({ enabled: true, host: "100.64.0.1", port: 9000 });
+    expect(load({ repo: "r", test_command: "t", api: { enabled: "yes" } }).api.enabled).toBe(false);
+  });
+
+  it.each([0, 65536, -1, 1.5, "80"])("rejects api port %s", (port) => {
+    expect(() => load({ repo: "r", test_command: "t", api: { port } })).toThrow('"api.port" must be a whole number from 1 to 65535');
+  });
+
+  it("rejects an empty api host", () => {
+    expect(() => load({ repo: "r", test_command: "t", api: { host: "" } })).toThrow('"api.host" must be');
   });
 
   it("reads every override", () => {

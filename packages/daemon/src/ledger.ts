@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import Database from "better-sqlite3";
-import type { GoalReport, NightReport, Outcome, Task, TaskReport } from "@moonlighter/agents";
+import type { GoalReport, MessageReport, NightReport, Outcome, Task, TaskReport } from "@moonlighter/agents";
 import { killPoint } from "./chaos.ts";
 
 export interface Night {
@@ -16,7 +16,12 @@ export interface Night {
 export class Ledger {
   private readonly db: Database.Database;
 
-  constructor(file: string) {
+  /** `readonly` opens an existing ledger without writing to it (no schema changes, no journal mode). */
+  constructor(file: string, options: { readonly?: boolean } = {}) {
+    if (options.readonly) {
+      this.db = new Database(file, { readonly: true, fileMustExist: true });
+      return;
+    }
     mkdirSync(dirname(file), { recursive: true });
     this.db = new Database(file);
     this.db.pragma("journal_mode = WAL");
@@ -115,6 +120,27 @@ export class Ledger {
     return this.db.prepare("SELECT at, kind, detail FROM events WHERE night = ? ORDER BY rowid").all(night) as any;
   }
 
+  /** The last `count` events of the latest night, oldest first. */
+  recentEvents(count: number): { id: number; night: string; at: string; kind: string; detail: string }[] {
+    const night: any = this.db.prepare("SELECT id FROM nights ORDER BY started_at DESC LIMIT 1").get();
+    if (!night) return [];
+    const rows = this.db
+      .prepare("SELECT rowid AS id, night, at, kind, detail FROM events WHERE night = ? ORDER BY rowid DESC LIMIT ?")
+      .all(night.id, count) as any[];
+    return rows.reverse();
+  }
+
+  /** The latest night's events after the given rowid, oldest first. */
+  eventsAfter(afterId: number, limit = 200): { id: number; night: string; at: string; kind: string; detail: string }[] {
+    const night: any = this.db.prepare("SELECT id FROM nights ORDER BY started_at DESC LIMIT 1").get();
+    if (!night) return [];
+    return this.db
+      .prepare(
+        "SELECT rowid AS id, night, at, kind, detail FROM events WHERE night = ? AND rowid > ? ORDER BY rowid LIMIT ?",
+      )
+      .all(night.id, afterId, limit) as any;
+  }
+
   /** The night's effective budget: the original plus every approved top-up. */
   budget(night: string): number {
     const row: any = this.db.prepare("SELECT budget FROM nights WHERE id = ?").get(night);
@@ -142,7 +168,6 @@ export class Ledger {
       else if (status === "finished") dropped.push(task);
     }
     const events = this.events(night.id);
-    const notable = events.filter((e) => !["step.start", "night.start", "goals"].includes(e.kind));
     const saved = events.find((e) => e.kind === "goals");
     const goals: GoalReport[] = saved
       ? (JSON.parse(saved.detail) as Omit<GoalReport, "planned">[]).map((g) => ({
@@ -152,7 +177,19 @@ export class Ledger {
       : [];
     const budgetTokens = this.budget(night.id);
     const toppedUp = budgetTokens - night.budgetTokens;
+    const messages = events
+      .filter((e) => e.kind === "instruction")
+      .flatMap((e) => {
+        try {
+          const { kind, text } = JSON.parse(e.detail);
+          return typeof text === "string" ? [{ at: e.at, kind: kind === "goal" ? "goal" : "instruction", text }] : [];
+        } catch {
+          return [];
+        }
+      }) as MessageReport[];
+    const notable = events.filter((e) => !["step.start", "night.start", "goals", "instruction"].includes(e.kind));
     const report: NightReport = { id: night.id, startedAt: night.startedAt, status, budgetTokens, tasks, dropped, events: notable };
+    if (messages.length) report.messages = messages;
     if (toppedUp > 0) report.toppedUpTokens = toppedUp;
     return goals.length ? { ...report, goals } : report;
   }

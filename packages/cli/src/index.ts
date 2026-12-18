@@ -4,6 +4,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import qrcode from "qrcode-terminal";
+import { createPairingToken, createServer, describeDevices, listDevices, pairingUrl, revokeDevice, type PhoneServer } from "@moonlighter/api";
 import { describeGoals, git, loadConfig, type Config, type Outcome, type Task } from "@moonlighter/agents";
 import { Ledger, goalStatuses, ledgerPath, planFromSonar, planWithGoals, reportDir, requestStop, requestTopup, runNight } from "@moonlighter/daemon";
 
@@ -20,6 +22,11 @@ const HELP = `moonlighter: a night crew for your tech debt
   moonlighter topup <tokens> [--force]
       Approve extra tokens for the running night after it dropped tasks for lack of budget.
       Refused when no night is running unless --force is given.
+  moonlighter pair
+      Show a QR code and link (valid 5 minutes, single use) that pairs a phone with the phone API.
+      The API runs inside 'moonlighter start' when api.enabled is true in the config.
+  moonlighter devices [--revoke <name>]
+      List the paired phones, or remove one.
   moonlighter plan      Show the tasks a new night would get from SonarQube.
   moonlighter goals     Show how far each goal in goals.yaml is, the tasks that serve it and
                         whether they fit the token budget.
@@ -36,6 +43,7 @@ const { values, positionals } = parseArgs({
     tasks: { type: "string" },
     "pull-the-plug": { type: "string" },
     force: { type: "boolean", default: false },
+    revoke: { type: "string" },
     help: { type: "boolean", short: "h" },
   },
 });
@@ -72,7 +80,55 @@ async function stop(config: Config): Promise<number> {
   return result === "timeout" ? 1 : 0;
 }
 
-async function supervise(): Promise<number> {
+/** Starts the phone API in the supervisor, so it outlives a crash of the night. A failure is printed, never fatal. */
+async function startApi(config: Config): Promise<PhoneServer | null> {
+  if (!config.api.enabled) return null;
+  const server = createServer({ stateDir: config.stateDir, ledgerPath: ledgerPath(config), host: config.api.host, port: config.api.port });
+  try {
+    const address = await server.listen();
+    console.log(`Phone API listening on http://${address.host}:${address.port}`);
+    return server;
+  } catch (error) {
+    console.error(`Phone API could not start: ${(error as Error).message}. The night runs without it.`);
+    return null;
+  }
+}
+
+function pair(config: Config): number {
+  const { token, expiresAt } = createPairingToken(config.stateDir);
+  const { url, warning } = pairingUrl(config.api.host, config.api.port, token);
+  qrcode.generate(url, { small: true });
+  console.log(url);
+  console.log(`Open this on the phone within 5 minutes (until ${new Date(expiresAt).toLocaleTimeString()}). It works once.`);
+  if (warning) console.error(`Warning: ${warning}`);
+  if (!config.api.enabled) console.error("Note: api.enabled is false, so `moonlighter start` will not serve the phone API yet.");
+  return 0;
+}
+
+function devices(config: Config): number {
+  if (values.revoke !== undefined) {
+    const removed = revokeDevice(config.stateDir, values.revoke);
+    if (removed === 0) {
+      console.error(`No paired device named "${values.revoke}".`);
+      return 1;
+    }
+    console.log(`Revoked ${values.revoke}.`);
+    return 0;
+  }
+  for (const line of describeDevices(listDevices(config.stateDir))) console.log(line);
+  return 0;
+}
+
+async function supervise(config: Config): Promise<number> {
+  const api = await startApi(config);
+  try {
+    return await superviseNight();
+  } finally {
+    await api?.close();
+  }
+}
+
+async function superviseNight(): Promise<number> {
   const args = process.argv.slice(2).map((arg) => (arg === "start" ? "night" : arg));
   for (let restarts = 0; ; restarts++) {
     const code = await new Promise<number | null>((resolve) => {
@@ -96,20 +152,23 @@ async function main(): Promise<number> {
     console.log(HELP);
     return 0;
   }
-  if (command === "start") return supervise();
-
   let config: Config;
   try {
     config = loadConfig(values.config);
   } catch (error) {
     fail((error as Error).message);
   }
+  if (command === "start") return supervise(config);
 
   switch (command) {
     case "night":
       return night(config);
     case "stop":
       return stop(config);
+    case "pair":
+      return pair(config);
+    case "devices":
+      return devices(config);
     case "topup": {
       if (argument === undefined) fail("usage: moonlighter topup <tokens>");
       const result = requestTopup(config.stateDir, Number(argument), { force: values.force });

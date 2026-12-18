@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1530" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#eef1fa" media="(prefers-color-scheme: light)">
+  <title>Moonlighter</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div id="offline-banner" class="banner" role="status" hidden>You are offline. Showing the last data we have.</div>
+
+  <header class="topbar">
+    <h1><span aria-hidden="true">&#9790;</span> Moonlighter</h1>
+    <button id="settings-btn" class="icon-btn" type="button" aria-label="Settings" hidden><span aria-hidden="true">&#9881;</span></button>
+  </header>
+
+  <main>
+    <section id="pair-screen" class="screen" aria-labelledby="pair-title" hidden>
+      <h2 id="pair-title">Pair this phone</h2>
+      <p>Run <code>moonlighter pair</code> on your computer and scan the QR code.</p>
+      <p>Or paste the pairing link or token here:</p>
+      <label for="pair-input">Pairing link or token</label>
+      <input id="pair-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <label for="device-name">Name of this phone</label>
+      <input id="device-name" type="text" maxlength="40" autocomplete="off">
+      <button id="pair-btn" class="primary" type="button">Pair</button>
+      <p id="pair-error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="panel-tonight" class="screen" role="tabpanel" aria-labelledby="tab-tonight" hidden>
+      <h2>Tonight <span id="night-pill" class="pill tone-waiting">&hellip;</span></h2>
+      <p id="current" class="current">No task running.</p>
+      <h3>Tasks</h3>
+      <ul id="task-list" class="cards"></ul>
+      <button id="stop-btn" class="danger" type="button">Stop after this task</button>
+      <p id="stop-result" role="status"></p>
+      <h3>Timeline</h3>
+      <ol id="timeline" class="timeline"></ol>
+    </section>
+
+    <section id="panel-budget" class="screen" role="tabpanel" aria-labelledby="tab-budget" hidden>
+      <h2>Budget</h2>
+      <dl class="numbers">
+        <div><dt>Spent</dt><dd id="b-spent">&ndash;</dd></div>
+        <div><dt>Budget</dt><dd id="b-budget">&ndash;</dd></div>
+        <div><dt>Remaining</dt><dd id="b-remaining">&ndash;</dd></div>
+        <div><dt>Topped up</dt><dd id="b-topped">&ndash;</dd></div>
+      </dl>
+      <p id="b-estimated" class="hint" hidden>Some spend is estimated.</p>
+      <h3>Burn-down</h3>
+      <div id="chart" class="chart"></div>
+      <h3>Per task</h3>
+      <table class="table">
+        <thead><tr><th scope="col">Task</th><th scope="col">Estimated</th><th scope="col">Actual</th></tr></thead>
+        <tbody id="budget-rows"></tbody>
+      </table>
+      <h3>Forecast</h3>
+      <p id="forecast">No forecast yet.</p>
+      <h3>Request top-up</h3>
+      <div class="presets" role="group" aria-label="Top-up presets">
+        <button class="preset" type="button" data-tokens="100000">+100k tokens</button>
+        <button class="preset" type="button" data-tokens="250000">+250k tokens</button>
+        <button class="preset" type="button" data-tokens="500000">+500k tokens</button>
+      </div>
+      <p id="topup-result" role="status"></p>
+    </section>
+
+    <section id="panel-needs" class="screen" role="tabpanel" aria-labelledby="tab-needs" hidden>
+      <h2>Needs you</h2>
+      <p id="needs-empty">Nothing needs you.</p>
+      <ul id="needs-list" class="cards"></ul>
+    </section>
+
+    <section id="panel-compose" class="screen" role="tabpanel" aria-labelledby="tab-compose" hidden>
+      <h2>Compose</h2>
+      <p class="hint">Notes are saved in tonight&rsquo;s report. The crew does not act on them automatically yet.</p>
+      <div class="toggle" role="group" aria-label="Kind of note">
+        <button id="kind-instruction" type="button" aria-pressed="true">Instruction</button>
+        <button id="kind-goal" type="button" aria-pressed="false">New goal</button>
+      </div>
+      <label for="compose-text">Your note</label>
+      <textarea id="compose-text" rows="6"></textarea>
+      <p id="compose-count" class="hint">0 / 2000</p>
+      <button id="compose-send" class="primary" type="button" disabled>Send</button>
+      <p id="compose-result" role="status"></p>
+    </section>
+  </main>
+
+  <nav id="tabbar" class="tabbar" role="tablist" aria-label="Screens" hidden>
+    <button id="tab-tonight" role="tab" type="button" data-tab="tonight" aria-selected="true" aria-controls="panel-tonight"><span aria-hidden="true">&#9790;</span>Tonight</button>
+    <button id="tab-budget" role="tab" type="button" data-tab="budget" aria-selected="false" aria-controls="panel-budget" tabindex="-1"><span aria-hidden="true">&#9638;</span>Budget</button>
+    <button id="tab-needs" role="tab" type="button" data-tab="needs" aria-selected="false" aria-controls="panel-needs" tabindex="-1"><span aria-hidden="true">&#9888;</span>Needs you<span id="needs-badge" class="badge" hidden></span></button>
+    <button id="tab-compose" role="tab" type="button" data-tab="compose" aria-selected="false" aria-controls="panel-compose" tabindex="-1"><span aria-hidden="true">&#9998;</span>Compose</button>
+  </nav>
+
+  <div id="confirm-dialog" class="overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-text" hidden>
+    <div class="sheet">
+      <p id="confirm-text"></p>
+      <div class="row">
+        <button id="confirm-no" type="button">Cancel</button>
+        <button id="confirm-yes" class="danger" type="button">Yes, stop</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-sheet" class="overlay" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="sheet">
+      <h2 id="settings-title">Settings</h2>
+      <p>Device name: <strong id="settings-name"></strong></p>
+      <p>API address: <strong id="settings-api"></strong></p>
+      <div class="row">
+        <button id="settings-close" type="button">Close</button>
+        <button id="unpair-btn" class="danger" type="button">Unpair this phone</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

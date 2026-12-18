@@ -161,7 +161,7 @@ async function awaitTopup(ask: TopupAsk): Promise<"granted" | "expired" | "none"
       return "stop";
     }
     let granted = false;
-    for (const message of takeInbox(config.stateDir)) {
+    for (const message of takeInbox(config.stateDir, ["topup"])) {
       const room = Math.max(0, config.maxTopupTokens - given());
       const tokens = Math.min(message.tokens, room);
       if (tokens < message.tokens) {
@@ -270,6 +270,10 @@ export async function runNight(config: Config, options: NightOptions): Promise<N
         log("daemon", "stop requested: stopping between tasks; the next start resumes this night");
         ledger.event(id, "stop", "stopped by `moonlighter stop`");
         return "stopped";
+      }
+      for (const message of takeInbox(config.stateDir, ["instruction"])) {
+        ledger.event(id, "instruction", JSON.stringify({ kind: message.kind, text: message.text }));
+        log("daemon", `message from you (${message.kind}): ${message.text}`);
       }
       const open = night.tasks.filter((t) => ledger.step(id, t.id, "record") === undefined);
       // A task that was interrupted mid-way is finished before anything new is started.

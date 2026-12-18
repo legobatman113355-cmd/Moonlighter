@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Moonlighter">
+  <title>Moonlighter</title>
+  <rect width="512" height="512" fill="#0b1530"/>
+  <path d="M300 96a160 160 0 1 0 116 270A140 140 0 0 1 300 96z" fill="#f3e6b3"/>
+  <circle cx="380" cy="150" r="9" fill="#f3e6b3"/>
+  <circle cx="430" cy="215" r="6" fill="#f3e6b3"/>
+  <circle cx="340" cy="90" r="5" fill="#f3e6b3"/>
+</svg>

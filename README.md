@@ -67,6 +67,32 @@ These are checks on the resulting diff. They are not a sandbox for commands Tiri
 
 `budget_tokens` in `moonlighter.yaml`. The Planner picks tasks by value per token, scales its estimates up when earlier tasks ran over, and does not start a task that no longer fits. Token counts come from Tirion's result file, or are estimated from characters and labelled as estimates. A task already running is not cut off when it crosses the budget.
 
+## Goals
+
+Put a `goals.yaml` next to your config and point `goals:` at it. A goal is a coverage target for a path or a cap on open issues of given severities. Tasks that serve an unmet goal are planned first, `moonlighter goals` shows where each goal stands and whether its tasks fit the budget, and the morning report lists them.
+
+```yaml
+goals:
+  - title: Cover the policy engine
+    kind: coverage
+    path: packages/policy
+    target: 80
+  - title: No serious issues left
+    kind: issues
+    severities: [BLOCKER, CRITICAL]
+    max_open: 0
+```
+
+## Awake mode, stop and top-ups
+
+- With `awake: true` the machine stays awake while a night runs (Windows `powercfg`, macOS `caffeinate`/`pmset`, Linux `systemd-inhibit`). The original settings are saved first and put back afterwards, also after a crash. On battery below `min_battery_percent` no new task starts until power is back.
+- `moonlighter stop` ends the night after the current task; the next `moonlighter start` resumes it.
+- The token budget is a hard stop. When tasks no longer fit, the daemon sends a push notice and waits `topup_wait_minutes` for `moonlighter topup <tokens>` (or the phone app). No answer: the night ends and the report lists the dropped tasks. `max_topup_tokens` caps what one night accepts.
+
+## Phone app
+
+Set `api.enabled: true` and `api.host` to your Tailscale address, start a night, then run `moonlighter pair` and scan the QR code with your phone. The app shows tonight's timeline, the budget burn-down, what needs you, and lets you request a top-up, stop the night or leave a note. Notes are saved in the morning report; the crew does not act on them automatically yet. `moonlighter devices --revoke <name>` removes a phone. Only hashes of pairing tokens and device keys are stored, and the server never writes to the ledger.
+
 ## Tools used to build this
 
 - Tirion, with Vortex (SonarQube) checks

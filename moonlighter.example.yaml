@@ -25,6 +25,14 @@ sonar:
   project_key: your-org_your-project
   gate_timeout_minutes: 15
 
+# Phone app API, served by `moonlighter start` while it runs. Off by default.
+# Pair a phone with `moonlighter pair`. To reach it from the phone, set host to this machine's
+# Tailscale address (127.0.0.1 is only reachable from this machine).
+api:
+  enabled: false
+  host: 127.0.0.1
+  port: 8787                           # 1-65535
+
 guardrails: guardrails.yaml
 # Goals the night works toward (coverage targets, issue limits); their tasks are planned first.
 # goals: goals.yaml

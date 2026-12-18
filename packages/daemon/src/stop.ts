@@ -34,6 +34,12 @@ export function daemonRunning(stateDir: string): boolean {
   }
 }
 
+/** Asks the running daemon to stop between tasks. Does not wait. */
+export function writeStopRequest(stateDir: string): void {
+  mkdirSync(stateDir, { recursive: true });
+  writeFileSync(stopFlagPath(stateDir), new Date().toISOString());
+}
+
 export interface StopOptions {
   /** How long to wait for the daemon to go away. Default 60 seconds. */
   waitMs?: number;
@@ -54,8 +60,7 @@ export async function requestStop(stateDir: string, options: StopOptions = {}): 
     const notes = await restoreStale(stateDir, { runner: options.runner });
     return { result: "no-daemon", messages: ["No Moonlighter night is running.", ...notes] };
   }
-  mkdirSync(stateDir, { recursive: true });
-  writeFileSync(stopFlagPath(stateDir), new Date().toISOString());
+  writeStopRequest(stateDir);
   const deadline = Date.now() + (options.waitMs ?? 60_000);
   while (Date.now() < deadline) {
     if (!existsSync(join(stateDir, LOCK_FILE))) {

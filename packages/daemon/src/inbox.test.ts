@@ -44,7 +44,7 @@ describe("inbox", () => {
     writeFileSync(join(inboxDir(d), "1000-b.json"), JSON.stringify(topup(2)));
     writeFileSync(join(inboxDir(d), "999-a.json"), JSON.stringify(topup(1)));
     writeFileSync(join(inboxDir(d), "1000-a.json"), JSON.stringify(topup(3)));
-    expect(takeInbox(d).map((m) => m.tokens)).toEqual([1, 3, 2]);
+    expect(takeInbox(d, ["topup"]).map((m) => m.tokens)).toEqual([1, 3, 2]);
     expect(readdirSync(inboxDir(d))).toEqual([]);
   });
 
@@ -90,7 +90,7 @@ describe("requestTopup", () => {
     expect(refused).toMatchObject({ ok: false, message: expect.stringContaining("No Moonlighter night is running") });
     expect(takeInbox(d)).toEqual([]);
     expect(requestTopup(d, 100, { force: true }).ok).toBe(true);
-    expect(takeInbox(d).map((m) => m.tokens)).toEqual([100]);
+    expect(takeInbox(d, ["topup"]).map((m) => m.tokens)).toEqual([100]);
   });
 
   it("posts to the inbox while a night is running", () => {
@@ -108,10 +108,64 @@ describe("inbox order", () => {
     try {
       const sent = Array.from({ length: 30 }, (_, i) => i + 1);
       for (const tokens of sent) postToInbox(d, topup(tokens));
-      expect(takeInbox(d).map((m) => m.tokens)).toEqual(sent);
+      expect(takeInbox(d, ["topup"]).map((m) => m.tokens)).toEqual(sent);
     } finally {
       now.mockRestore();
       rmSync(d, { recursive: true, force: true });
     }
+  });
+});
+
+describe("instruction messages and the type filter", () => {
+  const instruction = (text: string, kind: "instruction" | "goal" = "instruction") => ({
+    type: "instruction" as const,
+    kind,
+    text,
+    at: "2026-01-01T00:00:00.000Z",
+  });
+
+  it("round-trips an instruction and a goal", () => {
+    const d = dir();
+    postToInbox(d, instruction("do x"));
+    postToInbox(d, instruction("be great", "goal"));
+    expect(takeInbox(d)).toEqual([instruction("do x"), instruction("be great", "goal")]);
+  });
+
+  it("deletes invalid instructions", () => {
+    const d = dir();
+    mkdirSync(inboxDir(d));
+    const bad = [
+      { ...instruction("x"), text: "" },
+      { ...instruction("x"), text: "a".repeat(2001) },
+      { ...instruction("x"), kind: "wish" },
+      { ...instruction("x"), text: 5 },
+      { ...instruction("x"), at: undefined },
+    ];
+    bad.forEach((m, i) => writeFileSync(join(inboxDir(d), `${i + 1}-bad.json`), JSON.stringify(m)));
+    writeFileSync(join(inboxDir(d), "9-ok.json"), JSON.stringify(instruction("a".repeat(2000))));
+    expect(takeInbox(d)).toHaveLength(1);
+    expect(readdirSync(inboxDir(d))).toEqual([]);
+  });
+
+  it("takes only the requested types and leaves the rest in place, in order", () => {
+    const d = dir();
+    postToInbox(d, topup(1));
+    postToInbox(d, instruction("one"));
+    postToInbox(d, topup(2));
+    postToInbox(d, instruction("two"));
+    expect(takeInbox(d, ["topup"]).map((m) => m.type)).toEqual(["topup", "topup"]);
+    expect(readdirSync(inboxDir(d))).toHaveLength(2);
+    expect(takeInbox(d, ["topup"])).toEqual([]);
+    expect(takeInbox(d, ["instruction"]).map((m) => m.text)).toEqual(["one", "two"]);
+    expect(readdirSync(inboxDir(d))).toEqual([]);
+  });
+
+  it("still deletes invalid files when filtering", () => {
+    const d = dir();
+    mkdirSync(inboxDir(d));
+    writeFileSync(join(inboxDir(d), "1-garbage.json"), "nope");
+    postToInbox(d, instruction("keep"));
+    expect(takeInbox(d, ["topup"])).toEqual([]);
+    expect(readdirSync(inboxDir(d))).toHaveLength(1);
   });
 });

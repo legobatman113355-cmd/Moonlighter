@@ -35,6 +35,8 @@ export interface Config {
   /** Most extra tokens a night accepts in total, however many top-ups arrive. */
   maxTopupTokens: number;
   sonar: { url: string; projectKey: string | null; gateTimeoutMinutes: number };
+  /** The phone API served by `moonlighter start`. Off by default. */
+  api: { enabled: boolean; host: string; port: number };
 }
 
 function expandHome(value: string): string {
@@ -63,6 +65,14 @@ export function loadConfig(file: string): Config {
     }
     return value;
   };
+  const api = (raw.api ?? {}) as Record<string, any>;
+  const apiPort = api.port ?? 8787;
+  if (typeof apiPort !== "number" || !Number.isInteger(apiPort) || apiPort < 1 || apiPort > 65535) {
+    throw new Error(`${path}: "api.port" must be a whole number from 1 to 65535`);
+  }
+  if (api.host !== undefined && (typeof api.host !== "string" || api.host === "")) {
+    throw new Error(`${path}: "api.host" must be a non-empty string`);
+  }
   const dir = (value: string) => resolve(root, expandHome(value));
   return {
     repo: dir(need("repo")),
@@ -89,5 +99,6 @@ export function loadConfig(file: string): Config {
       projectKey: raw.sonar?.project_key ?? null,
       gateTimeoutMinutes: raw.sonar?.gate_timeout_minutes ?? 15,
     },
+    api: { enabled: api.enabled === true, host: api.host ?? "127.0.0.1", port: apiPort },
   };
 }

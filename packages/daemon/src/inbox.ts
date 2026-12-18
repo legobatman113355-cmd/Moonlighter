@@ -4,7 +4,12 @@ import { join } from "node:path";
 import { daemonRunning } from "./stop.ts";
 
 /** Messages for the running daemon. A union so more kinds (from the phone API, say) can be added. */
-export type InboxMessage = { type: "topup"; tokens: number; at: string };
+export type InboxMessage =
+  | { type: "topup"; tokens: number; at: string }
+  | { type: "instruction"; kind: "instruction" | "goal"; text: string; at: string };
+
+/** Longest instruction text, in characters. */
+export const MAX_INSTRUCTION_CHARS = 2000;
 
 export function inboxDir(stateDir: string): string {
   return join(stateDir, "inbox");
@@ -28,13 +33,29 @@ function parseMessage(text: string): InboxMessage | null {
   if (value?.type === "topup" && Number.isInteger(value.tokens) && value.tokens > 0 && typeof value.at === "string") {
     return { type: "topup", tokens: value.tokens, at: value.at };
   }
+  if (
+    value?.type === "instruction" &&
+    (value.kind === "instruction" || value.kind === "goal") &&
+    typeof value.text === "string" &&
+    value.text.length >= 1 &&
+    value.text.length <= MAX_INSTRUCTION_CHARS &&
+    typeof value.at === "string"
+  ) {
+    return { type: "instruction", kind: value.kind, text: value.text, at: value.at };
+  }
   return null;
 }
 
 const stamp = (name: string): number => Number.parseInt(name, 10) || 0;
 
-/** Reads and deletes every message, oldest first. Unreadable or invalid files are deleted and ignored. Never throws. */
-export function takeInbox(stateDir: string): InboxMessage[] {
+/**
+ * Reads and deletes every message, oldest first. Unreadable or invalid files are deleted and ignored. Never throws.
+ * With `types`, only messages of those types are taken; the others stay for their own consumer.
+ */
+export function takeInbox<T extends InboxMessage["type"] = InboxMessage["type"]>(
+  stateDir: string,
+  types?: T[],
+): Extract<InboxMessage, { type: T }>[] {
   const dir = inboxDir(stateDir);
   let names: string[];
   try {
@@ -48,6 +69,7 @@ export function takeInbox(stateDir: string): InboxMessage[] {
     const file = join(dir, name);
     try {
       const message = parseMessage(readFileSync(file, "utf8"));
+      if (message && types && !(types as string[]).includes(message.type)) continue;
       if (message) messages.push(message);
     } catch {
       // Unreadable or not JSON: dropped below.
@@ -58,7 +80,7 @@ export function takeInbox(stateDir: string): InboxMessage[] {
       // A file that cannot be deleted is retried on the next call.
     }
   }
-  return messages;
+  return messages as Extract<InboxMessage, { type: T }>[];
 }
 
 export interface TopupResult {

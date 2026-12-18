@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+﻿import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -24,7 +24,7 @@ vi.mock("@moonlighter/agents", async (importOriginal) => ({
 vi.mock("@moonlighter/policy", () => ({ loadPolicy: () => ({}) }));
 vi.mock("./task.ts", () => ({ runTask: mocks.runTask, STEPS: [] }));
 
-import { postToInbox } from "./inbox.ts";
+import { postToInbox, takeInbox } from "./inbox.ts";
 import { Ledger } from "./ledger.ts";
 import { goalStatuses, ledgerPath, planFromSonar, planWithGoals, reportDir, runNight } from "./night.ts";
 
@@ -520,4 +520,64 @@ describe("awake mode, power watchdog and stop", () => {
     expect(mocks.runTask).not.toHaveBeenCalled();
     expect(kinds(config).kinds).toContain("power-pause");
   });
+});
+
+describe("instructions from the phone", () => {
+  const events = (config: Config) => {
+    const ledger = new Ledger(ledgerPath(config));
+    try {
+      return ledger.events(ledger.latestNight()!.id);
+    } finally {
+      ledger.close();
+    }
+  };
+  const send = (config: Config, text: string, kind: "instruction" | "goal" = "instruction") =>
+    postToInbox(config.stateDir, { type: "instruction", kind, text, at: "2026-12-18T01:00:00.000Z" });
+
+  it("records instructions between tasks, shows them in the report and leaves top-ups in the inbox", async () => {
+    const config = makeConfig();
+    mocks.runTask.mockImplementation(async ({ ledger, night, task }: any) => {
+      const outcome = { status: "done", branch: "b", sha: "abcdef1234567", files: ["src/a.ts"], gate: { status: "passed", pr: 1, url: "u" } };
+      await ledger.once(night.id, task.id, "record", async () => outcome);
+      if (task.id === "a") {
+        send(config, "focus on the parser", "goal");
+        postToInbox(config.stateDir, { type: "topup", tokens: 5, at: "x" });
+      }
+      return outcome;
+    });
+    expect(await runNight(config, { plan: async () => [task("a"), task("b")] })).toBe("finished");
+    const saved = events(config).filter((e) => e.kind === "instruction");
+    expect(saved.map((e) => JSON.parse(e.detail))).toEqual([{ kind: "goal", text: "focus on the parser" }]);
+    expect(takeInbox(config.stateDir).map((m) => m.type)).toEqual(["topup"]);
+    const ledger = new Ledger(ledgerPath(config));
+    const night = ledger.latestNight()!;
+    ledger.close();
+    const report = readFileSync(join(reportDir(config, night), "report.md"), "utf8");
+    expect(report).toContain("## Messages from you");
+    expect(report).toContain("(goal): focus on the parser");
+    expect(report).not.toContain("`instruction`");
+  });
+
+  it("does not take instructions while waiting for a top-up, but records them at the next checkpoint", async () => {
+    recordWith("done");
+    const config = makeConfig();
+    mkdirSync(config.stateDir, { recursive: true });
+    const run = runNight(config, { plan: async () => [task("big", 1500)], topupWaitMs: 5000, topupPollMs: 10 });
+    for (let i = 0; i < 500 && !events0(config).includes("topup-request"); i++) await new Promise((r) => setTimeout(r, 10));
+    send(config, "hello");
+    postToInbox(config.stateDir, { type: "topup", tokens: 600, at: new Date().toISOString() });
+    expect(await run).toBe("finished");
+    const kinds = events(config).map((e) => e.kind);
+    expect(kinds).toContain("topup");
+    expect(kinds).toContain("instruction");
+  });
+
+  function events0(config: Config): string[] {
+    if (!existsSync(ledgerPath(config))) return [];
+    try {
+      return events(config).map((e) => e.kind);
+    } catch {
+      return [];
+    }
+  }
 });

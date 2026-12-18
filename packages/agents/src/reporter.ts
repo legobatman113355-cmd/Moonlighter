@@ -23,6 +23,13 @@ export interface GoalReport {
   planned: number;
 }
 
+/** A message the user sent from the phone during the night. */
+export interface MessageReport {
+  at: string;
+  kind: "instruction" | "goal";
+  text: string;
+}
+
 export interface NightReport {
   id: string;
   startedAt: string;
@@ -34,6 +41,8 @@ export interface NightReport {
   tasks: TaskReport[];
   dropped: Task[];
   goals?: GoalReport[];
+  /** Instructions and goals sent from the phone; absent when there were none. */
+  messages?: MessageReport[];
   events: { at: string; kind: string; detail: string }[];
 }
 
@@ -89,6 +98,16 @@ export function renderReport(night: NightReport): string {
     "What went wrong",
     night.events.map((e) => `- ${e.at} \`${e.kind}\` ${e.detail}`),
   );
+  if (night.messages?.length) {
+    lines.push(
+      "## Messages from you",
+      "",
+      ...night.messages.map((m) => `- ${m.at} (${m.kind}): ${m.text.split("\n").join("\n  ")}`),
+      "",
+      "Moonlighter saved these but does not act on them automatically yet.",
+      "",
+    );
+  }
   return lines.join("\n");
 }
 

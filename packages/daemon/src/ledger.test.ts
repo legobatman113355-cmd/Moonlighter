@@ -164,3 +164,62 @@ describe("report", () => {
     expect(ledger.report(n, "tripwire").dropped).toEqual([]);
   });
 });
+
+describe("eventsAfter", () => {
+  it("returns the latest night's events after a rowid, oldest first, with a limit", () => {
+    ledger.createNight(night("old", "2026-01-01T00:00:00.000Z"));
+    ledger.createNight(night("new", "2026-02-01T00:00:00.000Z"));
+    ledger.event("old", "x", "other night");
+    ledger.event("new", "a", "1");
+    ledger.event("new", "b", "2");
+    ledger.event("new", "c", "3");
+    const all = ledger.eventsAfter(0);
+    expect(all.map((e) => e.kind)).toEqual(["a", "b", "c"]);
+    expect(all[0]).toMatchObject({ night: "new", detail: "1" });
+    expect(all[1]!.id).toBeGreaterThan(all[0]!.id);
+    expect(ledger.eventsAfter(all[0]!.id).map((e) => e.kind)).toEqual(["b", "c"]);
+    expect(ledger.eventsAfter(0, 2).map((e) => e.kind)).toEqual(["a", "b"]);
+    expect(ledger.eventsAfter(all[2]!.id)).toEqual([]);
+  });
+
+  it("is empty without a night, and recentEvents returns the tail", () => {
+    expect(ledger.eventsAfter(0)).toEqual([]);
+    expect(ledger.recentEvents(5)).toEqual([]);
+    ledger.createNight(night("n", "2026-01-01T00:00:00.000Z"));
+    for (const kind of ["a", "b", "c"]) ledger.event("n", kind, "");
+    expect(ledger.recentEvents(2).map((e) => e.kind)).toEqual(["b", "c"]);
+  });
+});
+
+describe("read-only ledger", () => {
+  it("reads what another connection writes and refuses to write or to create a file", () => {
+    const file = join(root, "ro", "ledger.db");
+    const writer = new Ledger(file);
+    const reader = new Ledger(file, { readonly: true });
+    try {
+      writer.createNight(night("n", "2026-01-01T00:00:00.000Z"));
+      writer.event("n", "a", "1");
+      expect(reader.latestNight()?.id).toBe("n");
+      expect(reader.eventsAfter(0).map((e) => e.kind)).toEqual(["a"]);
+      expect(() => reader.event("n", "b", "2")).toThrow();
+    } finally {
+      reader.close();
+      writer.close();
+    }
+    expect(() => new Ledger(join(root, "ro", "missing.db"), { readonly: true })).toThrow();
+  });
+});
+
+describe("report messages", () => {
+  it("lists instruction events as messages and keeps them out of the notable events", () => {
+    const n = night("m", "2026-01-01T00:00:00.000Z");
+    ledger.createNight(n);
+    ledger.event("m", "instruction", JSON.stringify({ kind: "goal", text: "ship it" }));
+    ledger.event("m", "instruction", "not json");
+    ledger.event("m", "instruction", JSON.stringify({ kind: "weird", text: "hi" }));
+    const report = ledger.report(n, "finished");
+    expect(report.messages).toMatchObject([{ kind: "goal", text: "ship it" }, { kind: "instruction", text: "hi" }]);
+    expect(report.events).toEqual([]);
+    expect(ledger.report(night("none", "2026-01-02T00:00:00.000Z"), "finished").messages).toBeUndefined();
+  });
+});

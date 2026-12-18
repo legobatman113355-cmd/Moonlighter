@@ -133,3 +133,16 @@ describe("Dispatcher", () => {
     expect(await notify("hi", (async () => new Response("")) as typeof fetch)).toBe(true);
   });
 });
+
+describe("renderReport messages", () => {
+  const base: NightReport = { id: "n4", startedAt: "2026-12-18T00:00:00Z", status: "finished", budgetTokens: 10, tasks: [], dropped: [], events: [] };
+
+  it("lists messages from the phone with the not-acted-on note, only when there are any", () => {
+    expect(renderReport(base)).not.toContain("Messages from you");
+    expect(renderReport({ ...base, messages: [] })).not.toContain("Messages from you");
+    const md = renderReport({ ...base, messages: [{ at: "2026-12-18T01:00:00.000Z", kind: "goal", text: "line1\nline2" }] });
+    expect(md).toContain("## Messages from you");
+    expect(md).toContain("- 2026-12-18T01:00:00.000Z (goal): line1\n  line2");
+    expect(md).toContain("Moonlighter saved these but does not act on them automatically yet.");
+  });
+});

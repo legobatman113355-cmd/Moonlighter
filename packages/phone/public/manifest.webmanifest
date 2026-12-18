@@ -1,0 +1,11 @@
+{
+  "name": "Moonlighter",
+  "short_name": "Moonlighter",
+  "description": "Watch the night crew and answer when it needs you.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1530",
+  "theme_color": "#0b1530",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
