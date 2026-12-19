@@ -1,0 +1,1272 @@
+2026-12-18T11:28:12.485Z  daemon      night c6450e1f: started with 155 tasks
+2026-12-18T11:28:12.489Z  awake       could not read LIDACTION from powercfg; it is left alone
+2026-12-18T11:28:12.491Z  awake       keeping the machine awake on AC power (lid close and sleep timeout disabled)
+2026-12-18T11:28:13.754Z  planner     types-packages-agents-src-config-ts: step 1 of 7, plan
+2026-12-18T11:28:13.937Z  worker      types-packages-agents-src-config-ts: step 2 of 7, worktree
+2026-12-18T11:28:34.265Z  worker      types-packages-agents-src-config-ts: step 3 of 7, tirion
+2026-12-18T11:32:33.655Z  daemon      pull-the-plug test: killing this process now
+2026-12-18T11:32:42.243Z  daemon      night c6450e1f: restarted after an interruption
+2026-12-18T11:32:42.249Z  awake       restored the power settings saved by an earlier run
+2026-12-18T11:32:42.250Z  awake       could not read LIDACTION from powercfg; it is left alone
+2026-12-18T11:32:42.251Z  awake       keeping the machine awake on AC power (lid close and sleep timeout disabled)
+2026-12-18T11:32:42.805Z  daemon      types-packages-agents-src-config-ts: resumed at step 3 of 7; skipping plan, worktree
+2026-12-18T11:32:42.828Z  worker      types-packages-agents-src-config-ts: step 3 of 7, tirion
+2026-12-18T11:36:41.084Z  verifier    types-packages-agents-src-config-ts: step 4 of 7, verify
+2026-12-18T11:36:53.355Z  verifier    types-packages-agents-src-config-ts: step 5 of 7, commit
+2026-12-18T11:36:53.481Z  verifier    types-packages-agents-src-config-ts: step 6 of 7, gate
+2026-12-18T11:36:53.485Z  reporter    types-packages-agents-src-config-ts: step 7 of 7, record
+2026-12-18T11:36:56.779Z  reporter    types-packages-agents-src-config-ts: done
+2026-12-18T11:36:57.369Z  planner     types-packages-agents-src-dispatcher-ts: step 1 of 7, plan
+2026-12-18T11:36:57.452Z  worker      types-packages-agents-src-dispatcher-ts: step 2 of 7, worktree
+2026-12-18T11:37:06.661Z  worker      types-packages-agents-src-dispatcher-ts: step 3 of 7, tirion
+2026-12-18T11:37:22.033Z  verifier    types-packages-agents-src-dispatcher-ts: step 4 of 7, verify
+2026-12-18T11:37:22.351Z  verifier    types-packages-agents-src-dispatcher-ts: step 5 of 7, commit
+2026-12-18T11:37:22.356Z  verifier    types-packages-agents-src-dispatcher-ts: step 6 of 7, gate
+2026-12-18T11:37:22.361Z  reporter    types-packages-agents-src-dispatcher-ts: step 7 of 7, record
+2026-12-18T11:37:26.303Z  reporter    types-packages-agents-src-dispatcher-ts: needs_you
+2026-12-18T11:37:26.880Z  planner     types-packages-agents-src-exec-ts: step 1 of 7, plan
+2026-12-18T11:37:26.949Z  worker      types-packages-agents-src-exec-ts: step 2 of 7, worktree
+2026-12-18T11:37:36.556Z  worker      types-packages-agents-src-exec-ts: step 3 of 7, tirion
+2026-12-18T11:37:51.993Z  verifier    types-packages-agents-src-exec-ts: step 4 of 7, verify
+2026-12-18T11:37:52.320Z  verifier    types-packages-agents-src-exec-ts: step 5 of 7, commit
+2026-12-18T11:37:52.325Z  verifier    types-packages-agents-src-exec-ts: step 6 of 7, gate
+2026-12-18T11:37:52.330Z  reporter    types-packages-agents-src-exec-ts: step 7 of 7, record
+2026-12-18T11:37:56.176Z  reporter    types-packages-agents-src-exec-ts: needs_you
+2026-12-18T11:37:56.761Z  planner     types-packages-agents-src-gate-ts: step 1 of 7, plan
+2026-12-18T11:37:56.836Z  worker      types-packages-agents-src-gate-ts: step 2 of 7, worktree
+2026-12-18T11:38:06.165Z  worker      types-packages-agents-src-gate-ts: step 3 of 7, tirion
+2026-12-18T11:38:18.879Z  verifier    types-packages-agents-src-gate-ts: step 4 of 7, verify
+2026-12-18T11:38:19.208Z  verifier    types-packages-agents-src-gate-ts: step 5 of 7, commit
+2026-12-18T11:38:19.214Z  verifier    types-packages-agents-src-gate-ts: step 6 of 7, gate
+2026-12-18T11:38:19.220Z  reporter    types-packages-agents-src-gate-ts: step 7 of 7, record
+2026-12-18T11:38:23.000Z  reporter    types-packages-agents-src-gate-ts: needs_you
+2026-12-18T11:38:23.565Z  planner     types-packages-agents-src-git-ts: step 1 of 7, plan
+2026-12-18T11:38:23.638Z  worker      types-packages-agents-src-git-ts: step 2 of 7, worktree
+2026-12-18T11:38:33.089Z  worker      types-packages-agents-src-git-ts: step 3 of 7, tirion
+2026-12-18T11:38:46.682Z  verifier    types-packages-agents-src-git-ts: step 4 of 7, verify
+2026-12-18T11:38:47.026Z  verifier    types-packages-agents-src-git-ts: step 5 of 7, commit
+2026-12-18T11:38:47.030Z  verifier    types-packages-agents-src-git-ts: step 6 of 7, gate
+2026-12-18T11:38:47.034Z  reporter    types-packages-agents-src-git-ts: step 7 of 7, record
+2026-12-18T11:38:50.718Z  reporter    types-packages-agents-src-git-ts: needs_you
+2026-12-18T11:38:51.293Z  planner     types-packages-agents-src-goals-ts: step 1 of 7, plan
+2026-12-18T11:38:51.373Z  worker      types-packages-agents-src-goals-ts: step 2 of 7, worktree
+2026-12-18T11:39:00.770Z  worker      types-packages-agents-src-goals-ts: step 3 of 7, tirion
+2026-12-18T11:42:51.809Z  verifier    types-packages-agents-src-goals-ts: step 4 of 7, verify
+2026-12-18T11:43:05.247Z  verifier    types-packages-agents-src-goals-ts: step 5 of 7, commit
+2026-12-18T11:43:05.395Z  verifier    types-packages-agents-src-goals-ts: step 6 of 7, gate
+2026-12-18T11:43:05.400Z  reporter    types-packages-agents-src-goals-ts: step 7 of 7, record
+2026-12-18T11:43:08.832Z  reporter    types-packages-agents-src-goals-ts: done
+2026-12-18T11:43:09.433Z  planner     types-packages-agents-src-index-ts: step 1 of 7, plan
+2026-12-18T11:43:09.511Z  worker      types-packages-agents-src-index-ts: step 2 of 7, worktree
+2026-12-18T11:43:18.776Z  worker      types-packages-agents-src-index-ts: step 3 of 7, tirion
+2026-12-18T11:43:33.636Z  verifier    types-packages-agents-src-index-ts: step 4 of 7, verify
+2026-12-18T11:43:33.990Z  verifier    types-packages-agents-src-index-ts: step 5 of 7, commit
+2026-12-18T11:43:33.995Z  verifier    types-packages-agents-src-index-ts: step 6 of 7, gate
+2026-12-18T11:43:34.000Z  reporter    types-packages-agents-src-index-ts: step 7 of 7, record
+2026-12-18T11:43:37.975Z  reporter    types-packages-agents-src-index-ts: needs_you
+2026-12-18T11:43:38.565Z  planner     types-packages-agents-src-planner-ts: step 1 of 7, plan
+2026-12-18T11:43:38.641Z  worker      types-packages-agents-src-planner-ts: step 2 of 7, worktree
+2026-12-18T11:43:47.940Z  worker      types-packages-agents-src-planner-ts: step 3 of 7, tirion
+2026-12-18T11:44:00.821Z  verifier    types-packages-agents-src-planner-ts: step 4 of 7, verify
+2026-12-18T11:44:01.158Z  verifier    types-packages-agents-src-planner-ts: step 5 of 7, commit
+2026-12-18T11:44:01.163Z  verifier    types-packages-agents-src-planner-ts: step 6 of 7, gate
+2026-12-18T11:44:01.168Z  reporter    types-packages-agents-src-planner-ts: step 7 of 7, record
+2026-12-18T11:44:05.050Z  reporter    types-packages-agents-src-planner-ts: needs_you
+2026-12-18T11:44:05.623Z  planner     types-packages-agents-src-reporter-ts: step 1 of 7, plan
+2026-12-18T11:44:05.697Z  worker      types-packages-agents-src-reporter-ts: step 2 of 7, worktree
+2026-12-18T11:44:15.136Z  worker      types-packages-agents-src-reporter-ts: step 3 of 7, tirion
+2026-12-18T11:44:27.748Z  verifier    types-packages-agents-src-reporter-ts: step 4 of 7, verify
+2026-12-18T11:44:28.136Z  verifier    types-packages-agents-src-reporter-ts: step 5 of 7, commit
+2026-12-18T11:44:28.143Z  verifier    types-packages-agents-src-reporter-ts: step 6 of 7, gate
+2026-12-18T11:44:28.149Z  reporter    types-packages-agents-src-reporter-ts: step 7 of 7, record
+2026-12-18T11:44:31.943Z  reporter    types-packages-agents-src-reporter-ts: needs_you
+2026-12-18T11:44:32.527Z  planner     types-packages-agents-src-sonar-ts: step 1 of 7, plan
+2026-12-18T11:44:32.598Z  worker      types-packages-agents-src-sonar-ts: step 2 of 7, worktree
+2026-12-18T11:44:42.046Z  worker      types-packages-agents-src-sonar-ts: step 3 of 7, tirion
+2026-12-18T11:48:34.488Z  verifier    types-packages-agents-src-sonar-ts: step 4 of 7, verify
+2026-12-18T11:48:47.642Z  verifier    types-packages-agents-src-sonar-ts: step 5 of 7, commit
+2026-12-18T11:48:47.773Z  verifier    types-packages-agents-src-sonar-ts: step 6 of 7, gate
+2026-12-18T11:48:47.777Z  reporter    types-packages-agents-src-sonar-ts: step 7 of 7, record
+2026-12-18T11:48:51.216Z  reporter    types-packages-agents-src-sonar-ts: done
+2026-12-18T11:48:51.828Z  planner     types-packages-agents-src-verifier-ts: step 1 of 7, plan
+2026-12-18T11:48:51.906Z  worker      types-packages-agents-src-verifier-ts: step 2 of 7, worktree
+2026-12-18T11:49:01.076Z  worker      types-packages-agents-src-verifier-ts: step 3 of 7, tirion
+2026-12-18T11:49:17.299Z  verifier    types-packages-agents-src-verifier-ts: step 4 of 7, verify
+2026-12-18T11:49:17.641Z  verifier    types-packages-agents-src-verifier-ts: step 5 of 7, commit
+2026-12-18T11:49:17.645Z  verifier    types-packages-agents-src-verifier-ts: step 6 of 7, gate
+2026-12-18T11:49:17.666Z  reporter    types-packages-agents-src-verifier-ts: step 7 of 7, record
+2026-12-18T11:49:21.936Z  reporter    types-packages-agents-src-verifier-ts: needs_you
+2026-12-18T11:49:22.503Z  planner     types-packages-agents-src-worker-ts: step 1 of 7, plan
+2026-12-18T11:49:22.573Z  worker      types-packages-agents-src-worker-ts: step 2 of 7, worktree
+2026-12-18T11:49:49.971Z  worker      types-packages-agents-src-worker-ts: step 3 of 7, tirion
+2026-12-18T11:53:31.941Z  verifier    types-packages-agents-src-worker-ts: step 4 of 7, verify
+2026-12-18T11:53:45.064Z  verifier    types-packages-agents-src-worker-ts: step 5 of 7, commit
+2026-12-18T11:53:45.209Z  verifier    types-packages-agents-src-worker-ts: step 6 of 7, gate
+2026-12-18T11:53:45.214Z  reporter    types-packages-agents-src-worker-ts: step 7 of 7, record
+2026-12-18T11:53:48.502Z  reporter    types-packages-agents-src-worker-ts: done
+2026-12-18T11:53:49.078Z  planner     types-packages-api-src-index-ts: step 1 of 7, plan
+2026-12-18T11:53:49.147Z  worker      types-packages-api-src-index-ts: step 2 of 7, worktree
+2026-12-18T11:53:58.431Z  worker      types-packages-api-src-index-ts: step 3 of 7, tirion
+2026-12-18T11:54:12.733Z  verifier    types-packages-api-src-index-ts: step 4 of 7, verify
+2026-12-18T11:54:13.076Z  verifier    types-packages-api-src-index-ts: step 5 of 7, commit
+2026-12-18T11:54:13.080Z  verifier    types-packages-api-src-index-ts: step 6 of 7, gate
+2026-12-18T11:54:13.085Z  reporter    types-packages-api-src-index-ts: step 7 of 7, record
+2026-12-18T11:54:16.951Z  reporter    types-packages-api-src-index-ts: needs_you
+2026-12-18T11:54:17.526Z  planner     types-packages-api-src-pairing-ts: step 1 of 7, plan
+2026-12-18T11:54:17.612Z  worker      types-packages-api-src-pairing-ts: step 2 of 7, worktree
+2026-12-18T11:54:27.560Z  worker      types-packages-api-src-pairing-ts: step 3 of 7, tirion
+2026-12-18T11:54:41.503Z  verifier    types-packages-api-src-pairing-ts: step 4 of 7, verify
+2026-12-18T11:54:41.847Z  verifier    types-packages-api-src-pairing-ts: step 5 of 7, commit
+2026-12-18T11:54:41.851Z  verifier    types-packages-api-src-pairing-ts: step 6 of 7, gate
+2026-12-18T11:54:41.856Z  reporter    types-packages-api-src-pairing-ts: step 7 of 7, record
+2026-12-18T11:54:45.745Z  reporter    types-packages-api-src-pairing-ts: needs_you
+2026-12-18T11:54:46.300Z  planner     types-packages-api-src-server-ts: step 1 of 7, plan
+2026-12-18T11:54:46.381Z  worker      types-packages-api-src-server-ts: step 2 of 7, worktree
+2026-12-18T11:54:55.649Z  worker      types-packages-api-src-server-ts: step 3 of 7, tirion
+2026-12-18T11:55:08.559Z  verifier    types-packages-api-src-server-ts: step 4 of 7, verify
+2026-12-18T11:55:08.898Z  verifier    types-packages-api-src-server-ts: step 5 of 7, commit
+2026-12-18T11:55:08.903Z  verifier    types-packages-api-src-server-ts: step 6 of 7, gate
+2026-12-18T11:55:08.907Z  reporter    types-packages-api-src-server-ts: step 7 of 7, record
+2026-12-18T11:55:12.792Z  reporter    types-packages-api-src-server-ts: needs_you
+2026-12-18T11:55:13.413Z  planner     types-packages-awake-src-awake-ts: step 1 of 7, plan
+2026-12-18T11:55:13.492Z  worker      types-packages-awake-src-awake-ts: step 2 of 7, worktree
+2026-12-18T11:55:22.731Z  worker      types-packages-awake-src-awake-ts: step 3 of 7, tirion
+2026-12-18T11:55:35.553Z  verifier    types-packages-awake-src-awake-ts: step 4 of 7, verify
+2026-12-18T11:55:35.910Z  verifier    types-packages-awake-src-awake-ts: step 5 of 7, commit
+2026-12-18T11:55:35.915Z  verifier    types-packages-awake-src-awake-ts: step 6 of 7, gate
+2026-12-18T11:55:35.919Z  reporter    types-packages-awake-src-awake-ts: step 7 of 7, record
+2026-12-18T11:55:39.826Z  reporter    types-packages-awake-src-awake-ts: needs_you
+2026-12-18T11:55:40.416Z  planner     types-packages-awake-src-index-ts: step 1 of 7, plan
+2026-12-18T11:55:40.495Z  worker      types-packages-awake-src-index-ts: step 2 of 7, worktree
+2026-12-18T11:55:49.726Z  worker      types-packages-awake-src-index-ts: step 3 of 7, tirion
+2026-12-18T11:56:05.057Z  verifier    types-packages-awake-src-index-ts: step 4 of 7, verify
+2026-12-18T11:56:05.404Z  verifier    types-packages-awake-src-index-ts: step 5 of 7, commit
+2026-12-18T11:56:05.408Z  verifier    types-packages-awake-src-index-ts: step 6 of 7, gate
+2026-12-18T11:56:05.413Z  reporter    types-packages-awake-src-index-ts: step 7 of 7, record
+2026-12-18T11:56:09.264Z  reporter    types-packages-awake-src-index-ts: needs_you
+2026-12-18T11:56:09.849Z  planner     types-packages-awake-src-power-ts: step 1 of 7, plan
+2026-12-18T11:56:09.929Z  worker      types-packages-awake-src-power-ts: step 2 of 7, worktree
+2026-12-18T11:56:19.378Z  worker      types-packages-awake-src-power-ts: step 3 of 7, tirion
+2026-12-18T11:56:32.657Z  verifier    types-packages-awake-src-power-ts: step 4 of 7, verify
+2026-12-18T11:56:33.002Z  verifier    types-packages-awake-src-power-ts: step 5 of 7, commit
+2026-12-18T11:56:33.007Z  verifier    types-packages-awake-src-power-ts: step 6 of 7, gate
+2026-12-18T11:56:33.012Z  reporter    types-packages-awake-src-power-ts: step 7 of 7, record
+2026-12-18T11:56:36.857Z  reporter    types-packages-awake-src-power-ts: needs_you
+2026-12-18T11:56:37.450Z  planner     types-packages-awake-src-runner-ts: step 1 of 7, plan
+2026-12-18T11:56:37.532Z  worker      types-packages-awake-src-runner-ts: step 2 of 7, worktree
+2026-12-18T11:56:46.992Z  worker      types-packages-awake-src-runner-ts: step 3 of 7, tirion
+2026-12-18T11:57:00.124Z  verifier    types-packages-awake-src-runner-ts: step 4 of 7, verify
+2026-12-18T11:57:00.484Z  verifier    types-packages-awake-src-runner-ts: step 5 of 7, commit
+2026-12-18T11:57:00.489Z  verifier    types-packages-awake-src-runner-ts: step 6 of 7, gate
+2026-12-18T11:57:00.494Z  reporter    types-packages-awake-src-runner-ts: step 7 of 7, record
+2026-12-18T11:57:04.307Z  reporter    types-packages-awake-src-runner-ts: needs_you
+2026-12-18T11:57:04.885Z  planner     types-packages-budget-src-index-ts: step 1 of 7, plan
+2026-12-18T11:57:04.960Z  worker      types-packages-budget-src-index-ts: step 2 of 7, worktree
+2026-12-18T11:57:14.442Z  worker      types-packages-budget-src-index-ts: step 3 of 7, tirion
+2026-12-18T11:57:28.776Z  verifier    types-packages-budget-src-index-ts: step 4 of 7, verify
+2026-12-18T11:57:29.169Z  verifier    types-packages-budget-src-index-ts: step 5 of 7, commit
+2026-12-18T11:57:29.173Z  verifier    types-packages-budget-src-index-ts: step 6 of 7, gate
+2026-12-18T11:57:29.179Z  reporter    types-packages-budget-src-index-ts: step 7 of 7, record
+2026-12-18T11:57:33.156Z  reporter    types-packages-budget-src-index-ts: needs_you
+2026-12-18T11:57:33.752Z  planner     types-packages-cli-src-index-ts: step 1 of 7, plan
+2026-12-18T11:57:33.828Z  worker      types-packages-cli-src-index-ts: step 2 of 7, worktree
+2026-12-18T11:57:43.375Z  worker      types-packages-cli-src-index-ts: step 3 of 7, tirion
+2026-12-18T11:57:57.778Z  verifier    types-packages-cli-src-index-ts: step 4 of 7, verify
+2026-12-18T11:57:58.132Z  verifier    types-packages-cli-src-index-ts: step 5 of 7, commit
+2026-12-18T11:57:58.137Z  verifier    types-packages-cli-src-index-ts: step 6 of 7, gate
+2026-12-18T11:57:58.141Z  reporter    types-packages-cli-src-index-ts: step 7 of 7, record
+2026-12-18T11:58:02.039Z  reporter    types-packages-cli-src-index-ts: needs_you
+2026-12-18T11:58:02.627Z  planner     types-packages-daemon-src-chaos-ts: step 1 of 7, plan
+2026-12-18T11:58:02.702Z  worker      types-packages-daemon-src-chaos-ts: step 2 of 7, worktree
+2026-12-18T11:58:12.296Z  worker      types-packages-daemon-src-chaos-ts: step 3 of 7, tirion
+2026-12-18T11:58:27.519Z  verifier    types-packages-daemon-src-chaos-ts: step 4 of 7, verify
+2026-12-18T11:58:27.894Z  verifier    types-packages-daemon-src-chaos-ts: step 5 of 7, commit
+2026-12-18T11:58:27.899Z  verifier    types-packages-daemon-src-chaos-ts: step 6 of 7, gate
+2026-12-18T11:58:27.905Z  reporter    types-packages-daemon-src-chaos-ts: step 7 of 7, record
+2026-12-18T11:58:31.886Z  reporter    types-packages-daemon-src-chaos-ts: needs_you
+2026-12-18T11:58:32.476Z  planner     types-packages-daemon-src-inbox-ts: step 1 of 7, plan
+2026-12-18T11:58:32.554Z  worker      types-packages-daemon-src-inbox-ts: step 2 of 7, worktree
+2026-12-18T11:58:42.064Z  worker      types-packages-daemon-src-inbox-ts: step 3 of 7, tirion
+2026-12-18T12:02:36.415Z  verifier    types-packages-daemon-src-inbox-ts: step 4 of 7, verify
+2026-12-18T12:02:49.320Z  verifier    types-packages-daemon-src-inbox-ts: step 5 of 7, commit
+2026-12-18T12:02:49.461Z  verifier    types-packages-daemon-src-inbox-ts: step 6 of 7, gate
+2026-12-18T12:02:49.467Z  reporter    types-packages-daemon-src-inbox-ts: step 7 of 7, record
+2026-12-18T12:02:52.984Z  reporter    types-packages-daemon-src-inbox-ts: done
+2026-12-18T12:02:53.575Z  planner     types-packages-daemon-src-index-ts: step 1 of 7, plan
+2026-12-18T12:02:53.644Z  worker      types-packages-daemon-src-index-ts: step 2 of 7, worktree
+2026-12-18T12:03:06.559Z  worker      types-packages-daemon-src-index-ts: step 3 of 7, tirion
+2026-12-18T12:03:25.626Z  verifier    types-packages-daemon-src-index-ts: step 4 of 7, verify
+2026-12-18T12:03:25.991Z  verifier    types-packages-daemon-src-index-ts: step 5 of 7, commit
+2026-12-18T12:03:25.997Z  verifier    types-packages-daemon-src-index-ts: step 6 of 7, gate
+2026-12-18T12:03:26.002Z  reporter    types-packages-daemon-src-index-ts: step 7 of 7, record
+2026-12-18T12:03:30.090Z  reporter    types-packages-daemon-src-index-ts: needs_you
+2026-12-18T12:03:30.701Z  planner     types-packages-daemon-src-ledger-ts: step 1 of 7, plan
+2026-12-18T12:03:30.775Z  worker      types-packages-daemon-src-ledger-ts: step 2 of 7, worktree
+2026-12-18T12:03:40.287Z  worker      types-packages-daemon-src-ledger-ts: step 3 of 7, tirion
+2026-12-18T12:07:33.051Z  verifier    types-packages-daemon-src-ledger-ts: step 4 of 7, verify
+2026-12-18T12:07:46.212Z  verifier    types-packages-daemon-src-ledger-ts: step 5 of 7, commit
+2026-12-18T12:07:46.339Z  verifier    types-packages-daemon-src-ledger-ts: step 6 of 7, gate
+2026-12-18T12:07:46.344Z  reporter    types-packages-daemon-src-ledger-ts: step 7 of 7, record
+2026-12-18T12:07:49.677Z  reporter    types-packages-daemon-src-ledger-ts: done
+2026-12-18T12:07:50.255Z  planner     types-packages-daemon-src-lock-ts: step 1 of 7, plan
+2026-12-18T12:07:50.327Z  worker      types-packages-daemon-src-lock-ts: step 2 of 7, worktree
+2026-12-18T12:07:59.812Z  worker      types-packages-daemon-src-lock-ts: step 3 of 7, tirion
+2026-12-18T12:08:15.489Z  verifier    types-packages-daemon-src-lock-ts: step 4 of 7, verify
+2026-12-18T12:08:15.839Z  verifier    types-packages-daemon-src-lock-ts: step 5 of 7, commit
+2026-12-18T12:08:15.844Z  verifier    types-packages-daemon-src-lock-ts: step 6 of 7, gate
+2026-12-18T12:08:15.848Z  reporter    types-packages-daemon-src-lock-ts: step 7 of 7, record
+2026-12-18T12:08:19.541Z  reporter    types-packages-daemon-src-lock-ts: needs_you
+2026-12-18T12:08:20.111Z  planner     types-packages-daemon-src-log-ts: step 1 of 7, plan
+2026-12-18T12:08:20.181Z  worker      types-packages-daemon-src-log-ts: step 2 of 7, worktree
+2026-12-18T12:08:29.556Z  worker      types-packages-daemon-src-log-ts: step 3 of 7, tirion
+2026-12-18T12:08:44.674Z  verifier    types-packages-daemon-src-log-ts: step 4 of 7, verify
+2026-12-18T12:08:45.014Z  verifier    types-packages-daemon-src-log-ts: step 5 of 7, commit
+2026-12-18T12:08:45.018Z  verifier    types-packages-daemon-src-log-ts: step 6 of 7, gate
+2026-12-18T12:08:45.023Z  reporter    types-packages-daemon-src-log-ts: step 7 of 7, record
+2026-12-18T12:08:48.764Z  reporter    types-packages-daemon-src-log-ts: needs_you
+2026-12-18T12:08:49.298Z  planner     types-packages-daemon-src-night-ts: step 1 of 7, plan
+2026-12-18T12:08:49.380Z  worker      types-packages-daemon-src-night-ts: step 2 of 7, worktree
+2026-12-18T12:08:58.647Z  worker      types-packages-daemon-src-night-ts: step 3 of 7, tirion
+2026-12-18T12:09:12.835Z  verifier    types-packages-daemon-src-night-ts: step 4 of 7, verify
+2026-12-18T12:09:13.194Z  verifier    types-packages-daemon-src-night-ts: step 5 of 7, commit
+2026-12-18T12:09:13.206Z  verifier    types-packages-daemon-src-night-ts: step 6 of 7, gate
+2026-12-18T12:09:13.210Z  reporter    types-packages-daemon-src-night-ts: step 7 of 7, record
+2026-12-18T12:09:18.030Z  reporter    types-packages-daemon-src-night-ts: needs_you
+2026-12-18T12:09:18.567Z  planner     types-packages-daemon-src-stop-ts: step 1 of 7, plan
+2026-12-18T12:09:18.636Z  worker      types-packages-daemon-src-stop-ts: step 2 of 7, worktree
+2026-12-18T12:09:53.683Z  worker      types-packages-daemon-src-stop-ts: step 3 of 7, tirion
+2026-12-18T12:10:12.021Z  verifier    types-packages-daemon-src-stop-ts: step 4 of 7, verify
+2026-12-18T12:10:12.357Z  verifier    types-packages-daemon-src-stop-ts: step 5 of 7, commit
+2026-12-18T12:10:12.362Z  verifier    types-packages-daemon-src-stop-ts: step 6 of 7, gate
+2026-12-18T12:10:12.367Z  reporter    types-packages-daemon-src-stop-ts: step 7 of 7, record
+2026-12-18T12:10:16.254Z  reporter    types-packages-daemon-src-stop-ts: needs_you
+2026-12-18T12:10:16.829Z  planner     types-packages-daemon-src-task-ts: step 1 of 7, plan
+2026-12-18T12:10:16.903Z  worker      types-packages-daemon-src-task-ts: step 2 of 7, worktree
+2026-12-18T12:10:26.012Z  worker      types-packages-daemon-src-task-ts: step 3 of 7, tirion
+2026-12-18T12:14:37.102Z  verifier    types-packages-daemon-src-task-ts: step 4 of 7, verify
+2026-12-18T12:14:49.458Z  verifier    types-packages-daemon-src-task-ts: step 5 of 7, commit
+2026-12-18T12:14:49.603Z  verifier    types-packages-daemon-src-task-ts: step 6 of 7, gate
+2026-12-18T12:14:49.608Z  reporter    types-packages-daemon-src-task-ts: step 7 of 7, record
+2026-12-18T12:14:53.589Z  reporter    types-packages-daemon-src-task-ts: done
+2026-12-18T12:14:54.183Z  planner     types-packages-policy-src-index-ts: step 1 of 7, plan
+2026-12-18T12:14:54.255Z  worker      types-packages-policy-src-index-ts: step 2 of 7, worktree
+2026-12-18T12:15:03.773Z  worker      types-packages-policy-src-index-ts: step 3 of 7, tirion
+2026-12-18T12:15:16.295Z  verifier    types-packages-policy-src-index-ts: step 4 of 7, verify
+2026-12-18T12:15:16.621Z  verifier    types-packages-policy-src-index-ts: step 5 of 7, commit
+2026-12-18T12:15:16.625Z  verifier    types-packages-policy-src-index-ts: step 6 of 7, gate
+2026-12-18T12:15:16.629Z  reporter    types-packages-policy-src-index-ts: step 7 of 7, record
+2026-12-18T12:15:20.432Z  reporter    types-packages-policy-src-index-ts: needs_you
+2026-12-18T12:15:20.985Z  planner     test-packages-agents-src-config-ts: step 1 of 7, plan
+2026-12-18T12:15:21.057Z  worker      test-packages-agents-src-config-ts: step 2 of 7, worktree
+2026-12-18T12:15:30.407Z  worker      test-packages-agents-src-config-ts: step 3 of 7, tirion
+2026-12-18T12:15:53.051Z  verifier    test-packages-agents-src-config-ts: step 4 of 7, verify
+2026-12-18T12:15:53.397Z  verifier    test-packages-agents-src-config-ts: step 5 of 7, commit
+2026-12-18T12:15:53.401Z  verifier    test-packages-agents-src-config-ts: step 6 of 7, gate
+2026-12-18T12:15:53.405Z  reporter    test-packages-agents-src-config-ts: step 7 of 7, record
+2026-12-18T12:15:57.287Z  reporter    test-packages-agents-src-config-ts: needs_you
+2026-12-18T12:15:57.876Z  planner     test-packages-agents-src-dispatcher-ts: step 1 of 7, plan
+2026-12-18T12:15:57.965Z  worker      test-packages-agents-src-dispatcher-ts: step 2 of 7, worktree
+2026-12-18T12:16:07.424Z  worker      test-packages-agents-src-dispatcher-ts: step 3 of 7, tirion
+2026-12-18T12:20:02.827Z  verifier    test-packages-agents-src-dispatcher-ts: step 4 of 7, verify
+2026-12-18T12:20:16.244Z  verifier    test-packages-agents-src-dispatcher-ts: step 5 of 7, commit
+2026-12-18T12:20:16.382Z  verifier    test-packages-agents-src-dispatcher-ts: step 6 of 7, gate
+2026-12-18T12:20:16.386Z  reporter    test-packages-agents-src-dispatcher-ts: step 7 of 7, record
+2026-12-18T12:20:19.808Z  reporter    test-packages-agents-src-dispatcher-ts: done
+2026-12-18T12:20:20.388Z  planner     test-packages-agents-src-exec-ts: step 1 of 7, plan
+2026-12-18T12:20:20.463Z  worker      test-packages-agents-src-exec-ts: step 2 of 7, worktree
+2026-12-18T12:20:29.826Z  worker      test-packages-agents-src-exec-ts: step 3 of 7, tirion
+2026-12-18T12:24:09.808Z  worker      test-packages-agents-src-exec-ts: Tirion's provider failed (efore it answered · try again; gave up after 5 reconnect attempts over 20s; try again next: retry it in the session with `tirion --resume sess_c9e30245b62288db`); waiting 60s, try 2 of 6
+2026-12-18T12:28:53.546Z  worker      test-packages-agents-src-exec-ts: Tirion's provider failed (efore it answered · try again; gave up after 5 reconnect attempts over 21s; try again next: retry it in the session with `tirion --resume sess_34cb4ead088e42ca`); waiting 120s, try 3 of 6
+2026-12-18T12:34:32.261Z  worker      test-packages-agents-src-exec-ts: Tirion's provider failed (efore it answered · try again; gave up after 5 reconnect attempts over 20s; try again next: retry it in the session with `tirion --resume sess_10ed516c15889b69`); waiting 180s, try 4 of 6
+2026-12-18T12:41:10.865Z  worker      test-packages-agents-src-exec-ts: Tirion's provider failed (efore it answered · try again; gave up after 5 reconnect attempts over 19s; try again next: retry it in the session with `tirion --resume sess_3c8718cb1350cc14`); waiting 240s, try 5 of 6
+2026-12-18T12:48:49.189Z  worker      test-packages-agents-src-exec-ts: Tirion's provider failed (efore it answered · try again; gave up after 5 reconnect attempts over 19s; try again next: retry it in the session with `tirion --resume sess_78a0937ec10e9eec`); waiting 300s, try 6 of 6
+2026-12-18T12:59:29.843Z  verifier    test-packages-agents-src-exec-ts: step 4 of 7, verify
+2026-12-18T12:59:42.449Z  verifier    test-packages-agents-src-exec-ts: step 5 of 7, commit
+2026-12-18T12:59:42.572Z  verifier    test-packages-agents-src-exec-ts: step 6 of 7, gate
+2026-12-18T12:59:42.576Z  reporter    test-packages-agents-src-exec-ts: step 7 of 7, record
+2026-12-18T12:59:46.374Z  reporter    test-packages-agents-src-exec-ts: done
+2026-12-18T12:59:47.300Z  planner     test-packages-agents-src-gate-ts: step 1 of 7, plan
+2026-12-18T12:59:47.372Z  worker      test-packages-agents-src-gate-ts: step 2 of 7, worktree
+2026-12-18T12:59:56.701Z  worker      test-packages-agents-src-gate-ts: step 3 of 7, tirion
+2026-12-18T13:00:20.534Z  verifier    test-packages-agents-src-gate-ts: step 4 of 7, verify
+2026-12-18T13:00:20.889Z  verifier    test-packages-agents-src-gate-ts: step 5 of 7, commit
+2026-12-18T13:00:20.893Z  verifier    test-packages-agents-src-gate-ts: step 6 of 7, gate
+2026-12-18T13:00:20.898Z  reporter    test-packages-agents-src-gate-ts: step 7 of 7, record
+2026-12-18T13:00:24.698Z  reporter    test-packages-agents-src-gate-ts: needs_you
+2026-12-18T13:00:25.271Z  planner     test-packages-agents-src-git-ts: step 1 of 7, plan
+2026-12-18T13:00:25.343Z  worker      test-packages-agents-src-git-ts: step 2 of 7, worktree
+2026-12-18T13:00:34.578Z  worker      test-packages-agents-src-git-ts: step 3 of 7, tirion
+2026-12-18T13:05:37.819Z  verifier    test-packages-agents-src-git-ts: step 4 of 7, verify
+2026-12-18T13:05:52.415Z  verifier    test-packages-agents-src-git-ts: step 5 of 7, commit
+2026-12-18T13:05:52.559Z  verifier    test-packages-agents-src-git-ts: step 6 of 7, gate
+2026-12-18T13:05:52.564Z  reporter    test-packages-agents-src-git-ts: step 7 of 7, record
+2026-12-18T13:05:55.958Z  reporter    test-packages-agents-src-git-ts: done
+2026-12-18T13:05:56.537Z  planner     test-packages-agents-src-goals-ts: step 1 of 7, plan
+2026-12-18T13:05:56.613Z  worker      test-packages-agents-src-goals-ts: step 2 of 7, worktree
+2026-12-18T13:06:05.796Z  worker      test-packages-agents-src-goals-ts: step 3 of 7, tirion
+2026-12-18T13:10:34.875Z  verifier    test-packages-agents-src-goals-ts: step 4 of 7, verify
+2026-12-18T13:10:48.095Z  verifier    test-packages-agents-src-goals-ts: step 5 of 7, commit
+2026-12-18T13:10:48.244Z  verifier    test-packages-agents-src-goals-ts: step 6 of 7, gate
+2026-12-18T13:10:48.250Z  reporter    test-packages-agents-src-goals-ts: step 7 of 7, record
+2026-12-18T13:10:51.694Z  reporter    test-packages-agents-src-goals-ts: done
+2026-12-18T13:10:52.279Z  planner     test-packages-agents-src-index-ts: step 1 of 7, plan
+2026-12-18T13:10:52.349Z  worker      test-packages-agents-src-index-ts: step 2 of 7, worktree
+2026-12-18T13:11:01.464Z  worker      test-packages-agents-src-index-ts: step 3 of 7, tirion
+2026-12-18T13:11:26.029Z  verifier    test-packages-agents-src-index-ts: step 4 of 7, verify
+2026-12-18T13:11:26.377Z  verifier    test-packages-agents-src-index-ts: step 5 of 7, commit
+2026-12-18T13:11:26.381Z  verifier    test-packages-agents-src-index-ts: step 6 of 7, gate
+2026-12-18T13:11:26.385Z  reporter    test-packages-agents-src-index-ts: step 7 of 7, record
+2026-12-18T13:11:30.163Z  reporter    test-packages-agents-src-index-ts: needs_you
+2026-12-18T13:11:30.728Z  planner     test-packages-agents-src-planner-ts: step 1 of 7, plan
+2026-12-18T13:11:30.804Z  worker      test-packages-agents-src-planner-ts: step 2 of 7, worktree
+2026-12-18T13:11:40.081Z  worker      test-packages-agents-src-planner-ts: step 3 of 7, tirion
+2026-12-18T13:15:42.602Z  worker      test-packages-agents-src-planner-ts: Tirion's provider failed (provider stream failed: Claude Code stopped before it answered · try again; try again next: retry it in the session with `tirion --resume sess_ad51eb1b78831ff4`); waiting 60s, try 2 of 6
+2026-12-18T13:20:29.890Z  worker      test-packages-agents-src-planner-ts: Tirion's provider failed (efore it answered · try again; gave up after 5 reconnect attempts over 19s; try again next: retry it in the session with `tirion --resume sess_3a75d221968bc77f`); waiting 120s, try 3 of 6
+2026-12-18T13:26:16.920Z  worker      test-packages-agents-src-planner-ts: Tirion's provider failed (efore it answered · try again; gave up after 5 reconnect attempts over 18s; try again next: retry it in the session with `tirion --resume sess_f49e1e51d08a3fe2`); waiting 180s, try 4 of 6
+2026-12-18T13:33:55.836Z  verifier    test-packages-agents-src-planner-ts: step 4 of 7, verify
+2026-12-18T13:34:08.120Z  verifier    test-packages-agents-src-planner-ts: step 5 of 7, commit
+2026-12-18T13:34:08.263Z  verifier    test-packages-agents-src-planner-ts: step 6 of 7, gate
+2026-12-18T13:34:08.267Z  reporter    test-packages-agents-src-planner-ts: step 7 of 7, record
+2026-12-18T13:34:11.585Z  reporter    test-packages-agents-src-planner-ts: done
+2026-12-18T13:34:12.127Z  planner     test-packages-agents-src-reporter-ts: step 1 of 7, plan
+2026-12-18T13:34:12.198Z  worker      test-packages-agents-src-reporter-ts: step 2 of 7, worktree
+2026-12-18T13:34:21.188Z  worker      test-packages-agents-src-reporter-ts: step 3 of 7, tirion
+2026-12-18T13:39:43.111Z  verifier    test-packages-agents-src-reporter-ts: step 4 of 7, verify
+2026-12-18T13:39:56.405Z  verifier    test-packages-agents-src-reporter-ts: step 5 of 7, commit
+2026-12-18T13:39:56.547Z  verifier    test-packages-agents-src-reporter-ts: step 6 of 7, gate
+2026-12-18T13:39:56.553Z  reporter    test-packages-agents-src-reporter-ts: step 7 of 7, record
+2026-12-18T13:39:59.992Z  reporter    test-packages-agents-src-reporter-ts: done
+2026-12-18T13:40:00.587Z  planner     test-packages-agents-src-sonar-ts: step 1 of 7, plan
+2026-12-18T13:40:00.661Z  worker      test-packages-agents-src-sonar-ts: step 2 of 7, worktree
+2026-12-18T13:40:09.944Z  worker      test-packages-agents-src-sonar-ts: step 3 of 7, tirion
+2026-12-18T13:44:15.973Z  verifier    test-packages-agents-src-sonar-ts: step 4 of 7, verify
+2026-12-18T13:44:29.149Z  verifier    test-packages-agents-src-sonar-ts: step 5 of 7, commit
+2026-12-18T13:44:29.288Z  verifier    test-packages-agents-src-sonar-ts: step 6 of 7, gate
+2026-12-18T13:44:29.293Z  reporter    test-packages-agents-src-sonar-ts: step 7 of 7, record
+2026-12-18T13:44:32.709Z  reporter    test-packages-agents-src-sonar-ts: done
+2026-12-18T13:44:33.277Z  planner     test-packages-agents-src-verifier-ts: step 1 of 7, plan
+2026-12-18T13:44:33.351Z  worker      test-packages-agents-src-verifier-ts: step 2 of 7, worktree
+2026-12-18T13:44:42.571Z  worker      test-packages-agents-src-verifier-ts: step 3 of 7, tirion
+2026-12-18T13:49:20.275Z  verifier    test-packages-agents-src-verifier-ts: step 4 of 7, verify
+2026-12-18T13:49:33.553Z  verifier    test-packages-agents-src-verifier-ts: step 5 of 7, commit
+2026-12-18T13:49:33.694Z  verifier    test-packages-agents-src-verifier-ts: step 6 of 7, gate
+2026-12-18T13:49:33.698Z  reporter    test-packages-agents-src-verifier-ts: step 7 of 7, record
+2026-12-18T13:49:37.075Z  reporter    test-packages-agents-src-verifier-ts: done
+2026-12-18T13:49:37.644Z  planner     test-packages-agents-src-worker-ts: step 1 of 7, plan
+2026-12-18T13:49:37.712Z  worker      test-packages-agents-src-worker-ts: step 2 of 7, worktree
+2026-12-18T13:49:46.956Z  worker      test-packages-agents-src-worker-ts: step 3 of 7, tirion
+2026-12-18T13:54:12.774Z  verifier    test-packages-agents-src-worker-ts: step 4 of 7, verify
+2026-12-18T13:54:25.858Z  verifier    test-packages-agents-src-worker-ts: step 5 of 7, commit
+2026-12-18T13:54:26.003Z  verifier    test-packages-agents-src-worker-ts: step 6 of 7, gate
+2026-12-18T13:54:26.008Z  reporter    test-packages-agents-src-worker-ts: step 7 of 7, record
+2026-12-18T13:54:30.031Z  reporter    test-packages-agents-src-worker-ts: done
+2026-12-18T13:54:30.621Z  planner     test-packages-api-src-index-ts: step 1 of 7, plan
+2026-12-18T13:54:30.705Z  worker      test-packages-api-src-index-ts: step 2 of 7, worktree
+2026-12-18T13:54:39.969Z  worker      test-packages-api-src-index-ts: step 3 of 7, tirion
+2026-12-18T13:55:04.285Z  verifier    test-packages-api-src-index-ts: step 4 of 7, verify
+2026-12-18T13:55:04.638Z  verifier    test-packages-api-src-index-ts: step 5 of 7, commit
+2026-12-18T13:55:04.647Z  verifier    test-packages-api-src-index-ts: step 6 of 7, gate
+2026-12-18T13:55:04.651Z  reporter    test-packages-api-src-index-ts: step 7 of 7, record
+2026-12-18T13:55:10.193Z  reporter    test-packages-api-src-index-ts: needs_you
+2026-12-18T13:55:10.765Z  planner     test-packages-api-src-pairing-ts: step 1 of 7, plan
+2026-12-18T13:55:10.842Z  worker      test-packages-api-src-pairing-ts: step 2 of 7, worktree
+2026-12-18T13:55:31.051Z  worker      test-packages-api-src-pairing-ts: step 3 of 7, tirion
+2026-12-18T13:55:52.452Z  verifier    test-packages-api-src-pairing-ts: step 4 of 7, verify
+2026-12-18T13:55:52.781Z  verifier    test-packages-api-src-pairing-ts: step 5 of 7, commit
+2026-12-18T13:55:52.785Z  verifier    test-packages-api-src-pairing-ts: step 6 of 7, gate
+2026-12-18T13:55:52.789Z  reporter    test-packages-api-src-pairing-ts: step 7 of 7, record
+2026-12-18T13:55:56.662Z  reporter    test-packages-api-src-pairing-ts: needs_you
+2026-12-18T13:55:57.247Z  planner     test-packages-api-src-server-ts: step 1 of 7, plan
+2026-12-18T13:55:57.318Z  worker      test-packages-api-src-server-ts: step 2 of 7, worktree
+2026-12-18T13:56:06.573Z  worker      test-packages-api-src-server-ts: step 3 of 7, tirion
+2026-12-18T13:57:59.409Z  verifier    test-packages-api-src-server-ts: step 4 of 7, verify
+2026-12-18T13:57:59.922Z  verifier    test-packages-api-src-server-ts: step 5 of 7, commit
+2026-12-18T13:57:59.928Z  verifier    test-packages-api-src-server-ts: step 6 of 7, gate
+2026-12-18T13:57:59.933Z  reporter    test-packages-api-src-server-ts: step 7 of 7, record
+2026-12-18T13:58:03.674Z  reporter    test-packages-api-src-server-ts: blocked
+2026-12-18T13:58:04.282Z  planner     test-packages-awake-src-awake-ts: step 1 of 7, plan
+2026-12-18T13:58:04.353Z  worker      test-packages-awake-src-awake-ts: step 2 of 7, worktree
+2026-12-18T13:58:13.533Z  worker      test-packages-awake-src-awake-ts: step 3 of 7, tirion
+2026-12-18T13:59:41.762Z  verifier    test-packages-awake-src-awake-ts: step 4 of 7, verify
+2026-12-18T13:59:55.112Z  verifier    test-packages-awake-src-awake-ts: step 5 of 7, commit
+2026-12-18T13:59:55.240Z  verifier    test-packages-awake-src-awake-ts: step 6 of 7, gate
+2026-12-18T13:59:55.244Z  reporter    test-packages-awake-src-awake-ts: step 7 of 7, record
+2026-12-18T13:59:58.761Z  reporter    test-packages-awake-src-awake-ts: done
+2026-12-18T13:59:59.560Z  planner     test-packages-awake-src-index-ts: step 1 of 7, plan
+2026-12-18T13:59:59.635Z  worker      test-packages-awake-src-index-ts: step 2 of 7, worktree
+2026-12-18T14:00:09.259Z  worker      test-packages-awake-src-index-ts: step 3 of 7, tirion
+2026-12-18T14:00:32.568Z  verifier    test-packages-awake-src-index-ts: step 4 of 7, verify
+2026-12-18T14:00:32.933Z  verifier    test-packages-awake-src-index-ts: step 5 of 7, commit
+2026-12-18T14:00:32.939Z  verifier    test-packages-awake-src-index-ts: step 6 of 7, gate
+2026-12-18T14:00:32.945Z  reporter    test-packages-awake-src-index-ts: step 7 of 7, record
+2026-12-18T14:00:36.838Z  reporter    test-packages-awake-src-index-ts: needs_you
+2026-12-18T14:00:37.403Z  planner     test-packages-awake-src-power-ts: step 1 of 7, plan
+2026-12-18T14:00:37.492Z  worker      test-packages-awake-src-power-ts: step 2 of 7, worktree
+2026-12-18T14:00:46.981Z  worker      test-packages-awake-src-power-ts: step 3 of 7, tirion
+2026-12-18T14:05:09.287Z  verifier    test-packages-awake-src-power-ts: step 4 of 7, verify
+2026-12-18T14:05:22.304Z  verifier    test-packages-awake-src-power-ts: step 5 of 7, commit
+2026-12-18T14:05:22.443Z  verifier    test-packages-awake-src-power-ts: step 6 of 7, gate
+2026-12-18T14:05:22.448Z  reporter    test-packages-awake-src-power-ts: step 7 of 7, record
+2026-12-18T14:05:25.723Z  reporter    test-packages-awake-src-power-ts: done
+2026-12-18T14:05:26.334Z  planner     test-packages-awake-src-runner-ts: step 1 of 7, plan
+2026-12-18T14:05:26.405Z  worker      test-packages-awake-src-runner-ts: step 2 of 7, worktree
+2026-12-18T14:05:35.657Z  worker      test-packages-awake-src-runner-ts: step 3 of 7, tirion
+2026-12-18T14:10:05.106Z  verifier    test-packages-awake-src-runner-ts: step 4 of 7, verify
+2026-12-18T14:10:18.224Z  verifier    test-packages-awake-src-runner-ts: step 5 of 7, commit
+2026-12-18T14:10:18.371Z  verifier    test-packages-awake-src-runner-ts: step 6 of 7, gate
+2026-12-18T14:10:18.376Z  reporter    test-packages-awake-src-runner-ts: step 7 of 7, record
+2026-12-18T14:10:21.763Z  reporter    test-packages-awake-src-runner-ts: done
+2026-12-18T14:10:22.347Z  planner     test-packages-budget-src-index-ts: step 1 of 7, plan
+2026-12-18T14:10:22.418Z  worker      test-packages-budget-src-index-ts: step 2 of 7, worktree
+2026-12-18T14:10:31.598Z  worker      test-packages-budget-src-index-ts: step 3 of 7, tirion
+2026-12-18T14:14:55.381Z  verifier    test-packages-budget-src-index-ts: step 4 of 7, verify
+2026-12-18T14:15:08.512Z  verifier    test-packages-budget-src-index-ts: step 5 of 7, commit
+2026-12-18T14:15:08.648Z  verifier    test-packages-budget-src-index-ts: step 6 of 7, gate
+2026-12-18T14:15:08.652Z  reporter    test-packages-budget-src-index-ts: step 7 of 7, record
+2026-12-18T14:15:11.975Z  reporter    test-packages-budget-src-index-ts: done
+2026-12-18T14:15:12.540Z  planner     test-packages-cli-src-index-ts: step 1 of 7, plan
+2026-12-18T14:15:12.612Z  worker      test-packages-cli-src-index-ts: step 2 of 7, worktree
+2026-12-18T14:15:21.909Z  worker      test-packages-cli-src-index-ts: step 3 of 7, tirion
+2026-12-18T14:17:39.510Z  verifier    test-packages-cli-src-index-ts: step 4 of 7, verify
+2026-12-18T14:17:52.745Z  verifier    test-packages-cli-src-index-ts: step 5 of 7, commit
+2026-12-18T14:17:52.880Z  verifier    test-packages-cli-src-index-ts: step 6 of 7, gate
+2026-12-18T14:17:52.884Z  reporter    test-packages-cli-src-index-ts: step 7 of 7, record
+2026-12-18T14:17:56.391Z  reporter    test-packages-cli-src-index-ts: done
+2026-12-18T14:17:56.994Z  planner     test-packages-daemon-src-chaos-ts: step 1 of 7, plan
+2026-12-18T14:17:57.070Z  worker      test-packages-daemon-src-chaos-ts: step 2 of 7, worktree
+2026-12-18T14:18:06.354Z  worker      test-packages-daemon-src-chaos-ts: step 3 of 7, tirion
+2026-12-18T14:22:36.171Z  verifier    test-packages-daemon-src-chaos-ts: step 4 of 7, verify
+2026-12-18T14:22:49.388Z  verifier    test-packages-daemon-src-chaos-ts: step 5 of 7, commit
+2026-12-18T14:22:49.530Z  verifier    test-packages-daemon-src-chaos-ts: step 6 of 7, gate
+2026-12-18T14:22:49.534Z  reporter    test-packages-daemon-src-chaos-ts: step 7 of 7, record
+2026-12-18T14:22:52.956Z  reporter    test-packages-daemon-src-chaos-ts: done
+2026-12-18T14:22:53.548Z  planner     test-packages-daemon-src-inbox-ts: step 1 of 7, plan
+2026-12-18T14:22:53.622Z  worker      test-packages-daemon-src-inbox-ts: step 2 of 7, worktree
+2026-12-18T14:23:02.516Z  worker      test-packages-daemon-src-inbox-ts: step 3 of 7, tirion
+2026-12-18T14:24:10.895Z  verifier    test-packages-daemon-src-inbox-ts: step 4 of 7, verify
+2026-12-18T14:24:23.663Z  verifier    test-packages-daemon-src-inbox-ts: step 5 of 7, commit
+2026-12-18T14:24:23.802Z  verifier    test-packages-daemon-src-inbox-ts: step 6 of 7, gate
+2026-12-18T14:24:23.807Z  reporter    test-packages-daemon-src-inbox-ts: step 7 of 7, record
+2026-12-18T14:24:27.410Z  reporter    test-packages-daemon-src-inbox-ts: done
+2026-12-18T14:24:28.007Z  planner     test-packages-daemon-src-index-ts: step 1 of 7, plan
+2026-12-18T14:24:28.080Z  worker      test-packages-daemon-src-index-ts: step 2 of 7, worktree
+2026-12-18T14:24:37.842Z  worker      test-packages-daemon-src-index-ts: step 3 of 7, tirion
+2026-12-18T14:25:00.505Z  verifier    test-packages-daemon-src-index-ts: step 4 of 7, verify
+2026-12-18T14:25:00.856Z  verifier    test-packages-daemon-src-index-ts: step 5 of 7, commit
+2026-12-18T14:25:00.861Z  verifier    test-packages-daemon-src-index-ts: step 6 of 7, gate
+2026-12-18T14:25:00.866Z  reporter    test-packages-daemon-src-index-ts: step 7 of 7, record
+2026-12-18T14:25:04.807Z  reporter    test-packages-daemon-src-index-ts: needs_you
+2026-12-18T14:25:05.400Z  planner     test-packages-daemon-src-ledger-ts: step 1 of 7, plan
+2026-12-18T14:25:05.477Z  worker      test-packages-daemon-src-ledger-ts: step 2 of 7, worktree
+2026-12-18T14:25:15.025Z  worker      test-packages-daemon-src-ledger-ts: step 3 of 7, tirion
+2026-12-18T14:26:24.657Z  verifier    test-packages-daemon-src-ledger-ts: step 4 of 7, verify
+2026-12-18T14:26:38.127Z  verifier    test-packages-daemon-src-ledger-ts: step 5 of 7, commit
+2026-12-18T14:26:38.280Z  verifier    test-packages-daemon-src-ledger-ts: step 6 of 7, gate
+2026-12-18T14:26:38.286Z  reporter    test-packages-daemon-src-ledger-ts: step 7 of 7, record
+2026-12-18T14:26:42.011Z  reporter    test-packages-daemon-src-ledger-ts: done
+2026-12-18T14:26:42.604Z  planner     test-packages-daemon-src-lock-ts: step 1 of 7, plan
+2026-12-18T14:26:42.675Z  worker      test-packages-daemon-src-lock-ts: step 2 of 7, worktree
+2026-12-18T14:26:52.259Z  worker      test-packages-daemon-src-lock-ts: step 3 of 7, tirion
+2026-12-18T14:28:19.315Z  verifier    test-packages-daemon-src-lock-ts: step 4 of 7, verify
+2026-12-18T14:28:31.884Z  verifier    test-packages-daemon-src-lock-ts: step 5 of 7, commit
+2026-12-18T14:28:32.028Z  verifier    test-packages-daemon-src-lock-ts: step 6 of 7, gate
+2026-12-18T14:28:32.034Z  reporter    test-packages-daemon-src-lock-ts: step 7 of 7, record
+2026-12-18T14:28:35.838Z  reporter    test-packages-daemon-src-lock-ts: done
+2026-12-18T14:28:36.446Z  planner     test-packages-daemon-src-log-ts: step 1 of 7, plan
+2026-12-18T14:28:36.521Z  worker      test-packages-daemon-src-log-ts: step 2 of 7, worktree
+2026-12-18T14:28:46.395Z  worker      test-packages-daemon-src-log-ts: step 3 of 7, tirion
+2026-12-18T14:30:18.079Z  verifier    test-packages-daemon-src-log-ts: step 4 of 7, verify
+2026-12-18T14:30:31.034Z  verifier    test-packages-daemon-src-log-ts: step 5 of 7, commit
+2026-12-18T14:30:31.180Z  verifier    test-packages-daemon-src-log-ts: step 6 of 7, gate
+2026-12-18T14:30:31.186Z  reporter    test-packages-daemon-src-log-ts: step 7 of 7, record
+2026-12-18T14:30:35.107Z  reporter    test-packages-daemon-src-log-ts: done
+2026-12-18T14:30:35.725Z  planner     test-packages-daemon-src-night-ts: step 1 of 7, plan
+2026-12-18T14:30:35.802Z  worker      test-packages-daemon-src-night-ts: step 2 of 7, worktree
+2026-12-18T14:30:45.688Z  worker      test-packages-daemon-src-night-ts: step 3 of 7, tirion
+2026-12-18T14:34:55.297Z  verifier    test-packages-daemon-src-night-ts: step 4 of 7, verify
+2026-12-18T14:35:07.852Z  verifier    test-packages-daemon-src-night-ts: step 5 of 7, commit
+2026-12-18T14:35:07.996Z  verifier    test-packages-daemon-src-night-ts: step 6 of 7, gate
+2026-12-18T14:35:08.002Z  reporter    test-packages-daemon-src-night-ts: step 7 of 7, record
+2026-12-18T14:35:11.559Z  reporter    test-packages-daemon-src-night-ts: done
+2026-12-18T14:35:12.176Z  planner     test-packages-daemon-src-stop-ts: step 1 of 7, plan
+2026-12-18T14:35:12.249Z  worker      test-packages-daemon-src-stop-ts: step 2 of 7, worktree
+2026-12-18T14:35:21.927Z  worker      test-packages-daemon-src-stop-ts: step 3 of 7, tirion
+2026-12-18T14:39:28.477Z  verifier    test-packages-daemon-src-stop-ts: step 4 of 7, verify
+2026-12-18T14:39:42.973Z  verifier    test-packages-daemon-src-stop-ts: step 5 of 7, commit
+2026-12-18T14:39:43.136Z  verifier    test-packages-daemon-src-stop-ts: step 6 of 7, gate
+2026-12-18T14:39:43.143Z  reporter    test-packages-daemon-src-stop-ts: step 7 of 7, record
+2026-12-18T14:39:46.802Z  reporter    test-packages-daemon-src-stop-ts: done
+2026-12-18T14:39:47.403Z  planner     test-packages-daemon-src-task-ts: step 1 of 7, plan
+2026-12-18T14:39:47.489Z  worker      test-packages-daemon-src-task-ts: step 2 of 7, worktree
+2026-12-18T14:39:57.544Z  worker      test-packages-daemon-src-task-ts: step 3 of 7, tirion
+2026-12-18T14:42:38.006Z  worker      test-packages-daemon-src-task-ts: Tirion's provider failed (efore it answered · try again; gave up after 5 reconnect attempts over 20s; try again next: retry it in the session with `tirion --resume sess_007ae5c0ee396f68`); waiting 60s, try 2 of 6
+2026-12-18T14:46:11.293Z  worker      test-packages-daemon-src-task-ts: Tirion's provider failed (efore it answered · try again; gave up after 5 reconnect attempts over 19s; try again next: retry it in the session with `tirion --resume sess_4c4010b969701cdc`); waiting 120s, try 3 of 6
+2026-12-18T14:50:45.215Z  worker      test-packages-daemon-src-task-ts: Tirion's provider failed (efore it answered · try again; gave up after 5 reconnect attempts over 19s; try again next: retry it in the session with `tirion --resume sess_7ab65fdb39141ef3`); waiting 180s, try 4 of 6
+2026-12-18T14:56:18.249Z  worker      test-packages-daemon-src-task-ts: Tirion's provider failed (efore it answered · try again; gave up after 5 reconnect attempts over 19s; try again next: retry it in the session with `tirion --resume sess_41159e381fd3cfce`); waiting 240s, try 5 of 6
+2026-12-18T15:02:50.829Z  worker      test-packages-daemon-src-task-ts: Tirion's provider failed (efore it answered · try again; gave up after 5 reconnect attempts over 19s; try again next: retry it in the session with `tirion --resume sess_ee86dc0cc0697d6b`); waiting 300s, try 6 of 6
+2026-12-18T15:10:26.278Z  verifier    test-packages-daemon-src-task-ts: step 4 of 7, verify
+2026-12-18T15:10:26.285Z  verifier    test-packages-daemon-src-task-ts: step 5 of 7, commit
+2026-12-18T15:10:26.291Z  verifier    test-packages-daemon-src-task-ts: step 6 of 7, gate
+2026-12-18T15:10:26.298Z  reporter    test-packages-daemon-src-task-ts: step 7 of 7, record
+2026-12-18T15:10:29.951Z  reporter    test-packages-daemon-src-task-ts: needs_you
+2026-12-18T15:10:30.923Z  planner     test-packages-policy-src-index-ts: step 1 of 7, plan
+2026-12-18T15:10:31.001Z  worker      test-packages-policy-src-index-ts: step 2 of 7, worktree
+2026-12-18T15:10:41.541Z  worker      test-packages-policy-src-index-ts: step 3 of 7, tirion
+2026-12-18T15:15:19.902Z  verifier    test-packages-policy-src-index-ts: step 4 of 7, verify
+2026-12-18T15:15:34.248Z  verifier    test-packages-policy-src-index-ts: step 5 of 7, commit
+2026-12-18T15:15:34.420Z  verifier    test-packages-policy-src-index-ts: step 6 of 7, gate
+2026-12-18T15:15:34.427Z  reporter    test-packages-policy-src-index-ts: step 7 of 7, record
+2026-12-18T15:15:37.979Z  reporter    test-packages-policy-src-index-ts: done
+2026-12-18T15:15:38.601Z  planner     docs-packages-agents-src-config-ts: step 1 of 7, plan
+2026-12-18T15:15:38.673Z  worker      docs-packages-agents-src-config-ts: step 2 of 7, worktree
+2026-12-18T15:15:48.436Z  worker      docs-packages-agents-src-config-ts: step 3 of 7, tirion
+2026-12-18T15:16:21.269Z  verifier    docs-packages-agents-src-config-ts: step 4 of 7, verify
+2026-12-18T15:16:35.136Z  verifier    docs-packages-agents-src-config-ts: step 5 of 7, commit
+2026-12-18T15:16:35.275Z  verifier    docs-packages-agents-src-config-ts: step 6 of 7, gate
+2026-12-18T15:16:35.279Z  reporter    docs-packages-agents-src-config-ts: step 7 of 7, record
+2026-12-18T15:16:39.212Z  reporter    docs-packages-agents-src-config-ts: done
+2026-12-18T15:16:39.811Z  planner     docs-packages-agents-src-dispatcher-ts: step 1 of 7, plan
+2026-12-18T15:16:39.888Z  worker      docs-packages-agents-src-dispatcher-ts: step 2 of 7, worktree
+2026-12-18T15:17:02.077Z  worker      docs-packages-agents-src-dispatcher-ts: step 3 of 7, tirion
+2026-12-18T15:17:20.539Z  verifier    docs-packages-agents-src-dispatcher-ts: step 4 of 7, verify
+2026-12-18T15:17:20.928Z  verifier    docs-packages-agents-src-dispatcher-ts: step 5 of 7, commit
+2026-12-18T15:17:20.943Z  verifier    docs-packages-agents-src-dispatcher-ts: step 6 of 7, gate
+2026-12-18T15:17:20.948Z  reporter    docs-packages-agents-src-dispatcher-ts: step 7 of 7, record
+2026-12-18T15:17:27.590Z  reporter    docs-packages-agents-src-dispatcher-ts: needs_you
+2026-12-18T15:17:28.198Z  planner     docs-packages-agents-src-exec-ts: step 1 of 7, plan
+2026-12-18T15:17:28.299Z  worker      docs-packages-agents-src-exec-ts: step 2 of 7, worktree
+2026-12-18T15:17:38.185Z  worker      docs-packages-agents-src-exec-ts: step 3 of 7, tirion
+2026-12-18T15:22:38.366Z  verifier    docs-packages-agents-src-exec-ts: step 4 of 7, verify
+2026-12-18T15:22:51.594Z  verifier    docs-packages-agents-src-exec-ts: step 5 of 7, commit
+2026-12-18T15:22:51.734Z  verifier    docs-packages-agents-src-exec-ts: step 6 of 7, gate
+2026-12-18T15:22:51.738Z  reporter    docs-packages-agents-src-exec-ts: step 7 of 7, record
+2026-12-18T15:22:55.065Z  reporter    docs-packages-agents-src-exec-ts: done
+2026-12-18T15:22:55.668Z  planner     docs-packages-agents-src-gate-ts: step 1 of 7, plan
+2026-12-18T15:22:55.741Z  worker      docs-packages-agents-src-gate-ts: step 2 of 7, worktree
+2026-12-18T15:23:04.960Z  worker      docs-packages-agents-src-gate-ts: step 3 of 7, tirion
+2026-12-18T15:23:34.922Z  verifier    docs-packages-agents-src-gate-ts: step 4 of 7, verify
+2026-12-18T15:23:48.195Z  verifier    docs-packages-agents-src-gate-ts: step 5 of 7, commit
+2026-12-18T15:23:48.330Z  verifier    docs-packages-agents-src-gate-ts: step 6 of 7, gate
+2026-12-18T15:23:48.334Z  reporter    docs-packages-agents-src-gate-ts: step 7 of 7, record
+2026-12-18T15:23:51.951Z  reporter    docs-packages-agents-src-gate-ts: done
+2026-12-18T15:23:52.496Z  planner     docs-packages-agents-src-git-ts: step 1 of 7, plan
+2026-12-18T15:23:52.571Z  worker      docs-packages-agents-src-git-ts: step 2 of 7, worktree
+2026-12-18T15:24:01.791Z  worker      docs-packages-agents-src-git-ts: step 3 of 7, tirion
+2026-12-18T15:24:30.693Z  verifier    docs-packages-agents-src-git-ts: step 4 of 7, verify
+2026-12-18T15:24:43.993Z  verifier    docs-packages-agents-src-git-ts: step 5 of 7, commit
+2026-12-18T15:24:44.132Z  verifier    docs-packages-agents-src-git-ts: step 6 of 7, gate
+2026-12-18T15:24:44.136Z  reporter    docs-packages-agents-src-git-ts: step 7 of 7, record
+2026-12-18T15:24:47.662Z  reporter    docs-packages-agents-src-git-ts: done
+2026-12-18T15:24:48.258Z  planner     docs-packages-agents-src-goals-ts: step 1 of 7, plan
+2026-12-18T15:24:48.352Z  worker      docs-packages-agents-src-goals-ts: step 2 of 7, worktree
+2026-12-18T15:24:57.650Z  worker      docs-packages-agents-src-goals-ts: step 3 of 7, tirion
+2026-12-18T15:25:32.963Z  verifier    docs-packages-agents-src-goals-ts: step 4 of 7, verify
+2026-12-18T15:25:46.387Z  verifier    docs-packages-agents-src-goals-ts: step 5 of 7, commit
+2026-12-18T15:25:46.524Z  verifier    docs-packages-agents-src-goals-ts: step 6 of 7, gate
+2026-12-18T15:25:46.529Z  reporter    docs-packages-agents-src-goals-ts: step 7 of 7, record
+2026-12-18T15:25:50.109Z  reporter    docs-packages-agents-src-goals-ts: done
+2026-12-18T15:25:50.699Z  planner     docs-packages-agents-src-index-ts: step 1 of 7, plan
+2026-12-18T15:25:50.773Z  worker      docs-packages-agents-src-index-ts: step 2 of 7, worktree
+2026-12-18T15:26:00.435Z  worker      docs-packages-agents-src-index-ts: step 3 of 7, tirion
+2026-12-18T15:26:15.023Z  verifier    docs-packages-agents-src-index-ts: step 4 of 7, verify
+2026-12-18T15:26:15.384Z  verifier    docs-packages-agents-src-index-ts: step 5 of 7, commit
+2026-12-18T15:26:15.388Z  verifier    docs-packages-agents-src-index-ts: step 6 of 7, gate
+2026-12-18T15:26:15.393Z  reporter    docs-packages-agents-src-index-ts: step 7 of 7, record
+2026-12-18T15:26:19.659Z  reporter    docs-packages-agents-src-index-ts: needs_you
+2026-12-18T15:26:20.240Z  planner     docs-packages-agents-src-planner-ts: step 1 of 7, plan
+2026-12-18T15:26:20.312Z  worker      docs-packages-agents-src-planner-ts: step 2 of 7, worktree
+2026-12-18T15:26:29.779Z  worker      docs-packages-agents-src-planner-ts: step 3 of 7, tirion
+2026-12-18T15:35:58.247Z  verifier    docs-packages-agents-src-planner-ts: step 4 of 7, verify
+2026-12-18T15:36:10.342Z  verifier    docs-packages-agents-src-planner-ts: step 5 of 7, commit
+2026-12-18T15:36:10.473Z  verifier    docs-packages-agents-src-planner-ts: step 6 of 7, gate
+2026-12-18T15:36:10.477Z  reporter    docs-packages-agents-src-planner-ts: step 7 of 7, record
+2026-12-18T15:36:13.782Z  reporter    docs-packages-agents-src-planner-ts: done
+2026-12-18T15:36:14.354Z  planner     docs-packages-agents-src-reporter-ts: step 1 of 7, plan
+2026-12-18T15:36:14.431Z  worker      docs-packages-agents-src-reporter-ts: step 2 of 7, worktree
+2026-12-18T15:36:23.556Z  worker      docs-packages-agents-src-reporter-ts: step 3 of 7, tirion
+2026-12-18T15:36:57.606Z  verifier    docs-packages-agents-src-reporter-ts: step 4 of 7, verify
+2026-12-18T15:37:10.773Z  verifier    docs-packages-agents-src-reporter-ts: step 5 of 7, commit
+2026-12-18T15:37:10.917Z  verifier    docs-packages-agents-src-reporter-ts: step 6 of 7, gate
+2026-12-18T15:37:10.922Z  reporter    docs-packages-agents-src-reporter-ts: step 7 of 7, record
+2026-12-18T15:37:14.558Z  reporter    docs-packages-agents-src-reporter-ts: done
+2026-12-18T15:37:15.144Z  planner     docs-packages-agents-src-sonar-ts: step 1 of 7, plan
+2026-12-18T15:37:15.217Z  worker      docs-packages-agents-src-sonar-ts: step 2 of 7, worktree
+2026-12-18T15:37:24.429Z  worker      docs-packages-agents-src-sonar-ts: step 3 of 7, tirion
+2026-12-18T15:42:26.829Z  verifier    docs-packages-agents-src-sonar-ts: step 4 of 7, verify
+2026-12-18T15:42:40.269Z  verifier    docs-packages-agents-src-sonar-ts: step 5 of 7, commit
+2026-12-18T15:42:40.408Z  verifier    docs-packages-agents-src-sonar-ts: step 6 of 7, gate
+2026-12-18T15:42:40.412Z  reporter    docs-packages-agents-src-sonar-ts: step 7 of 7, record
+2026-12-18T15:42:43.763Z  reporter    docs-packages-agents-src-sonar-ts: done
+2026-12-18T15:42:44.349Z  planner     docs-packages-agents-src-verifier-ts: step 1 of 7, plan
+2026-12-18T15:42:44.419Z  worker      docs-packages-agents-src-verifier-ts: step 2 of 7, worktree
+2026-12-18T15:42:53.707Z  worker      docs-packages-agents-src-verifier-ts: step 3 of 7, tirion
+2026-12-18T15:47:47.595Z  verifier    docs-packages-agents-src-verifier-ts: step 4 of 7, verify
+2026-12-18T15:48:00.943Z  verifier    docs-packages-agents-src-verifier-ts: step 5 of 7, commit
+2026-12-18T15:48:01.085Z  verifier    docs-packages-agents-src-verifier-ts: step 6 of 7, gate
+2026-12-18T15:48:01.090Z  reporter    docs-packages-agents-src-verifier-ts: step 7 of 7, record
+2026-12-18T15:48:04.440Z  reporter    docs-packages-agents-src-verifier-ts: done
+2026-12-18T15:48:05.038Z  planner     docs-packages-agents-src-worker-ts: step 1 of 7, plan
+2026-12-18T15:48:05.118Z  worker      docs-packages-agents-src-worker-ts: step 2 of 7, worktree
+2026-12-18T15:48:14.407Z  worker      docs-packages-agents-src-worker-ts: step 3 of 7, tirion
+2026-12-18T15:48:47.577Z  verifier    docs-packages-agents-src-worker-ts: step 4 of 7, verify
+2026-12-18T15:49:00.478Z  verifier    docs-packages-agents-src-worker-ts: step 5 of 7, commit
+2026-12-18T15:49:00.637Z  verifier    docs-packages-agents-src-worker-ts: step 6 of 7, gate
+2026-12-18T15:49:00.642Z  reporter    docs-packages-agents-src-worker-ts: step 7 of 7, record
+2026-12-18T15:49:04.284Z  reporter    docs-packages-agents-src-worker-ts: done
+2026-12-18T15:49:04.898Z  planner     docs-packages-api-src-index-ts: step 1 of 7, plan
+2026-12-18T15:49:04.973Z  worker      docs-packages-api-src-index-ts: step 2 of 7, worktree
+2026-12-18T15:49:14.348Z  worker      docs-packages-api-src-index-ts: step 3 of 7, tirion
+2026-12-18T15:49:29.976Z  verifier    docs-packages-api-src-index-ts: step 4 of 7, verify
+2026-12-18T15:49:30.510Z  verifier    docs-packages-api-src-index-ts: step 5 of 7, commit
+2026-12-18T15:49:30.530Z  verifier    docs-packages-api-src-index-ts: step 6 of 7, gate
+2026-12-18T15:49:30.535Z  reporter    docs-packages-api-src-index-ts: step 7 of 7, record
+2026-12-18T15:49:36.016Z  reporter    docs-packages-api-src-index-ts: needs_you
+2026-12-18T15:49:36.613Z  planner     docs-packages-api-src-pairing-ts: step 1 of 7, plan
+2026-12-18T15:49:36.692Z  worker      docs-packages-api-src-pairing-ts: step 2 of 7, worktree
+2026-12-18T15:50:04.478Z  worker      docs-packages-api-src-pairing-ts: step 3 of 7, tirion
+2026-12-18T15:50:35.817Z  verifier    docs-packages-api-src-pairing-ts: step 4 of 7, verify
+2026-12-18T15:50:48.950Z  verifier    docs-packages-api-src-pairing-ts: step 5 of 7, commit
+2026-12-18T15:50:49.090Z  verifier    docs-packages-api-src-pairing-ts: step 6 of 7, gate
+2026-12-18T15:50:49.095Z  reporter    docs-packages-api-src-pairing-ts: step 7 of 7, record
+2026-12-18T15:50:52.753Z  reporter    docs-packages-api-src-pairing-ts: done
+2026-12-18T15:50:53.345Z  planner     docs-packages-api-src-server-ts: step 1 of 7, plan
+2026-12-18T15:50:53.419Z  worker      docs-packages-api-src-server-ts: step 2 of 7, worktree
+2026-12-18T15:51:02.490Z  worker      docs-packages-api-src-server-ts: step 3 of 7, tirion
+2026-12-18T15:51:37.001Z  verifier    docs-packages-api-src-server-ts: step 4 of 7, verify
+2026-12-18T15:51:50.351Z  verifier    docs-packages-api-src-server-ts: step 5 of 7, commit
+2026-12-18T15:51:50.498Z  verifier    docs-packages-api-src-server-ts: step 6 of 7, gate
+2026-12-18T15:51:50.504Z  reporter    docs-packages-api-src-server-ts: step 7 of 7, record
+2026-12-18T15:51:54.097Z  reporter    docs-packages-api-src-server-ts: done
+2026-12-18T15:51:54.708Z  planner     docs-packages-awake-src-awake-ts: step 1 of 7, plan
+2026-12-18T15:51:54.780Z  worker      docs-packages-awake-src-awake-ts: step 2 of 7, worktree
+2026-12-18T15:52:04.299Z  worker      docs-packages-awake-src-awake-ts: step 3 of 7, tirion
+2026-12-18T15:52:49.495Z  verifier    docs-packages-awake-src-awake-ts: step 4 of 7, verify
+2026-12-18T15:53:02.136Z  verifier    docs-packages-awake-src-awake-ts: step 5 of 7, commit
+2026-12-18T15:53:02.282Z  verifier    docs-packages-awake-src-awake-ts: step 6 of 7, gate
+2026-12-18T15:53:02.287Z  reporter    docs-packages-awake-src-awake-ts: step 7 of 7, record
+2026-12-18T15:53:05.874Z  reporter    docs-packages-awake-src-awake-ts: done
+2026-12-18T15:53:06.475Z  planner     docs-packages-awake-src-index-ts: step 1 of 7, plan
+2026-12-18T15:53:06.548Z  worker      docs-packages-awake-src-index-ts: step 2 of 7, worktree
+2026-12-18T15:53:15.964Z  worker      docs-packages-awake-src-index-ts: step 3 of 7, tirion
+2026-12-18T15:53:29.235Z  verifier    docs-packages-awake-src-index-ts: step 4 of 7, verify
+2026-12-18T15:53:29.607Z  verifier    docs-packages-awake-src-index-ts: step 5 of 7, commit
+2026-12-18T15:53:29.612Z  verifier    docs-packages-awake-src-index-ts: step 6 of 7, gate
+2026-12-18T15:53:29.618Z  reporter    docs-packages-awake-src-index-ts: step 7 of 7, record
+2026-12-18T15:53:33.582Z  reporter    docs-packages-awake-src-index-ts: needs_you
+2026-12-18T15:53:34.185Z  planner     docs-packages-awake-src-power-ts: step 1 of 7, plan
+2026-12-18T15:53:34.260Z  worker      docs-packages-awake-src-power-ts: step 2 of 7, worktree
+2026-12-18T15:53:43.702Z  worker      docs-packages-awake-src-power-ts: step 3 of 7, tirion
+2026-12-18T15:54:22.053Z  verifier    docs-packages-awake-src-power-ts: step 4 of 7, verify
+2026-12-18T15:54:34.968Z  verifier    docs-packages-awake-src-power-ts: step 5 of 7, commit
+2026-12-18T15:54:35.108Z  verifier    docs-packages-awake-src-power-ts: step 6 of 7, gate
+2026-12-18T15:54:35.113Z  reporter    docs-packages-awake-src-power-ts: step 7 of 7, record
+2026-12-18T15:54:38.730Z  reporter    docs-packages-awake-src-power-ts: done
+2026-12-18T15:54:39.344Z  planner     docs-packages-awake-src-runner-ts: step 1 of 7, plan
+2026-12-18T15:54:39.420Z  worker      docs-packages-awake-src-runner-ts: step 2 of 7, worktree
+2026-12-18T15:54:48.858Z  worker      docs-packages-awake-src-runner-ts: step 3 of 7, tirion
+2026-12-18T15:55:23.725Z  verifier    docs-packages-awake-src-runner-ts: step 4 of 7, verify
+2026-12-18T15:55:36.824Z  verifier    docs-packages-awake-src-runner-ts: step 5 of 7, commit
+2026-12-18T15:55:36.966Z  verifier    docs-packages-awake-src-runner-ts: step 6 of 7, gate
+2026-12-18T15:55:36.969Z  reporter    docs-packages-awake-src-runner-ts: step 7 of 7, record
+2026-12-18T15:55:40.595Z  reporter    docs-packages-awake-src-runner-ts: done
+2026-12-18T15:55:41.197Z  planner     docs-packages-budget-src-index-ts: step 1 of 7, plan
+2026-12-18T15:55:41.272Z  worker      docs-packages-budget-src-index-ts: step 2 of 7, worktree
+2026-12-18T15:55:50.849Z  worker      docs-packages-budget-src-index-ts: step 3 of 7, tirion
+2026-12-18T15:56:27.087Z  verifier    docs-packages-budget-src-index-ts: step 4 of 7, verify
+2026-12-18T15:56:40.262Z  verifier    docs-packages-budget-src-index-ts: step 5 of 7, commit
+2026-12-18T15:56:40.400Z  verifier    docs-packages-budget-src-index-ts: step 6 of 7, gate
+2026-12-18T15:56:40.407Z  reporter    docs-packages-budget-src-index-ts: step 7 of 7, record
+2026-12-18T15:56:44.137Z  reporter    docs-packages-budget-src-index-ts: done
+2026-12-18T15:56:44.771Z  planner     docs-packages-cli-src-index-ts: step 1 of 7, plan
+2026-12-18T15:56:44.844Z  worker      docs-packages-cli-src-index-ts: step 2 of 7, worktree
+2026-12-18T15:56:54.150Z  worker      docs-packages-cli-src-index-ts: step 3 of 7, tirion
+2026-12-18T15:57:07.394Z  verifier    docs-packages-cli-src-index-ts: step 4 of 7, verify
+2026-12-18T15:57:07.780Z  verifier    docs-packages-cli-src-index-ts: step 5 of 7, commit
+2026-12-18T15:57:07.785Z  verifier    docs-packages-cli-src-index-ts: step 6 of 7, gate
+2026-12-18T15:57:07.790Z  reporter    docs-packages-cli-src-index-ts: step 7 of 7, record
+2026-12-18T15:57:11.757Z  reporter    docs-packages-cli-src-index-ts: needs_you
+2026-12-18T15:57:12.364Z  planner     docs-packages-daemon-src-chaos-ts: step 1 of 7, plan
+2026-12-18T15:57:12.445Z  worker      docs-packages-daemon-src-chaos-ts: step 2 of 7, worktree
+2026-12-18T15:57:21.991Z  worker      docs-packages-daemon-src-chaos-ts: step 3 of 7, tirion
+2026-12-18T15:57:35.902Z  verifier    docs-packages-daemon-src-chaos-ts: step 4 of 7, verify
+2026-12-18T15:57:36.246Z  verifier    docs-packages-daemon-src-chaos-ts: step 5 of 7, commit
+2026-12-18T15:57:36.251Z  verifier    docs-packages-daemon-src-chaos-ts: step 6 of 7, gate
+2026-12-18T15:57:36.256Z  reporter    docs-packages-daemon-src-chaos-ts: step 7 of 7, record
+2026-12-18T15:57:40.227Z  reporter    docs-packages-daemon-src-chaos-ts: needs_you
+2026-12-18T15:57:40.802Z  planner     docs-packages-daemon-src-inbox-ts: step 1 of 7, plan
+2026-12-18T15:57:40.885Z  worker      docs-packages-daemon-src-inbox-ts: step 2 of 7, worktree
+2026-12-18T15:57:50.494Z  worker      docs-packages-daemon-src-inbox-ts: step 3 of 7, tirion
+2026-12-18T15:58:21.365Z  verifier    docs-packages-daemon-src-inbox-ts: step 4 of 7, verify
+2026-12-18T15:58:34.996Z  verifier    docs-packages-daemon-src-inbox-ts: step 5 of 7, commit
+2026-12-18T15:58:35.141Z  verifier    docs-packages-daemon-src-inbox-ts: step 6 of 7, gate
+2026-12-18T15:58:35.150Z  reporter    docs-packages-daemon-src-inbox-ts: step 7 of 7, record
+2026-12-18T15:58:38.802Z  reporter    docs-packages-daemon-src-inbox-ts: done
+2026-12-18T15:58:39.386Z  planner     docs-packages-daemon-src-index-ts: step 1 of 7, plan
+2026-12-18T15:58:39.461Z  worker      docs-packages-daemon-src-index-ts: step 2 of 7, worktree
+2026-12-18T15:58:48.973Z  worker      docs-packages-daemon-src-index-ts: step 3 of 7, tirion
+2026-12-18T15:59:03.166Z  verifier    docs-packages-daemon-src-index-ts: step 4 of 7, verify
+2026-12-18T15:59:03.541Z  verifier    docs-packages-daemon-src-index-ts: step 5 of 7, commit
+2026-12-18T15:59:03.546Z  verifier    docs-packages-daemon-src-index-ts: step 6 of 7, gate
+2026-12-18T15:59:03.552Z  reporter    docs-packages-daemon-src-index-ts: step 7 of 7, record
+2026-12-18T15:59:07.437Z  reporter    docs-packages-daemon-src-index-ts: needs_you
+2026-12-18T15:59:08.038Z  planner     docs-packages-daemon-src-ledger-ts: step 1 of 7, plan
+2026-12-18T15:59:08.113Z  worker      docs-packages-daemon-src-ledger-ts: step 2 of 7, worktree
+2026-12-18T15:59:17.842Z  worker      docs-packages-daemon-src-ledger-ts: step 3 of 7, tirion
+2026-12-18T15:59:48.485Z  verifier    docs-packages-daemon-src-ledger-ts: step 4 of 7, verify
+2026-12-18T16:00:01.294Z  verifier    docs-packages-daemon-src-ledger-ts: step 5 of 7, commit
+2026-12-18T16:00:01.429Z  verifier    docs-packages-daemon-src-ledger-ts: step 6 of 7, gate
+2026-12-18T16:00:01.433Z  reporter    docs-packages-daemon-src-ledger-ts: step 7 of 7, record
+2026-12-18T16:00:05.074Z  reporter    docs-packages-daemon-src-ledger-ts: done
+2026-12-18T16:00:05.677Z  planner     docs-packages-daemon-src-lock-ts: step 1 of 7, plan
+2026-12-18T16:00:05.751Z  worker      docs-packages-daemon-src-lock-ts: step 2 of 7, worktree
+2026-12-18T16:00:15.066Z  worker      docs-packages-daemon-src-lock-ts: step 3 of 7, tirion
+2026-12-18T16:00:27.800Z  verifier    docs-packages-daemon-src-lock-ts: step 4 of 7, verify
+2026-12-18T16:00:28.157Z  verifier    docs-packages-daemon-src-lock-ts: step 5 of 7, commit
+2026-12-18T16:00:28.162Z  verifier    docs-packages-daemon-src-lock-ts: step 6 of 7, gate
+2026-12-18T16:00:28.166Z  reporter    docs-packages-daemon-src-lock-ts: step 7 of 7, record
+2026-12-18T16:00:32.070Z  reporter    docs-packages-daemon-src-lock-ts: needs_you
+2026-12-18T16:00:32.657Z  planner     docs-packages-daemon-src-log-ts: step 1 of 7, plan
+2026-12-18T16:00:32.728Z  worker      docs-packages-daemon-src-log-ts: step 2 of 7, worktree
+2026-12-18T16:00:55.999Z  worker      docs-packages-daemon-src-log-ts: step 3 of 7, tirion
+2026-12-18T16:01:50.958Z  verifier    docs-packages-daemon-src-log-ts: step 4 of 7, verify
+2026-12-18T16:02:04.152Z  verifier    docs-packages-daemon-src-log-ts: step 5 of 7, commit
+2026-12-18T16:02:04.289Z  verifier    docs-packages-daemon-src-log-ts: step 6 of 7, gate
+2026-12-18T16:02:04.294Z  reporter    docs-packages-daemon-src-log-ts: step 7 of 7, record
+2026-12-18T16:02:07.846Z  reporter    docs-packages-daemon-src-log-ts: done
+2026-12-18T16:02:08.452Z  planner     docs-packages-daemon-src-night-ts: step 1 of 7, plan
+2026-12-18T16:02:08.527Z  worker      docs-packages-daemon-src-night-ts: step 2 of 7, worktree
+2026-12-18T16:02:17.784Z  worker      docs-packages-daemon-src-night-ts: step 3 of 7, tirion
+2026-12-18T16:02:52.160Z  verifier    docs-packages-daemon-src-night-ts: step 4 of 7, verify
+2026-12-18T16:03:04.563Z  verifier    docs-packages-daemon-src-night-ts: step 5 of 7, commit
+2026-12-18T16:03:04.696Z  verifier    docs-packages-daemon-src-night-ts: step 6 of 7, gate
+2026-12-18T16:03:04.701Z  reporter    docs-packages-daemon-src-night-ts: step 7 of 7, record
+2026-12-18T16:03:08.247Z  reporter    docs-packages-daemon-src-night-ts: done
+2026-12-18T16:03:08.864Z  planner     docs-packages-daemon-src-stop-ts: step 1 of 7, plan
+2026-12-18T16:03:08.947Z  worker      docs-packages-daemon-src-stop-ts: step 2 of 7, worktree
+2026-12-18T16:03:18.479Z  worker      docs-packages-daemon-src-stop-ts: step 3 of 7, tirion
+2026-12-18T16:03:49.344Z  verifier    docs-packages-daemon-src-stop-ts: step 4 of 7, verify
+2026-12-18T16:04:02.577Z  verifier    docs-packages-daemon-src-stop-ts: step 5 of 7, commit
+2026-12-18T16:04:02.728Z  verifier    docs-packages-daemon-src-stop-ts: step 6 of 7, gate
+2026-12-18T16:04:02.733Z  reporter    docs-packages-daemon-src-stop-ts: step 7 of 7, record
+2026-12-18T16:04:06.592Z  reporter    docs-packages-daemon-src-stop-ts: done
+2026-12-18T16:04:07.171Z  planner     docs-packages-daemon-src-task-ts: step 1 of 7, plan
+2026-12-18T16:04:07.249Z  worker      docs-packages-daemon-src-task-ts: step 2 of 7, worktree
+2026-12-18T16:04:16.660Z  worker      docs-packages-daemon-src-task-ts: step 3 of 7, tirion
+2026-12-18T16:04:46.575Z  verifier    docs-packages-daemon-src-task-ts: step 4 of 7, verify
+2026-12-18T16:04:59.462Z  verifier    docs-packages-daemon-src-task-ts: step 5 of 7, commit
+2026-12-18T16:04:59.599Z  verifier    docs-packages-daemon-src-task-ts: step 6 of 7, gate
+2026-12-18T16:04:59.604Z  reporter    docs-packages-daemon-src-task-ts: step 7 of 7, record
+2026-12-18T16:05:03.233Z  reporter    docs-packages-daemon-src-task-ts: done
+2026-12-18T16:05:03.811Z  planner     docs-packages-policy-src-index-ts: step 1 of 7, plan
+2026-12-18T16:05:03.883Z  worker      docs-packages-policy-src-index-ts: step 2 of 7, worktree
+2026-12-18T16:05:13.533Z  worker      docs-packages-policy-src-index-ts: step 3 of 7, tirion
+2026-12-18T16:05:51.002Z  verifier    docs-packages-policy-src-index-ts: step 4 of 7, verify
+2026-12-18T16:06:04.216Z  verifier    docs-packages-policy-src-index-ts: step 5 of 7, commit
+2026-12-18T16:06:04.372Z  verifier    docs-packages-policy-src-index-ts: step 6 of 7, gate
+2026-12-18T16:06:04.376Z  reporter    docs-packages-policy-src-index-ts: step 7 of 7, record
+2026-12-18T16:06:08.042Z  reporter    docs-packages-policy-src-index-ts: done
+2026-12-18T16:06:08.632Z  planner     edge-packages-agents-src-config-ts: step 1 of 7, plan
+2026-12-18T16:06:08.708Z  worker      edge-packages-agents-src-config-ts: step 2 of 7, worktree
+2026-12-18T16:06:18.148Z  worker      edge-packages-agents-src-config-ts: step 3 of 7, tirion
+2026-12-18T16:09:59.126Z  verifier    edge-packages-agents-src-config-ts: step 4 of 7, verify
+2026-12-18T16:10:15.776Z  verifier    edge-packages-agents-src-config-ts: step 5 of 7, commit
+2026-12-18T16:10:16.121Z  verifier    edge-packages-agents-src-config-ts: step 6 of 7, gate
+2026-12-18T16:10:16.131Z  reporter    edge-packages-agents-src-config-ts: step 7 of 7, record
+2026-12-18T16:10:21.969Z  reporter    edge-packages-agents-src-config-ts: done
+2026-12-18T16:10:22.878Z  planner     edge-packages-agents-src-dispatcher-ts: step 1 of 7, plan
+2026-12-18T16:10:23.011Z  worker      edge-packages-agents-src-dispatcher-ts: step 2 of 7, worktree
+2026-12-18T16:10:35.411Z  worker      edge-packages-agents-src-dispatcher-ts: step 3 of 7, tirion
+2026-12-18T16:14:21.554Z  verifier    edge-packages-agents-src-dispatcher-ts: step 4 of 7, verify
+2026-12-18T16:14:33.294Z  verifier    edge-packages-agents-src-dispatcher-ts: step 5 of 7, commit
+2026-12-18T16:14:33.418Z  verifier    edge-packages-agents-src-dispatcher-ts: step 6 of 7, gate
+2026-12-18T16:14:33.422Z  reporter    edge-packages-agents-src-dispatcher-ts: step 7 of 7, record
+2026-12-18T16:14:36.412Z  reporter    edge-packages-agents-src-dispatcher-ts: done
+2026-12-18T16:14:36.904Z  planner     edge-packages-agents-src-exec-ts: step 1 of 7, plan
+2026-12-18T16:14:36.973Z  worker      edge-packages-agents-src-exec-ts: step 2 of 7, worktree
+2026-12-18T16:14:45.764Z  worker      edge-packages-agents-src-exec-ts: step 3 of 7, tirion
+2026-12-18T16:18:29.253Z  verifier    edge-packages-agents-src-exec-ts: step 4 of 7, verify
+2026-12-18T16:18:42.789Z  verifier    edge-packages-agents-src-exec-ts: step 5 of 7, commit
+2026-12-18T16:18:42.926Z  verifier    edge-packages-agents-src-exec-ts: step 6 of 7, gate
+2026-12-18T16:18:42.931Z  reporter    edge-packages-agents-src-exec-ts: step 7 of 7, record
+2026-12-18T16:18:46.371Z  reporter    edge-packages-agents-src-exec-ts: done
+2026-12-18T16:18:46.975Z  planner     edge-packages-agents-src-gate-ts: step 1 of 7, plan
+2026-12-18T16:18:47.052Z  worker      edge-packages-agents-src-gate-ts: step 2 of 7, worktree
+2026-12-18T16:18:56.646Z  worker      edge-packages-agents-src-gate-ts: step 3 of 7, tirion
+2026-12-18T16:22:40.810Z  verifier    edge-packages-agents-src-gate-ts: step 4 of 7, verify
+2026-12-18T16:22:58.093Z  verifier    edge-packages-agents-src-gate-ts: step 5 of 7, commit
+2026-12-18T16:22:58.231Z  verifier    edge-packages-agents-src-gate-ts: step 6 of 7, gate
+2026-12-18T16:22:58.236Z  reporter    edge-packages-agents-src-gate-ts: step 7 of 7, record
+2026-12-18T16:23:02.418Z  reporter    edge-packages-agents-src-gate-ts: done
+2026-12-18T16:23:03.065Z  planner     edge-packages-agents-src-git-ts: step 1 of 7, plan
+2026-12-18T16:23:03.203Z  worker      edge-packages-agents-src-git-ts: step 2 of 7, worktree
+2026-12-18T16:23:14.103Z  worker      edge-packages-agents-src-git-ts: step 3 of 7, tirion
+2026-12-18T16:27:36.327Z  verifier    edge-packages-agents-src-git-ts: step 4 of 7, verify
+2026-12-18T16:27:53.799Z  verifier    edge-packages-agents-src-git-ts: step 5 of 7, commit
+2026-12-18T16:27:53.951Z  verifier    edge-packages-agents-src-git-ts: step 6 of 7, gate
+2026-12-18T16:27:53.956Z  reporter    edge-packages-agents-src-git-ts: step 7 of 7, record
+2026-12-18T16:27:57.893Z  reporter    edge-packages-agents-src-git-ts: done
+2026-12-18T16:27:58.633Z  planner     edge-packages-agents-src-goals-ts: step 1 of 7, plan
+2026-12-18T16:27:58.725Z  worker      edge-packages-agents-src-goals-ts: step 2 of 7, worktree
+2026-12-18T16:28:09.217Z  worker      edge-packages-agents-src-goals-ts: step 3 of 7, tirion
+2026-12-18T16:29:20.115Z  verifier    edge-packages-agents-src-goals-ts: step 4 of 7, verify
+2026-12-18T16:29:34.206Z  verifier    edge-packages-agents-src-goals-ts: step 5 of 7, commit
+2026-12-18T16:29:34.363Z  verifier    edge-packages-agents-src-goals-ts: step 6 of 7, gate
+2026-12-18T16:29:34.370Z  reporter    edge-packages-agents-src-goals-ts: step 7 of 7, record
+2026-12-18T16:29:38.224Z  reporter    edge-packages-agents-src-goals-ts: done
+2026-12-18T16:29:38.884Z  planner     edge-packages-agents-src-index-ts: step 1 of 7, plan
+2026-12-18T16:29:38.966Z  worker      edge-packages-agents-src-index-ts: step 2 of 7, worktree
+2026-12-18T16:29:48.950Z  worker      edge-packages-agents-src-index-ts: step 3 of 7, tirion
+2026-12-18T16:30:03.383Z  verifier    edge-packages-agents-src-index-ts: step 4 of 7, verify
+2026-12-18T16:30:03.755Z  verifier    edge-packages-agents-src-index-ts: step 5 of 7, commit
+2026-12-18T16:30:03.760Z  verifier    edge-packages-agents-src-index-ts: step 6 of 7, gate
+2026-12-18T16:30:03.765Z  reporter    edge-packages-agents-src-index-ts: step 7 of 7, record
+2026-12-18T16:30:07.871Z  reporter    edge-packages-agents-src-index-ts: needs_you
+2026-12-18T16:30:08.481Z  planner     edge-packages-agents-src-planner-ts: step 1 of 7, plan
+2026-12-18T16:30:08.555Z  worker      edge-packages-agents-src-planner-ts: step 2 of 7, worktree
+2026-12-18T16:30:18.381Z  worker      edge-packages-agents-src-planner-ts: step 3 of 7, tirion
+2026-12-18T21:39:12.122Z  daemon      night c6450e1f: restarted after an interruption
+2026-12-18T21:39:12.125Z  awake       restored the power settings saved by an earlier run
+2026-12-18T21:39:12.126Z  awake       could not read LIDACTION from powercfg; it is left alone
+2026-12-18T21:39:12.127Z  awake       keeping the machine awake on AC power (lid close and sleep timeout disabled)
+2026-12-18T21:39:12.629Z  daemon      edge-packages-agents-src-planner-ts: resumed at step 3 of 7; skipping plan, worktree
+2026-12-18T21:39:12.644Z  worker      edge-packages-agents-src-planner-ts: step 3 of 7, tirion
+2026-12-18T21:44:30.591Z  verifier    edge-packages-agents-src-planner-ts: step 4 of 7, verify
+2026-12-18T21:44:47.449Z  verifier    edge-packages-agents-src-planner-ts: step 5 of 7, commit
+2026-12-18T21:44:47.609Z  verifier    edge-packages-agents-src-planner-ts: step 6 of 7, gate
+2026-12-18T21:44:47.616Z  reporter    edge-packages-agents-src-planner-ts: step 7 of 7, record
+2026-12-18T21:44:52.245Z  reporter    edge-packages-agents-src-planner-ts: done
+2026-12-18T21:44:53.199Z  planner     edge-packages-agents-src-reporter-ts: step 1 of 7, plan
+2026-12-18T21:44:53.292Z  worker      edge-packages-agents-src-reporter-ts: step 2 of 7, worktree
+2026-12-18T21:45:07.692Z  worker      edge-packages-agents-src-reporter-ts: step 3 of 7, tirion
+2026-12-18T21:48:59.915Z  verifier    edge-packages-agents-src-reporter-ts: step 4 of 7, verify
+2026-12-18T21:49:14.660Z  verifier    edge-packages-agents-src-reporter-ts: step 5 of 7, commit
+2026-12-18T21:49:14.832Z  verifier    edge-packages-agents-src-reporter-ts: step 6 of 7, gate
+2026-12-18T21:49:14.838Z  reporter    edge-packages-agents-src-reporter-ts: step 7 of 7, record
+2026-12-18T21:49:18.728Z  reporter    edge-packages-agents-src-reporter-ts: done
+2026-12-18T21:49:19.407Z  planner     edge-packages-agents-src-sonar-ts: step 1 of 7, plan
+2026-12-18T21:49:19.492Z  worker      edge-packages-agents-src-sonar-ts: step 2 of 7, worktree
+2026-12-18T21:49:30.676Z  worker      edge-packages-agents-src-sonar-ts: step 3 of 7, tirion
+2026-12-18T21:53:52.892Z  verifier    edge-packages-agents-src-sonar-ts: step 4 of 7, verify
+2026-12-18T21:58:01.587Z  verifier    edge-packages-agents-src-sonar-ts: step 5 of 7, commit
+2026-12-18T21:58:01.726Z  verifier    edge-packages-agents-src-sonar-ts: step 6 of 7, gate
+2026-12-18T21:58:01.730Z  reporter    edge-packages-agents-src-sonar-ts: step 7 of 7, record
+2026-12-18T21:58:05.113Z  reporter    edge-packages-agents-src-sonar-ts: done
+2026-12-18T21:58:05.720Z  planner     edge-packages-agents-src-verifier-ts: step 1 of 7, plan
+2026-12-18T21:58:05.806Z  worker      edge-packages-agents-src-verifier-ts: step 2 of 7, worktree
+2026-12-18T21:58:15.249Z  worker      edge-packages-agents-src-verifier-ts: step 3 of 7, tirion
+2026-12-18T21:59:15.902Z  verifier    edge-packages-agents-src-verifier-ts: step 4 of 7, verify
+2026-12-18T21:59:36.379Z  verifier    edge-packages-agents-src-verifier-ts: step 5 of 7, commit
+2026-12-18T21:59:36.530Z  verifier    edge-packages-agents-src-verifier-ts: step 6 of 7, gate
+2026-12-18T21:59:36.535Z  reporter    edge-packages-agents-src-verifier-ts: step 7 of 7, record
+2026-12-18T21:59:40.500Z  reporter    edge-packages-agents-src-verifier-ts: done
+2026-12-18T21:59:41.113Z  planner     edge-packages-agents-src-worker-ts: step 1 of 7, plan
+2026-12-18T21:59:41.188Z  worker      edge-packages-agents-src-worker-ts: step 2 of 7, worktree
+2026-12-18T21:59:51.025Z  worker      edge-packages-agents-src-worker-ts: step 3 of 7, tirion
+2026-12-18T22:00:28.590Z  verifier    edge-packages-agents-src-worker-ts: step 4 of 7, verify
+2026-12-18T22:00:41.821Z  verifier    edge-packages-agents-src-worker-ts: step 5 of 7, commit
+2026-12-18T22:00:41.975Z  verifier    edge-packages-agents-src-worker-ts: step 6 of 7, gate
+2026-12-18T22:00:41.980Z  reporter    edge-packages-agents-src-worker-ts: step 7 of 7, record
+2026-12-18T22:00:46.033Z  reporter    edge-packages-agents-src-worker-ts: done
+2026-12-18T22:00:46.678Z  planner     edge-packages-api-src-index-ts: step 1 of 7, plan
+2026-12-18T22:00:46.762Z  worker      edge-packages-api-src-index-ts: step 2 of 7, worktree
+2026-12-18T22:00:57.826Z  worker      edge-packages-api-src-index-ts: step 3 of 7, tirion
+2026-12-18T22:01:16.197Z  verifier    edge-packages-api-src-index-ts: step 4 of 7, verify
+2026-12-18T22:01:16.551Z  verifier    edge-packages-api-src-index-ts: step 5 of 7, commit
+2026-12-18T22:01:16.555Z  verifier    edge-packages-api-src-index-ts: step 6 of 7, gate
+2026-12-18T22:01:16.560Z  reporter    edge-packages-api-src-index-ts: step 7 of 7, record
+2026-12-18T22:01:20.547Z  reporter    edge-packages-api-src-index-ts: needs_you
+2026-12-18T22:01:21.136Z  planner     edge-packages-api-src-pairing-ts: step 1 of 7, plan
+2026-12-18T22:01:21.217Z  worker      edge-packages-api-src-pairing-ts: step 2 of 7, worktree
+2026-12-18T22:01:31.183Z  worker      edge-packages-api-src-pairing-ts: step 3 of 7, tirion
+2026-12-18T22:02:13.239Z  verifier    edge-packages-api-src-pairing-ts: step 4 of 7, verify
+2026-12-18T22:02:26.659Z  verifier    edge-packages-api-src-pairing-ts: step 5 of 7, commit
+2026-12-18T22:02:26.808Z  verifier    edge-packages-api-src-pairing-ts: step 6 of 7, gate
+2026-12-18T22:02:26.814Z  reporter    edge-packages-api-src-pairing-ts: step 7 of 7, record
+2026-12-18T22:02:30.476Z  reporter    edge-packages-api-src-pairing-ts: done
+2026-12-18T22:02:31.056Z  planner     edge-packages-api-src-server-ts: step 1 of 7, plan
+2026-12-18T22:02:31.134Z  worker      edge-packages-api-src-server-ts: step 2 of 7, worktree
+2026-12-18T22:02:54.888Z  worker      edge-packages-api-src-server-ts: step 3 of 7, tirion
+2026-12-18T22:03:54.083Z  verifier    edge-packages-api-src-server-ts: step 4 of 7, verify
+2026-12-18T22:04:08.984Z  verifier    edge-packages-api-src-server-ts: step 5 of 7, commit
+2026-12-18T22:04:09.135Z  verifier    edge-packages-api-src-server-ts: step 6 of 7, gate
+2026-12-18T22:04:09.141Z  reporter    edge-packages-api-src-server-ts: step 7 of 7, record
+2026-12-18T22:04:13.178Z  reporter    edge-packages-api-src-server-ts: done
+2026-12-18T22:04:13.814Z  planner     edge-packages-awake-src-awake-ts: step 1 of 7, plan
+2026-12-18T22:04:13.896Z  worker      edge-packages-awake-src-awake-ts: step 2 of 7, worktree
+2026-12-18T22:04:24.291Z  worker      edge-packages-awake-src-awake-ts: step 3 of 7, tirion
+2026-12-18T22:05:20.513Z  verifier    edge-packages-awake-src-awake-ts: step 4 of 7, verify
+2026-12-18T22:05:34.925Z  verifier    edge-packages-awake-src-awake-ts: step 5 of 7, commit
+2026-12-18T22:05:35.089Z  verifier    edge-packages-awake-src-awake-ts: step 6 of 7, gate
+2026-12-18T22:05:35.095Z  reporter    edge-packages-awake-src-awake-ts: step 7 of 7, record
+2026-12-18T22:05:39.186Z  reporter    edge-packages-awake-src-awake-ts: done
+2026-12-18T22:05:39.847Z  planner     edge-packages-awake-src-index-ts: step 1 of 7, plan
+2026-12-18T22:05:39.924Z  worker      edge-packages-awake-src-index-ts: step 2 of 7, worktree
+2026-12-18T22:05:50.210Z  worker      edge-packages-awake-src-index-ts: step 3 of 7, tirion
+2026-12-18T22:06:03.593Z  verifier    edge-packages-awake-src-index-ts: step 4 of 7, verify
+2026-12-18T22:06:03.919Z  verifier    edge-packages-awake-src-index-ts: step 5 of 7, commit
+2026-12-18T22:06:03.924Z  verifier    edge-packages-awake-src-index-ts: step 6 of 7, gate
+2026-12-18T22:06:03.929Z  reporter    edge-packages-awake-src-index-ts: step 7 of 7, record
+2026-12-18T22:06:07.858Z  reporter    edge-packages-awake-src-index-ts: needs_you
+2026-12-18T22:06:08.444Z  planner     edge-packages-awake-src-power-ts: step 1 of 7, plan
+2026-12-18T22:06:08.518Z  worker      edge-packages-awake-src-power-ts: step 2 of 7, worktree
+2026-12-18T22:06:18.419Z  worker      edge-packages-awake-src-power-ts: step 3 of 7, tirion
+2026-12-18T22:06:59.399Z  verifier    edge-packages-awake-src-power-ts: step 4 of 7, verify
+2026-12-18T22:07:12.500Z  verifier    edge-packages-awake-src-power-ts: step 5 of 7, commit
+2026-12-18T22:07:12.647Z  verifier    edge-packages-awake-src-power-ts: step 6 of 7, gate
+2026-12-18T22:07:12.652Z  reporter    edge-packages-awake-src-power-ts: step 7 of 7, record
+2026-12-18T22:07:16.387Z  reporter    edge-packages-awake-src-power-ts: done
+2026-12-18T22:07:16.998Z  planner     edge-packages-awake-src-runner-ts: step 1 of 7, plan
+2026-12-18T22:07:17.080Z  worker      edge-packages-awake-src-runner-ts: step 2 of 7, worktree
+2026-12-18T22:07:27.530Z  worker      edge-packages-awake-src-runner-ts: step 3 of 7, tirion
+2026-12-18T22:07:31.038Z  worker      edge-packages-awake-src-runner-ts: Tirion's provider failed (90787f tirion: failed after 0s, no tool calls, session sess_54b1e4b08a90787f error: This Claude plan is unavailable. Check the session’s provider and try again.); waiting 60s, try 2 of 6
+2026-12-18T22:09:09.268Z  verifier    edge-packages-awake-src-runner-ts: step 4 of 7, verify
+2026-12-18T22:09:23.103Z  verifier    edge-packages-awake-src-runner-ts: step 5 of 7, commit
+2026-12-18T22:09:23.285Z  verifier    edge-packages-awake-src-runner-ts: step 6 of 7, gate
+2026-12-18T22:09:23.289Z  reporter    edge-packages-awake-src-runner-ts: step 7 of 7, record
+2026-12-18T22:09:27.101Z  reporter    edge-packages-awake-src-runner-ts: done
+2026-12-18T22:09:27.724Z  planner     edge-packages-budget-src-index-ts: step 1 of 7, plan
+2026-12-18T22:09:27.797Z  worker      edge-packages-budget-src-index-ts: step 2 of 7, worktree
+2026-12-18T22:09:37.852Z  worker      edge-packages-budget-src-index-ts: step 3 of 7, tirion
+2026-12-18T22:10:16.296Z  verifier    edge-packages-budget-src-index-ts: step 4 of 7, verify
+2026-12-18T22:10:29.879Z  verifier    edge-packages-budget-src-index-ts: step 5 of 7, commit
+2026-12-18T22:10:30.017Z  verifier    edge-packages-budget-src-index-ts: step 6 of 7, gate
+2026-12-18T22:10:30.022Z  reporter    edge-packages-budget-src-index-ts: step 7 of 7, record
+2026-12-18T22:10:33.631Z  reporter    edge-packages-budget-src-index-ts: done
+2026-12-18T22:10:34.232Z  planner     edge-packages-cli-src-index-ts: step 1 of 7, plan
+2026-12-18T22:10:34.310Z  worker      edge-packages-cli-src-index-ts: step 2 of 7, worktree
+2026-12-18T22:10:44.145Z  worker      edge-packages-cli-src-index-ts: step 3 of 7, tirion
+2026-12-18T22:12:06.250Z  verifier    edge-packages-cli-src-index-ts: step 4 of 7, verify
+2026-12-18T22:12:20.481Z  verifier    edge-packages-cli-src-index-ts: step 5 of 7, commit
+2026-12-18T22:12:20.636Z  verifier    edge-packages-cli-src-index-ts: step 6 of 7, gate
+2026-12-18T22:12:20.641Z  reporter    edge-packages-cli-src-index-ts: step 7 of 7, record
+2026-12-18T22:12:24.743Z  reporter    edge-packages-cli-src-index-ts: done
+2026-12-18T22:12:25.370Z  planner     edge-packages-daemon-src-chaos-ts: step 1 of 7, plan
+2026-12-18T22:12:25.448Z  worker      edge-packages-daemon-src-chaos-ts: step 2 of 7, worktree
+2026-12-18T22:12:35.724Z  worker      edge-packages-daemon-src-chaos-ts: step 3 of 7, tirion
+2026-12-18T22:13:19.615Z  verifier    edge-packages-daemon-src-chaos-ts: step 4 of 7, verify
+2026-12-18T22:13:33.647Z  verifier    edge-packages-daemon-src-chaos-ts: step 5 of 7, commit
+2026-12-18T22:13:33.799Z  verifier    edge-packages-daemon-src-chaos-ts: step 6 of 7, gate
+2026-12-18T22:13:33.804Z  reporter    edge-packages-daemon-src-chaos-ts: step 7 of 7, record
+2026-12-18T22:13:37.852Z  reporter    edge-packages-daemon-src-chaos-ts: done
+2026-12-18T22:13:38.507Z  planner     edge-packages-daemon-src-inbox-ts: step 1 of 7, plan
+2026-12-18T22:13:38.588Z  worker      edge-packages-daemon-src-inbox-ts: step 2 of 7, worktree
+2026-12-18T22:13:48.944Z  worker      edge-packages-daemon-src-inbox-ts: step 3 of 7, tirion
+2026-12-18T22:14:26.737Z  verifier    edge-packages-daemon-src-inbox-ts: step 4 of 7, verify
+2026-12-18T22:14:40.286Z  verifier    edge-packages-daemon-src-inbox-ts: step 5 of 7, commit
+2026-12-18T22:14:40.441Z  verifier    edge-packages-daemon-src-inbox-ts: step 6 of 7, gate
+2026-12-18T22:14:40.446Z  reporter    edge-packages-daemon-src-inbox-ts: step 7 of 7, record
+2026-12-18T22:14:44.766Z  reporter    edge-packages-daemon-src-inbox-ts: done
+2026-12-18T22:14:45.421Z  planner     edge-packages-daemon-src-index-ts: step 1 of 7, plan
+2026-12-18T22:14:45.499Z  worker      edge-packages-daemon-src-index-ts: step 2 of 7, worktree
+2026-12-18T22:14:55.748Z  worker      edge-packages-daemon-src-index-ts: step 3 of 7, tirion
+2026-12-18T22:15:09.810Z  verifier    edge-packages-daemon-src-index-ts: step 4 of 7, verify
+2026-12-18T22:15:10.204Z  verifier    edge-packages-daemon-src-index-ts: step 5 of 7, commit
+2026-12-18T22:15:10.209Z  verifier    edge-packages-daemon-src-index-ts: step 6 of 7, gate
+2026-12-18T22:15:10.215Z  reporter    edge-packages-daemon-src-index-ts: step 7 of 7, record
+2026-12-18T22:15:14.767Z  reporter    edge-packages-daemon-src-index-ts: needs_you
+2026-12-18T22:15:15.409Z  planner     edge-packages-daemon-src-ledger-ts: step 1 of 7, plan
+2026-12-18T22:15:15.488Z  worker      edge-packages-daemon-src-ledger-ts: step 2 of 7, worktree
+2026-12-18T22:15:26.026Z  worker      edge-packages-daemon-src-ledger-ts: step 3 of 7, tirion
+2026-12-18T22:16:11.034Z  verifier    edge-packages-daemon-src-ledger-ts: step 4 of 7, verify
+2026-12-18T22:16:25.526Z  verifier    edge-packages-daemon-src-ledger-ts: step 5 of 7, commit
+2026-12-18T22:16:25.698Z  verifier    edge-packages-daemon-src-ledger-ts: step 6 of 7, gate
+2026-12-18T22:16:25.703Z  reporter    edge-packages-daemon-src-ledger-ts: step 7 of 7, record
+2026-12-18T22:16:29.713Z  reporter    edge-packages-daemon-src-ledger-ts: done
+2026-12-18T22:16:30.364Z  planner     edge-packages-daemon-src-lock-ts: step 1 of 7, plan
+2026-12-18T22:16:30.442Z  worker      edge-packages-daemon-src-lock-ts: step 2 of 7, worktree
+2026-12-18T22:16:40.614Z  worker      edge-packages-daemon-src-lock-ts: step 3 of 7, tirion
+2026-12-18T22:17:21.344Z  verifier    edge-packages-daemon-src-lock-ts: step 4 of 7, verify
+2026-12-18T22:17:34.480Z  verifier    edge-packages-daemon-src-lock-ts: step 5 of 7, commit
+2026-12-18T22:17:34.617Z  verifier    edge-packages-daemon-src-lock-ts: step 6 of 7, gate
+2026-12-18T22:17:34.621Z  reporter    edge-packages-daemon-src-lock-ts: step 7 of 7, record
+2026-12-18T22:17:38.241Z  reporter    edge-packages-daemon-src-lock-ts: done
+2026-12-18T22:17:38.859Z  planner     edge-packages-daemon-src-log-ts: step 1 of 7, plan
+2026-12-18T22:17:38.937Z  worker      edge-packages-daemon-src-log-ts: step 2 of 7, worktree
+2026-12-18T22:17:48.703Z  worker      edge-packages-daemon-src-log-ts: step 3 of 7, tirion
+2026-12-18T22:18:44.393Z  verifier    edge-packages-daemon-src-log-ts: step 4 of 7, verify
+2026-12-18T22:18:57.694Z  verifier    edge-packages-daemon-src-log-ts: step 5 of 7, commit
+2026-12-18T22:18:57.837Z  verifier    edge-packages-daemon-src-log-ts: step 6 of 7, gate
+2026-12-18T22:18:57.841Z  reporter    edge-packages-daemon-src-log-ts: step 7 of 7, record
+2026-12-18T22:19:01.653Z  reporter    edge-packages-daemon-src-log-ts: done
+2026-12-18T22:19:02.253Z  planner     edge-packages-daemon-src-night-ts: step 1 of 7, plan
+2026-12-18T22:19:02.327Z  worker      edge-packages-daemon-src-night-ts: step 2 of 7, worktree
+2026-12-18T22:19:12.175Z  worker      edge-packages-daemon-src-night-ts: step 3 of 7, tirion
+2026-12-18T22:19:57.660Z  verifier    edge-packages-daemon-src-night-ts: step 4 of 7, verify
+2026-12-18T22:20:10.662Z  verifier    edge-packages-daemon-src-night-ts: step 5 of 7, commit
+2026-12-18T22:20:10.881Z  verifier    edge-packages-daemon-src-night-ts: step 6 of 7, gate
+2026-12-18T22:20:10.895Z  reporter    edge-packages-daemon-src-night-ts: step 7 of 7, record
+2026-12-18T22:20:16.307Z  reporter    edge-packages-daemon-src-night-ts: done
+2026-12-18T22:20:16.879Z  planner     edge-packages-daemon-src-stop-ts: step 1 of 7, plan
+2026-12-18T22:20:17.076Z  worker      edge-packages-daemon-src-stop-ts: step 2 of 7, worktree
+2026-12-18T22:20:27.344Z  worker      edge-packages-daemon-src-stop-ts: step 3 of 7, tirion
+2026-12-18T22:21:03.510Z  verifier    edge-packages-daemon-src-stop-ts: step 4 of 7, verify
+2026-12-18T22:21:16.326Z  verifier    edge-packages-daemon-src-stop-ts: step 5 of 7, commit
+2026-12-18T22:21:16.482Z  verifier    edge-packages-daemon-src-stop-ts: step 6 of 7, gate
+2026-12-18T22:21:16.488Z  reporter    edge-packages-daemon-src-stop-ts: step 7 of 7, record
+2026-12-18T22:21:20.178Z  reporter    edge-packages-daemon-src-stop-ts: done
+2026-12-18T22:21:20.780Z  planner     edge-packages-daemon-src-task-ts: step 1 of 7, plan
+2026-12-18T22:21:20.855Z  worker      edge-packages-daemon-src-task-ts: step 2 of 7, worktree
+2026-12-18T22:21:30.474Z  worker      edge-packages-daemon-src-task-ts: step 3 of 7, tirion
+2026-12-18T22:22:31.572Z  verifier    edge-packages-daemon-src-task-ts: step 4 of 7, verify
+2026-12-18T22:22:45.405Z  verifier    edge-packages-daemon-src-task-ts: step 5 of 7, commit
+2026-12-18T22:22:45.561Z  verifier    edge-packages-daemon-src-task-ts: step 6 of 7, gate
+2026-12-18T22:22:45.565Z  reporter    edge-packages-daemon-src-task-ts: step 7 of 7, record
+2026-12-18T22:22:49.687Z  reporter    edge-packages-daemon-src-task-ts: done
+2026-12-18T22:22:50.358Z  planner     edge-packages-policy-src-index-ts: step 1 of 7, plan
+2026-12-18T22:22:50.439Z  worker      edge-packages-policy-src-index-ts: step 2 of 7, worktree
+2026-12-18T22:23:00.675Z  worker      edge-packages-policy-src-index-ts: step 3 of 7, tirion
+2026-12-18T22:23:58.543Z  verifier    edge-packages-policy-src-index-ts: step 4 of 7, verify
+2026-12-18T22:23:59.101Z  verifier    edge-packages-policy-src-index-ts: step 5 of 7, commit
+2026-12-18T22:23:59.106Z  verifier    edge-packages-policy-src-index-ts: step 6 of 7, gate
+2026-12-18T22:23:59.111Z  reporter    edge-packages-policy-src-index-ts: step 7 of 7, record
+2026-12-18T22:24:03.326Z  reporter    edge-packages-policy-src-index-ts: blocked
+2026-12-18T22:24:03.924Z  planner     simplify-packages-agents-src-config-ts: step 1 of 7, plan
+2026-12-18T22:24:03.997Z  worker      simplify-packages-agents-src-config-ts: step 2 of 7, worktree
+2026-12-18T22:24:13.760Z  worker      simplify-packages-agents-src-config-ts: step 3 of 7, tirion
+2026-12-18T22:24:47.280Z  verifier    simplify-packages-agents-src-config-ts: step 4 of 7, verify
+2026-12-18T22:25:00.363Z  verifier    simplify-packages-agents-src-config-ts: step 5 of 7, commit
+2026-12-18T22:25:00.497Z  verifier    simplify-packages-agents-src-config-ts: step 6 of 7, gate
+2026-12-18T22:25:00.501Z  reporter    simplify-packages-agents-src-config-ts: step 7 of 7, record
+2026-12-18T22:25:04.183Z  reporter    simplify-packages-agents-src-config-ts: done
+2026-12-18T22:25:04.784Z  planner     simplify-packages-agents-src-dispatcher-ts: step 1 of 7, plan
+2026-12-18T22:25:04.857Z  worker      simplify-packages-agents-src-dispatcher-ts: step 2 of 7, worktree
+2026-12-18T22:25:14.639Z  worker      simplify-packages-agents-src-dispatcher-ts: step 3 of 7, tirion
+2026-12-18T22:25:29.457Z  verifier    simplify-packages-agents-src-dispatcher-ts: step 4 of 7, verify
+2026-12-18T22:25:29.802Z  verifier    simplify-packages-agents-src-dispatcher-ts: step 5 of 7, commit
+2026-12-18T22:25:29.814Z  verifier    simplify-packages-agents-src-dispatcher-ts: step 6 of 7, gate
+2026-12-18T22:25:29.831Z  reporter    simplify-packages-agents-src-dispatcher-ts: step 7 of 7, record
+2026-12-18T22:25:35.148Z  reporter    simplify-packages-agents-src-dispatcher-ts: needs_you
+2026-12-18T22:25:35.748Z  planner     simplify-packages-agents-src-exec-ts: step 1 of 7, plan
+2026-12-18T22:25:36.015Z  worker      simplify-packages-agents-src-exec-ts: step 2 of 7, worktree
+2026-12-18T22:26:05.540Z  worker      simplify-packages-agents-src-exec-ts: step 3 of 7, tirion
+2026-12-18T22:26:18.841Z  verifier    simplify-packages-agents-src-exec-ts: step 4 of 7, verify
+2026-12-18T22:26:19.184Z  verifier    simplify-packages-agents-src-exec-ts: step 5 of 7, commit
+2026-12-18T22:26:19.188Z  verifier    simplify-packages-agents-src-exec-ts: step 6 of 7, gate
+2026-12-18T22:26:19.193Z  reporter    simplify-packages-agents-src-exec-ts: step 7 of 7, record
+2026-12-18T22:26:23.548Z  reporter    simplify-packages-agents-src-exec-ts: needs_you
+2026-12-18T22:26:24.204Z  planner     simplify-packages-agents-src-gate-ts: step 1 of 7, plan
+2026-12-18T22:26:24.287Z  worker      simplify-packages-agents-src-gate-ts: step 2 of 7, worktree
+2026-12-18T22:26:34.334Z  worker      simplify-packages-agents-src-gate-ts: step 3 of 7, tirion
+2026-12-18T22:27:09.871Z  verifier    simplify-packages-agents-src-gate-ts: step 4 of 7, verify
+2026-12-18T22:27:23.644Z  verifier    simplify-packages-agents-src-gate-ts: step 5 of 7, commit
+2026-12-18T22:27:23.808Z  verifier    simplify-packages-agents-src-gate-ts: step 6 of 7, gate
+2026-12-18T22:27:23.814Z  reporter    simplify-packages-agents-src-gate-ts: step 7 of 7, record
+2026-12-18T22:27:27.736Z  reporter    simplify-packages-agents-src-gate-ts: done
+2026-12-18T22:27:28.377Z  planner     simplify-packages-agents-src-git-ts: step 1 of 7, plan
+2026-12-18T22:27:28.456Z  worker      simplify-packages-agents-src-git-ts: step 2 of 7, worktree
+2026-12-18T22:27:38.354Z  worker      simplify-packages-agents-src-git-ts: step 3 of 7, tirion
+2026-12-18T22:27:52.799Z  verifier    simplify-packages-agents-src-git-ts: step 4 of 7, verify
+2026-12-18T22:27:53.152Z  verifier    simplify-packages-agents-src-git-ts: step 5 of 7, commit
+2026-12-18T22:27:53.157Z  verifier    simplify-packages-agents-src-git-ts: step 6 of 7, gate
+2026-12-18T22:27:53.162Z  reporter    simplify-packages-agents-src-git-ts: step 7 of 7, record
+2026-12-18T22:27:57.272Z  reporter    simplify-packages-agents-src-git-ts: needs_you
+2026-12-18T22:27:57.866Z  planner     simplify-packages-agents-src-goals-ts: step 1 of 7, plan
+2026-12-18T22:27:57.942Z  worker      simplify-packages-agents-src-goals-ts: step 2 of 7, worktree
+2026-12-18T22:28:07.515Z  worker      simplify-packages-agents-src-goals-ts: step 3 of 7, tirion
+2026-12-18T22:28:47.482Z  verifier    simplify-packages-agents-src-goals-ts: step 4 of 7, verify
+2026-12-18T22:29:01.213Z  verifier    simplify-packages-agents-src-goals-ts: step 5 of 7, commit
+2026-12-18T22:29:01.344Z  verifier    simplify-packages-agents-src-goals-ts: step 6 of 7, gate
+2026-12-18T22:29:01.348Z  reporter    simplify-packages-agents-src-goals-ts: step 7 of 7, record
+2026-12-18T22:29:05.079Z  reporter    simplify-packages-agents-src-goals-ts: done
+2026-12-18T22:29:05.623Z  planner     simplify-packages-agents-src-index-ts: step 1 of 7, plan
+2026-12-18T22:29:05.870Z  worker      simplify-packages-agents-src-index-ts: step 2 of 7, worktree
+2026-12-18T22:29:15.743Z  worker      simplify-packages-agents-src-index-ts: step 3 of 7, tirion
+2026-12-18T22:29:29.663Z  verifier    simplify-packages-agents-src-index-ts: step 4 of 7, verify
+2026-12-18T22:29:30.013Z  verifier    simplify-packages-agents-src-index-ts: step 5 of 7, commit
+2026-12-18T22:29:30.017Z  verifier    simplify-packages-agents-src-index-ts: step 6 of 7, gate
+2026-12-18T22:29:30.022Z  reporter    simplify-packages-agents-src-index-ts: step 7 of 7, record
+2026-12-18T22:29:34.032Z  reporter    simplify-packages-agents-src-index-ts: needs_you
+2026-12-18T22:29:34.609Z  planner     simplify-packages-agents-src-planner-ts: step 1 of 7, plan
+2026-12-18T22:29:34.683Z  worker      simplify-packages-agents-src-planner-ts: step 2 of 7, worktree
+2026-12-18T22:29:44.644Z  worker      simplify-packages-agents-src-planner-ts: step 3 of 7, tirion
+2026-12-18T22:30:35.249Z  verifier    simplify-packages-agents-src-planner-ts: step 4 of 7, verify
+2026-12-18T22:30:48.765Z  verifier    simplify-packages-agents-src-planner-ts: step 5 of 7, commit
+2026-12-18T22:30:48.920Z  verifier    simplify-packages-agents-src-planner-ts: step 6 of 7, gate
+2026-12-18T22:30:48.933Z  reporter    simplify-packages-agents-src-planner-ts: step 7 of 7, record
+2026-12-18T22:30:53.338Z  reporter    simplify-packages-agents-src-planner-ts: done
+2026-12-18T22:30:53.955Z  planner     simplify-packages-agents-src-reporter-ts: step 1 of 7, plan
+2026-12-18T22:30:54.030Z  worker      simplify-packages-agents-src-reporter-ts: step 2 of 7, worktree
+2026-12-18T22:31:20.218Z  worker      simplify-packages-agents-src-reporter-ts: step 3 of 7, tirion
+2026-12-18T22:32:02.308Z  verifier    simplify-packages-agents-src-reporter-ts: step 4 of 7, verify
+2026-12-18T22:32:20.771Z  verifier    simplify-packages-agents-src-reporter-ts: step 5 of 7, commit
+2026-12-18T22:32:20.919Z  verifier    simplify-packages-agents-src-reporter-ts: step 6 of 7, gate
+2026-12-18T22:32:20.925Z  reporter    simplify-packages-agents-src-reporter-ts: step 7 of 7, record
+2026-12-18T22:32:24.789Z  reporter    simplify-packages-agents-src-reporter-ts: done
+2026-12-18T22:32:25.927Z  planner     simplify-packages-agents-src-sonar-ts: step 1 of 7, plan
+2026-12-18T22:32:26.008Z  worker      simplify-packages-agents-src-sonar-ts: step 2 of 7, worktree
+2026-12-18T22:32:36.105Z  worker      simplify-packages-agents-src-sonar-ts: step 3 of 7, tirion
+2026-12-18T22:32:51.085Z  verifier    simplify-packages-agents-src-sonar-ts: step 4 of 7, verify
+2026-12-18T22:32:51.443Z  verifier    simplify-packages-agents-src-sonar-ts: step 5 of 7, commit
+2026-12-18T22:32:51.447Z  verifier    simplify-packages-agents-src-sonar-ts: step 6 of 7, gate
+2026-12-18T22:32:51.452Z  reporter    simplify-packages-agents-src-sonar-ts: step 7 of 7, record
+2026-12-18T22:32:55.687Z  reporter    simplify-packages-agents-src-sonar-ts: needs_you
+2026-12-18T22:32:56.288Z  planner     simplify-packages-agents-src-verifier-ts: step 1 of 7, plan
+2026-12-18T22:32:56.364Z  worker      simplify-packages-agents-src-verifier-ts: step 2 of 7, worktree
+2026-12-18T22:33:06.194Z  worker      simplify-packages-agents-src-verifier-ts: step 3 of 7, tirion
+2026-12-18T22:33:18.972Z  verifier    simplify-packages-agents-src-verifier-ts: step 4 of 7, verify
+2026-12-18T22:33:19.344Z  verifier    simplify-packages-agents-src-verifier-ts: step 5 of 7, commit
+2026-12-18T22:33:19.349Z  verifier    simplify-packages-agents-src-verifier-ts: step 6 of 7, gate
+2026-12-18T22:33:19.353Z  reporter    simplify-packages-agents-src-verifier-ts: step 7 of 7, record
+2026-12-18T22:33:23.419Z  reporter    simplify-packages-agents-src-verifier-ts: needs_you
+2026-12-18T22:33:24.021Z  planner     simplify-packages-agents-src-worker-ts: step 1 of 7, plan
+2026-12-18T22:33:24.097Z  worker      simplify-packages-agents-src-worker-ts: step 2 of 7, worktree
+2026-12-18T22:33:33.977Z  worker      simplify-packages-agents-src-worker-ts: step 3 of 7, tirion
+2026-12-18T22:34:09.173Z  verifier    simplify-packages-agents-src-worker-ts: step 4 of 7, verify
+2026-12-18T22:34:23.663Z  verifier    simplify-packages-agents-src-worker-ts: step 5 of 7, commit
+2026-12-18T22:34:23.806Z  verifier    simplify-packages-agents-src-worker-ts: step 6 of 7, gate
+2026-12-18T22:34:23.810Z  reporter    simplify-packages-agents-src-worker-ts: step 7 of 7, record
+2026-12-18T22:34:27.528Z  reporter    simplify-packages-agents-src-worker-ts: done
+2026-12-18T22:34:28.134Z  planner     simplify-packages-api-src-index-ts: step 1 of 7, plan
+2026-12-18T22:34:28.211Z  worker      simplify-packages-api-src-index-ts: step 2 of 7, worktree
+2026-12-18T22:34:37.849Z  worker      simplify-packages-api-src-index-ts: step 3 of 7, tirion
+2026-12-18T22:34:51.631Z  verifier    simplify-packages-api-src-index-ts: step 4 of 7, verify
+2026-12-18T22:34:52.001Z  verifier    simplify-packages-api-src-index-ts: step 5 of 7, commit
+2026-12-18T22:34:52.006Z  verifier    simplify-packages-api-src-index-ts: step 6 of 7, gate
+2026-12-18T22:34:52.010Z  reporter    simplify-packages-api-src-index-ts: step 7 of 7, record
+2026-12-18T22:34:56.509Z  reporter    simplify-packages-api-src-index-ts: needs_you
+2026-12-18T22:34:57.123Z  planner     simplify-packages-api-src-pairing-ts: step 1 of 7, plan
+2026-12-18T22:34:57.200Z  worker      simplify-packages-api-src-pairing-ts: step 2 of 7, worktree
+2026-12-18T22:35:07.022Z  worker      simplify-packages-api-src-pairing-ts: step 3 of 7, tirion
+2026-12-18T22:35:50.291Z  verifier    simplify-packages-api-src-pairing-ts: step 4 of 7, verify
+2026-12-18T22:36:03.692Z  verifier    simplify-packages-api-src-pairing-ts: step 5 of 7, commit
+2026-12-18T22:36:03.843Z  verifier    simplify-packages-api-src-pairing-ts: step 6 of 7, gate
+2026-12-18T22:36:03.847Z  reporter    simplify-packages-api-src-pairing-ts: step 7 of 7, record
+2026-12-18T22:36:07.519Z  reporter    simplify-packages-api-src-pairing-ts: done
+2026-12-18T22:36:08.122Z  planner     simplify-packages-api-src-server-ts: step 1 of 7, plan
+2026-12-18T22:36:08.200Z  worker      simplify-packages-api-src-server-ts: step 2 of 7, worktree
+2026-12-18T22:36:17.795Z  worker      simplify-packages-api-src-server-ts: step 3 of 7, tirion
+2026-12-18T22:36:53.472Z  verifier    simplify-packages-api-src-server-ts: step 4 of 7, verify
+2026-12-18T22:37:06.365Z  verifier    simplify-packages-api-src-server-ts: step 5 of 7, commit
+2026-12-18T22:37:06.508Z  verifier    simplify-packages-api-src-server-ts: step 6 of 7, gate
+2026-12-18T22:37:06.512Z  reporter    simplify-packages-api-src-server-ts: step 7 of 7, record
+2026-12-18T22:37:10.173Z  reporter    simplify-packages-api-src-server-ts: done
+2026-12-18T22:37:10.752Z  planner     simplify-packages-awake-src-awake-ts: step 1 of 7, plan
+2026-12-18T22:37:10.830Z  worker      simplify-packages-awake-src-awake-ts: step 2 of 7, worktree
+2026-12-18T22:37:20.410Z  worker      simplify-packages-awake-src-awake-ts: step 3 of 7, tirion
+2026-12-18T22:37:24.803Z  worker      simplify-packages-awake-src-awake-ts: Tirion's provider failed (51d2b3 tirion: failed after 1s, no tool calls, session sess_1d4168cae251d2b3 error: This Claude plan is unavailable. Check the session’s provider and try again.); waiting 60s, try 2 of 6
+2026-12-18T22:38:57.473Z  verifier    simplify-packages-awake-src-awake-ts: step 4 of 7, verify
+2026-12-18T22:39:10.383Z  verifier    simplify-packages-awake-src-awake-ts: step 5 of 7, commit
+2026-12-18T22:39:10.548Z  verifier    simplify-packages-awake-src-awake-ts: step 6 of 7, gate
+2026-12-18T22:39:10.557Z  reporter    simplify-packages-awake-src-awake-ts: step 7 of 7, record
+2026-12-18T22:39:14.475Z  reporter    simplify-packages-awake-src-awake-ts: done
+2026-12-18T22:39:15.048Z  planner     simplify-packages-awake-src-index-ts: step 1 of 7, plan
+2026-12-18T22:39:15.124Z  worker      simplify-packages-awake-src-index-ts: step 2 of 7, worktree
+2026-12-18T22:39:45.583Z  worker      simplify-packages-awake-src-index-ts: step 3 of 7, tirion
+2026-12-18T22:40:00.212Z  verifier    simplify-packages-awake-src-index-ts: step 4 of 7, verify
+2026-12-18T22:40:00.567Z  verifier    simplify-packages-awake-src-index-ts: step 5 of 7, commit
+2026-12-18T22:40:00.571Z  verifier    simplify-packages-awake-src-index-ts: step 6 of 7, gate
+2026-12-18T22:40:00.576Z  reporter    simplify-packages-awake-src-index-ts: step 7 of 7, record
+2026-12-18T22:40:04.365Z  reporter    simplify-packages-awake-src-index-ts: needs_you
+2026-12-18T22:40:04.941Z  planner     simplify-packages-awake-src-power-ts: step 1 of 7, plan
+2026-12-18T22:40:05.013Z  worker      simplify-packages-awake-src-power-ts: step 2 of 7, worktree
+2026-12-18T22:40:14.316Z  worker      simplify-packages-awake-src-power-ts: step 3 of 7, tirion
+2026-12-18T22:40:48.343Z  verifier    simplify-packages-awake-src-power-ts: step 4 of 7, verify
+2026-12-18T22:41:01.208Z  verifier    simplify-packages-awake-src-power-ts: step 5 of 7, commit
+2026-12-18T22:41:01.367Z  verifier    simplify-packages-awake-src-power-ts: step 6 of 7, gate
+2026-12-18T22:41:01.373Z  reporter    simplify-packages-awake-src-power-ts: step 7 of 7, record
+2026-12-18T22:41:05.122Z  reporter    simplify-packages-awake-src-power-ts: done
+2026-12-18T22:41:05.699Z  planner     simplify-packages-awake-src-runner-ts: step 1 of 7, plan
+2026-12-18T22:41:05.777Z  worker      simplify-packages-awake-src-runner-ts: step 2 of 7, worktree
+2026-12-18T22:41:15.422Z  worker      simplify-packages-awake-src-runner-ts: step 3 of 7, tirion
+2026-12-18T22:41:29.067Z  verifier    simplify-packages-awake-src-runner-ts: step 4 of 7, verify
+2026-12-18T22:41:29.407Z  verifier    simplify-packages-awake-src-runner-ts: step 5 of 7, commit
+2026-12-18T22:41:29.412Z  verifier    simplify-packages-awake-src-runner-ts: step 6 of 7, gate
+2026-12-18T22:41:29.417Z  reporter    simplify-packages-awake-src-runner-ts: step 7 of 7, record
+2026-12-18T22:41:33.229Z  reporter    simplify-packages-awake-src-runner-ts: needs_you
+2026-12-18T22:41:33.806Z  planner     simplify-packages-budget-src-index-ts: step 1 of 7, plan
+2026-12-18T22:41:33.875Z  worker      simplify-packages-budget-src-index-ts: step 2 of 7, worktree
+2026-12-18T22:41:43.474Z  worker      simplify-packages-budget-src-index-ts: step 3 of 7, tirion
+2026-12-18T22:41:58.310Z  verifier    simplify-packages-budget-src-index-ts: step 4 of 7, verify
+2026-12-18T22:41:58.686Z  verifier    simplify-packages-budget-src-index-ts: step 5 of 7, commit
+2026-12-18T22:41:58.691Z  verifier    simplify-packages-budget-src-index-ts: step 6 of 7, gate
+2026-12-18T22:41:58.696Z  reporter    simplify-packages-budget-src-index-ts: step 7 of 7, record
+2026-12-18T22:42:02.453Z  reporter    simplify-packages-budget-src-index-ts: needs_you
+2026-12-18T22:42:03.030Z  planner     simplify-packages-cli-src-index-ts: step 1 of 7, plan
+2026-12-18T22:42:03.102Z  worker      simplify-packages-cli-src-index-ts: step 2 of 7, worktree
+2026-12-18T22:42:12.709Z  worker      simplify-packages-cli-src-index-ts: step 3 of 7, tirion
+2026-12-18T22:42:51.387Z  verifier    simplify-packages-cli-src-index-ts: step 4 of 7, verify
+2026-12-18T22:43:04.137Z  verifier    simplify-packages-cli-src-index-ts: step 5 of 7, commit
+2026-12-18T22:43:04.287Z  verifier    simplify-packages-cli-src-index-ts: step 6 of 7, gate
+2026-12-18T22:43:04.292Z  reporter    simplify-packages-cli-src-index-ts: step 7 of 7, record
+2026-12-18T22:43:08.009Z  reporter    simplify-packages-cli-src-index-ts: done
+2026-12-18T22:43:08.634Z  planner     simplify-packages-daemon-src-chaos-ts: step 1 of 7, plan
+2026-12-18T22:43:08.716Z  worker      simplify-packages-daemon-src-chaos-ts: step 2 of 7, worktree
+2026-12-18T22:43:18.245Z  worker      simplify-packages-daemon-src-chaos-ts: step 3 of 7, tirion
+2026-12-18T22:43:30.729Z  verifier    simplify-packages-daemon-src-chaos-ts: step 4 of 7, verify
+2026-12-18T22:43:31.049Z  verifier    simplify-packages-daemon-src-chaos-ts: step 5 of 7, commit
+2026-12-18T22:43:31.053Z  verifier    simplify-packages-daemon-src-chaos-ts: step 6 of 7, gate
+2026-12-18T22:43:31.058Z  reporter    simplify-packages-daemon-src-chaos-ts: step 7 of 7, record
+2026-12-18T22:43:34.725Z  reporter    simplify-packages-daemon-src-chaos-ts: needs_you
+2026-12-18T22:43:35.264Z  planner     simplify-packages-daemon-src-inbox-ts: step 1 of 7, plan
+2026-12-18T22:43:35.336Z  worker      simplify-packages-daemon-src-inbox-ts: step 2 of 7, worktree
+2026-12-18T22:43:44.901Z  worker      simplify-packages-daemon-src-inbox-ts: step 3 of 7, tirion
+2026-12-18T22:44:20.266Z  verifier    simplify-packages-daemon-src-inbox-ts: step 4 of 7, verify
+2026-12-18T22:44:33.505Z  verifier    simplify-packages-daemon-src-inbox-ts: step 5 of 7, commit
+2026-12-18T22:44:33.640Z  verifier    simplify-packages-daemon-src-inbox-ts: step 6 of 7, gate
+2026-12-18T22:44:33.644Z  reporter    simplify-packages-daemon-src-inbox-ts: step 7 of 7, record
+2026-12-18T22:44:37.257Z  reporter    simplify-packages-daemon-src-inbox-ts: done
+2026-12-18T22:44:37.844Z  planner     simplify-packages-daemon-src-index-ts: step 1 of 7, plan
+2026-12-18T22:44:37.924Z  worker      simplify-packages-daemon-src-index-ts: step 2 of 7, worktree
+2026-12-18T22:44:47.593Z  worker      simplify-packages-daemon-src-index-ts: step 3 of 7, tirion
+2026-12-18T22:45:06.673Z  verifier    simplify-packages-daemon-src-index-ts: step 4 of 7, verify
+2026-12-18T22:45:07.099Z  verifier    simplify-packages-daemon-src-index-ts: step 5 of 7, commit
+2026-12-18T22:45:07.108Z  verifier    simplify-packages-daemon-src-index-ts: step 6 of 7, gate
+2026-12-18T22:45:07.112Z  reporter    simplify-packages-daemon-src-index-ts: step 7 of 7, record
+2026-12-18T22:45:12.445Z  reporter    simplify-packages-daemon-src-index-ts: needs_you
+2026-12-18T22:45:12.978Z  planner     simplify-packages-daemon-src-ledger-ts: step 1 of 7, plan
+2026-12-18T22:45:13.081Z  worker      simplify-packages-daemon-src-ledger-ts: step 2 of 7, worktree
+2026-12-18T22:45:38.781Z  worker      simplify-packages-daemon-src-ledger-ts: step 3 of 7, tirion
+2026-12-18T22:46:15.038Z  verifier    simplify-packages-daemon-src-ledger-ts: step 4 of 7, verify
+2026-12-18T22:46:27.882Z  verifier    simplify-packages-daemon-src-ledger-ts: step 5 of 7, commit
+2026-12-18T22:46:28.028Z  verifier    simplify-packages-daemon-src-ledger-ts: step 6 of 7, gate
+2026-12-18T22:46:28.033Z  reporter    simplify-packages-daemon-src-ledger-ts: step 7 of 7, record
+2026-12-18T22:46:31.656Z  reporter    simplify-packages-daemon-src-ledger-ts: done
+2026-12-18T22:46:32.230Z  planner     simplify-packages-daemon-src-lock-ts: step 1 of 7, plan
+2026-12-18T22:46:32.302Z  worker      simplify-packages-daemon-src-lock-ts: step 2 of 7, worktree
+2026-12-18T22:46:41.778Z  worker      simplify-packages-daemon-src-lock-ts: step 3 of 7, tirion
+2026-12-18T22:49:22.195Z  verifier    simplify-packages-daemon-src-lock-ts: step 4 of 7, verify
+2026-12-18T22:49:34.969Z  verifier    simplify-packages-daemon-src-lock-ts: step 5 of 7, commit
+2026-12-18T22:49:35.102Z  verifier    simplify-packages-daemon-src-lock-ts: step 6 of 7, gate
+2026-12-18T22:49:35.105Z  reporter    simplify-packages-daemon-src-lock-ts: step 7 of 7, record
+2026-12-18T22:49:38.501Z  reporter    simplify-packages-daemon-src-lock-ts: done
+2026-12-18T22:49:39.099Z  planner     simplify-packages-daemon-src-log-ts: step 1 of 7, plan
+2026-12-18T22:49:39.253Z  worker      simplify-packages-daemon-src-log-ts: step 2 of 7, worktree
+2026-12-18T22:49:48.830Z  worker      simplify-packages-daemon-src-log-ts: step 3 of 7, tirion
+2026-12-18T22:50:01.016Z  verifier    simplify-packages-daemon-src-log-ts: step 4 of 7, verify
+2026-12-18T22:50:01.337Z  verifier    simplify-packages-daemon-src-log-ts: step 5 of 7, commit
+2026-12-18T22:50:01.342Z  verifier    simplify-packages-daemon-src-log-ts: step 6 of 7, gate
+2026-12-18T22:50:01.346Z  reporter    simplify-packages-daemon-src-log-ts: step 7 of 7, record
+2026-12-18T22:50:05.100Z  reporter    simplify-packages-daemon-src-log-ts: needs_you
+2026-12-18T22:50:05.819Z  planner     simplify-packages-daemon-src-night-ts: step 1 of 7, plan
+2026-12-18T22:50:05.892Z  worker      simplify-packages-daemon-src-night-ts: step 2 of 7, worktree
+2026-12-18T22:50:15.520Z  worker      simplify-packages-daemon-src-night-ts: step 3 of 7, tirion
+2026-12-18T22:53:04.942Z  verifier    simplify-packages-daemon-src-night-ts: step 4 of 7, verify
+2026-12-18T22:56:04.869Z  verifier    simplify-packages-daemon-src-night-ts: step 5 of 7, commit
+2026-12-18T22:56:04.998Z  verifier    simplify-packages-daemon-src-night-ts: step 6 of 7, gate
+2026-12-18T22:56:05.002Z  reporter    simplify-packages-daemon-src-night-ts: step 7 of 7, record
+2026-12-18T22:56:08.388Z  reporter    simplify-packages-daemon-src-night-ts: done
+2026-12-18T22:56:09.030Z  planner     simplify-packages-daemon-src-stop-ts: step 1 of 7, plan
+2026-12-18T22:56:09.102Z  worker      simplify-packages-daemon-src-stop-ts: step 2 of 7, worktree
+2026-12-18T22:56:18.650Z  worker      simplify-packages-daemon-src-stop-ts: step 3 of 7, tirion
+2026-12-18T22:56:31.780Z  verifier    simplify-packages-daemon-src-stop-ts: step 4 of 7, verify
+2026-12-18T22:56:32.084Z  verifier    simplify-packages-daemon-src-stop-ts: step 5 of 7, commit
+2026-12-18T22:56:32.088Z  verifier    simplify-packages-daemon-src-stop-ts: step 6 of 7, gate
+2026-12-18T22:56:32.093Z  reporter    simplify-packages-daemon-src-stop-ts: step 7 of 7, record
+2026-12-18T22:56:36.012Z  reporter    simplify-packages-daemon-src-stop-ts: needs_you
+2026-12-18T22:56:36.586Z  planner     simplify-packages-daemon-src-task-ts: step 1 of 7, plan
+2026-12-18T22:56:36.661Z  worker      simplify-packages-daemon-src-task-ts: step 2 of 7, worktree
+2026-12-18T22:56:46.169Z  worker      simplify-packages-daemon-src-task-ts: step 3 of 7, tirion
+2026-12-18T22:57:44.750Z  verifier    simplify-packages-daemon-src-task-ts: step 4 of 7, verify
+2026-12-18T22:57:57.968Z  verifier    simplify-packages-daemon-src-task-ts: step 5 of 7, commit
+2026-12-18T22:57:58.108Z  verifier    simplify-packages-daemon-src-task-ts: step 6 of 7, gate
+2026-12-18T22:57:58.113Z  reporter    simplify-packages-daemon-src-task-ts: step 7 of 7, record
+2026-12-18T22:58:01.731Z  reporter    simplify-packages-daemon-src-task-ts: done
+2026-12-18T22:58:02.294Z  planner     simplify-packages-policy-src-index-ts: step 1 of 7, plan
+2026-12-18T22:58:02.374Z  worker      simplify-packages-policy-src-index-ts: step 2 of 7, worktree
+2026-12-18T22:58:11.921Z  worker      simplify-packages-policy-src-index-ts: step 3 of 7, tirion
+2026-12-18T22:58:44.494Z  verifier    simplify-packages-policy-src-index-ts: step 4 of 7, verify
+2026-12-18T22:58:57.525Z  verifier    simplify-packages-policy-src-index-ts: step 5 of 7, commit
+2026-12-18T22:58:57.671Z  verifier    simplify-packages-policy-src-index-ts: step 6 of 7, gate
+2026-12-18T22:58:57.677Z  reporter    simplify-packages-policy-src-index-ts: step 7 of 7, record
+2026-12-18T22:59:01.317Z  reporter    simplify-packages-policy-src-index-ts: done
+2026-12-18T22:59:01.936Z  reporter    morning report written to ~\OneDrive\Desktop\Moonlighter\runs\2026-12-18-c6450e1f\report.md
