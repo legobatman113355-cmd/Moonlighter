@@ -8,11 +8,19 @@ const scripts = readdirSync(publicDir).filter((name) => name.endsWith(".js"));
 describe("the web app respects its Content-Security-Policy", () => {
   const html = read("index.html");
 
-  it("index.html carries the required policy", () => {
-    const meta = /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(html);
-    expect(meta?.[1]).toBe(
-      "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'",
+  it("the policy is sent as a header from vercel.json, with one named Supabase host and no wildcard", () => {
+    const config = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
+    const all = config.headers[0].headers as { key: string; value: string }[];
+    const policy = all.find((item) => item.key === "Content-Security-Policy")?.value;
+    expect(policy).toBe(
+      "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://YOUR-PROJECT-REF.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
     );
+    expect(policy).not.toContain("*");
+    expect(all.map((item) => item.key)).toEqual(expect.arrayContaining(["X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy"]));
+  });
+
+  it("index.html carries no policy of its own, so the header is the single source", () => {
+    expect(html).not.toMatch(/Content-Security-Policy/i);
   });
 
   it("index.html has no inline style, handler or script body, and loads nothing from outside", () => {

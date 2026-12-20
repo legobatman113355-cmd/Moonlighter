@@ -286,7 +286,7 @@ export function createApp(options = {}) {
   store = createStore({ api, storage, now, isOnline: () => window.navigator.onLine !== false, isCompact: compact });
   const { state } = store;
 
-  const ui = { menuId: null, editing: null, mode: null, view: null, viewKey: "", focusComposer: false, ask: [], askMode: readAskMode(storage) };
+  const ui = { menuId: null, editing: null, mode: "none", view: null, viewKey: "", focusComposer: false, ask: [], askMode: readAskMode(storage) };
   const changed = createDiff();
   const els = {};
   const cleanups = [];
