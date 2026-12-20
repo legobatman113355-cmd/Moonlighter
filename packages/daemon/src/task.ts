@@ -54,6 +54,9 @@ interface Context {
   task: Task;
 }
 
+/** A task waits for a used-up quota to reset at most this many times. */
+const MAX_QUOTA_WAITS = 3;
+
 function steps(ctx: Context): Record<Step, () => Promise<unknown>> {
   const { config, ledger, log, night, task } = ctx;
   const worktree = join(config.stateDir, "work", night.id, task.id);
@@ -66,16 +69,30 @@ function steps(ctx: Context): Record<Step, () => Promise<unknown>> {
 
   const work = async (prompt: string): Promise<Work> => {
     let result;
-    for (let waits = 0; ; waits++) {
+    let waits = 0;
+    let quotaWaits = 0;
+    for (;;) {
       result = await runTirion(config, { worktree, prompt, pidFile, resultFile: `${worktree}.result.json` });
       ledger.addSpend(night.id, task.id, result.tokens, result.tokensEstimated);
-      if (!result.transient || waits >= config.providerRetries) break;
+      if (!result.transient) break;
+      const quotaSeconds = result.quotaWaitSeconds;
+      if (quotaSeconds !== undefined && quotaWaits < MAX_QUOTA_WAITS) {
+        // A used-up quota is not the task's fault and does not use up a retry: wait for the reset, then go on.
+        quotaWaits++;
+        const note = `${task.id}: Tirion's quota is used up; waiting ${Math.round(quotaSeconds / 60)} min for it to reset`;
+        log("worker", note);
+        ledger.event(night.id, "provider-wait", note);
+        await new Promise((resolve) => setTimeout(resolve, quotaSeconds * 1000));
+        continue;
+      }
+      if (waits >= config.providerRetries) break;
       // A provider outage says nothing about the task. Wait it out instead of giving up on the night's work.
       const seconds = config.providerBackoffSeconds * (waits + 1);
       const note = `${task.id}: Tirion's provider failed (${result.summary.replace(/\s+/g, " ").slice(-160)}); waiting ${seconds}s, try ${waits + 2} of ${config.providerRetries + 1}`;
       log("worker", note);
       ledger.event(night.id, "provider-wait", note);
       await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+      waits++;
     }
     const { tree } = await snapshot(worktree, get<Plan>("plan").base);
     return { ok: result.ok, summary: result.summary, tree };

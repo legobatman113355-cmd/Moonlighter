@@ -6,6 +6,7 @@ import { daemonRunning } from "./stop.ts";
 /** Messages for the running daemon. A union so more kinds (from the phone API, say) can be added. */
 export type InboxMessage =
   | { type: "topup"; tokens: number; at: string }
+  | { type: "task"; text: string; at: string }
   | { type: "instruction"; kind: "instruction" | "goal"; text: string; at: string };
 
 /** Longest instruction text, in characters. */
@@ -32,6 +33,15 @@ function parseMessage(text: string): InboxMessage | null {
   const value: any = JSON.parse(text);
   if (value?.type === "topup" && Number.isInteger(value.tokens) && value.tokens > 0 && typeof value.at === "string") {
     return { type: "topup", tokens: value.tokens, at: value.at };
+  }
+  if (
+    value?.type === "task" &&
+    typeof value.text === "string" &&
+    value.text.length >= 1 &&
+    value.text.length <= MAX_INSTRUCTION_CHARS &&
+    typeof value.at === "string"
+  ) {
+    return { type: "task", text: value.text, at: value.at };
   }
   if (
     value?.type === "instruction" &&

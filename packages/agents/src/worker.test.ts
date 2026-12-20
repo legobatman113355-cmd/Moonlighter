@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import type { Config } from "./config.ts";
-import { runTirion } from "./worker.ts";
+import { quotaWaitSeconds, runTirion } from "./worker.ts";
 
 const root = mkdtempSync(join(tmpdir(), "moonlighter-worker-"));
 afterAll(() => rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }));
@@ -27,6 +27,7 @@ if (mode === "incomplete-after-work") { fs.writeFileSync(file, JSON.stringify({ 
 if (mode === "incomplete-no-work") { fs.writeFileSync(file, JSON.stringify({ final_text: "nothing", outcome: { status: "incomplete" }, incomplete: { had_tool_successes: false } })); process.exit(1); }
 if (mode === "provider-died") { console.error("error: provider stream failed: Claude Code stopped before it answered · try again"); process.exit(1); }
 if (mode === "provider-died-edited") { fs.writeFileSync("edited.txt", "x"); console.error("error: provider stream failed: Claude Code stopped before it answered"); process.exit(1); }
+if (mode === "quota") { console.error("error: quota exhausted; resets in 2h 22m (2026-12-19 22:10)"); process.exit(1); }
 if (mode === "fail") { console.error("boom"); process.exit(1); }
 `,
 );
@@ -114,6 +115,29 @@ describe("runTirion", () => {
     it("does not hand anything over when the folder is not a git worktree", async () => {
       const result = await call("provider-died");
       expect(result.ok).toBe(false);
+    });
+  });
+
+  describe("when the provider quota is used up", () => {
+    it.each([
+      ["error: quota exhausted; resets in 2h 22m (2026-12-19 22:10)", 2 * 3600 + 22 * 60 + 120],
+      ["quota exhausted; resets in 45m", 45 * 60 + 120],
+      ["Quota exhausted; resets in 3h", 3 * 3600 + 120],
+      ["quota exhausted", 600],
+      ["quota exhausted; resets in 1m", 600],
+      ["quota exhausted; resets in 30h", 12 * 3600],
+    ])("waits for the reset: %s", (text, seconds) => {
+      expect(quotaWaitSeconds(text)).toBe(seconds);
+    });
+
+    it("ignores other failures", () => {
+      expect(quotaWaitSeconds("server error")).toBeNull();
+      expect(quotaWaitSeconds("")).toBeNull();
+    });
+
+    it("marks the run transient with the time to wait", async () => {
+      const result = await call("quota");
+      expect(result).toMatchObject({ ok: false, transient: true, quotaWaitSeconds: 2 * 3600 + 22 * 60 + 120 });
     });
   });
 

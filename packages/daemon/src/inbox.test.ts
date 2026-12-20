@@ -160,6 +160,33 @@ describe("instruction messages and the type filter", () => {
     expect(readdirSync(inboxDir(d))).toEqual([]);
   });
 
+  it("round-trips a task message and leaves it for its own consumer", () => {
+    const d = dir();
+    const task = { type: "task" as const, text: "fix the build", at: "2026-01-01T00:00:00.000Z" };
+    postToInbox(d, task);
+    postToInbox(d, topup(5));
+    expect(takeInbox(d, ["topup", "instruction"])).toEqual([topup(5)]);
+    expect(readdirSync(inboxDir(d))).toHaveLength(1);
+    expect(takeInbox(d, ["task"])).toEqual([task]);
+    expect(readdirSync(inboxDir(d))).toEqual([]);
+  });
+
+  it("deletes invalid task messages", () => {
+    const d = dir();
+    mkdirSync(inboxDir(d));
+    const at = "2026-01-01T00:00:00.000Z";
+    const bad = [
+      { type: "task", text: "", at },
+      { type: "task", text: "a".repeat(2001), at },
+      { type: "task", text: 5, at },
+      { type: "task", text: "x" },
+    ];
+    bad.forEach((m, i) => writeFileSync(join(inboxDir(d), `${i + 1}-bad.json`), JSON.stringify(m)));
+    writeFileSync(join(inboxDir(d), "9-ok.json"), JSON.stringify({ type: "task", text: "a".repeat(2000), at }));
+    expect(takeInbox(d)).toHaveLength(1);
+    expect(readdirSync(inboxDir(d))).toEqual([]);
+  });
+
   it("still deletes invalid files when filtering", () => {
     const d = dir();
     mkdirSync(inboxDir(d));

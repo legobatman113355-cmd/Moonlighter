@@ -33,6 +33,13 @@ api:
   host: 127.0.0.1
   port: 8787                           # 1-65535
 
+# Cloud relay: mirror the night to a Supabase database so the web app can reach this laptop from
+# anywhere. Only outgoing HTTPS calls. Needs SUPABASE_URL, SUPABASE_ANON_KEY, MOONLIGHTER_EMAIL and
+# MOONLIGHTER_PASSWORD in the environment (see .env.example). Off by default.
+cloud:
+  enabled: false
+  sync_seconds: 4                      # 2-300, how often to sync
+
 guardrails: guardrails.yaml
 # Goals the night works toward (coverage targets, issue limits); their tasks are planned first.
 # goals: goals.yaml

@@ -8,7 +8,7 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text", "lcov"],
-      include: ["packages/*/src/**/*.ts", "packages/phone/public/**/*.js"],
+      include: ["packages/*/src/**/*.ts", "packages/phone/public/**/*.js", "packages/web/public/**/*.js"],
       exclude: ["**/*.test.ts", "**/testing/**"],
     },
   },

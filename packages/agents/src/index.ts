@@ -5,6 +5,7 @@ export * from "./gate.ts";
 export * from "./git.ts";
 export * from "./goals.ts";
 export * from "./planner.ts";
+export * from "./prompt-task.ts";
 export * from "./reporter.ts";
 export * from "./sonar.ts";
 export * from "./verifier.ts";
