@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
-import { addedLines, assertPushAllowed, checkChanges, type FileChange, type Policy } from "./index.ts";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterAll, describe, expect, it } from "vitest";
+import { addedLines, assertPushAllowed, checkChanges, loadPolicy, vaultValuesFromEnv, type FileChange, type Policy } from "./index.ts";
 
 const policy: Policy = {
   presets: { no_database_changes: true, no_secrets: true, no_publish: true, no_prod_network: true },
@@ -45,6 +48,53 @@ describe("checkChanges", () => {
   it("rejects a custom rule it cannot enforce", () => {
     const bad: Policy = { ...policy, custom: [{ id: "x", deny_if: "vibes", action: "block" }] };
     expect(() => checkChanges(bad, [change("src/a.ts", "x")])).toThrow(/unknown deny_if/);
+  });
+});
+
+const dir = mkdtempSync(join(tmpdir(), "moonlighter-policy-"));
+afterAll(() => rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }));
+let count = 0;
+function load(text: string): Policy {
+  const file = join(dir, `p${count++}.yaml`);
+  writeFileSync(file, text);
+  return loadPolicy(file);
+}
+
+describe("loadPolicy profile", () => {
+  it("defaults to the default profile", () => {
+    expect(load("allowed_paths: ['src/**']").profile).toBe("default");
+  });
+
+  it("reads the build profile", () => {
+    expect(load("profile: build\nallowed_paths: ['src/**']").profile).toBe("build");
+  });
+
+  it("rejects any other profile", () => {
+    expect(() => load("profile: lax\nallowed_paths: ['src/**']")).toThrow(/profile must be "default" or "build"/);
+  });
+});
+
+describe("vaultValuesFromEnv", () => {
+  it("collects credential-like variables with values of 8 characters or more", () => {
+    const env = {
+      GITHUB_TOKEN: "ghtoken-123",
+      OPENAI_API_KEY: "key-12345678",
+      APP_SECRET: "secret-value",
+      SUPABASE_SERVICE_KEY: "service-key-1",
+      SHORT_TOKEN: "abc",
+      PATH: "/usr/bin:/bin",
+      EMPTY_TOKEN: undefined,
+    };
+    expect(vaultValuesFromEnv(env).sort((a, b) => a.localeCompare(b))).toEqual([
+      "ghtoken-123",
+      "key-12345678",
+      "secret-value",
+      "service-key-1",
+    ]);
+  });
+
+  it("lists a repeated value once", () => {
+    expect(vaultValuesFromEnv({ A_TOKEN: "same-value-1", B_TOKEN: "same-value-1" })).toEqual(["same-value-1"]);
   });
 });
 

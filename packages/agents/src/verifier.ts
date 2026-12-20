@@ -1,4 +1,4 @@
-import { checkChanges, type Policy, type Violation } from "@moonlighter/policy";
+import { checkChanges, vaultValuesFromEnv, type Policy, type Violation } from "@moonlighter/policy";
 import type { Config } from "./config.ts";
 import { run, untrustedEnv } from "./exec.ts";
 import { snapshot } from "./git.ts";
@@ -22,7 +22,7 @@ export async function verify(
   const { tree, changes } = await snapshot(worktree, base);
   if (changes.length === 0) return { status: "failed", reason: "The worker made no changes.", noChanges: true };
 
-  const violations = checkChanges(policy, changes);
+  const violations = checkChanges(policy, changes, { secretValues: vaultValuesFromEnv(process.env) });
   const of = (action: Violation["action"]) => violations.filter((v) => v.action === action);
   if (of("tripwire").length > 0) return { status: "tripwire", violations: of("tripwire") };
   if (of("block").length > 0) return { status: "blocked", violations: of("block") };

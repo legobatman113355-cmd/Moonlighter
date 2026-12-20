@@ -34,6 +34,7 @@ describe("loadConfig", () => {
       maxTasks: 25,
       publish: false,
       awake: true,
+      requireAwake: false,
       minBatteryPercent: 20,
       topupWaitMinutes: 30,
       maxTopupTokens: 1_000_000,
@@ -69,6 +70,14 @@ describe("loadConfig", () => {
 
   it("rejects an empty api host", () => {
     expect(() => load({ repo: "r", test_command: "t", api: { host: "" } })).toThrow('"api.host" must be');
+  });
+
+  it("reads require_awake: true", () => {
+    expect(load("repo: r\ntest_command: t\nrequire_awake: true\n").requireAwake).toBe(true);
+  });
+
+  it("keeps require_awake off unless it is exactly true", () => {
+    expect(load({ repo: "r", test_command: "t", require_awake: "yes" }).requireAwake).toBe(false);
   });
 
   it("reads every override", () => {

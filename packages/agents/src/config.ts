@@ -28,6 +28,8 @@ export interface Config {
   publish: boolean;
   /** Keep the machine awake (lid closed, no sleep) and watch the battery while a night runs. */
   awake: boolean;
+  /** When true, a night does not start unless awake mode is confirmed to work. Default false. */
+  requireAwake: boolean;
   /** On battery below this charge, no new task is started until power is back. */
   minBatteryPercent: number;
   /** How long a night waits for a top-up reply when the budget runs out. 0 = do not ask or wait. */
@@ -98,6 +100,7 @@ export function loadConfig(file: string): Config {
     maxTasks: raw.max_tasks ?? 25,
     publish: raw.publish ?? false,
     awake: raw.awake ?? true,
+    requireAwake: raw.require_awake === true,
     minBatteryPercent: raw.min_battery_percent ?? 20,
     topupWaitMinutes: nonNegative("topup_wait_minutes", 30),
     maxTopupTokens: nonNegative("max_topup_tokens", 1_000_000),

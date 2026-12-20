@@ -6,6 +6,7 @@ import {
   readPower,
   shouldPause,
   startAwake,
+  unattendedProblems,
   type AwakeHandle,
   type AwakeOptions,
   type PowerStatus,
@@ -51,6 +52,14 @@ export interface NightOptions {
   topupWaitMs?: number;
   /** How often to look for a top-up reply while waiting. Default 5 seconds. */
   topupPollMs?: number;
+}
+
+/** `require_awake` is on and awake mode is not confirmed, so the night was not started. */
+export class UnattendedError extends Error {
+  constructor(readonly problems: string[]) {
+    super(problems.join("\n"));
+    this.name = "UnattendedError";
+  }
 }
 
 export type NightStatus = "finished" | "tripwire" | "stopped";
@@ -221,6 +230,12 @@ export async function runNight(config: Config, options: NightOptions): Promise<N
     rmSync(stopFlagPath(config.stateDir), { force: true });
     const power = options.awake ?? { startAwake, readPower: () => readPower() };
     if (config.awake) awake = await power.startAwake({ stateDir: config.stateDir });
+    if (config.requireAwake) {
+      const problems = awake
+        ? unattendedProblems(awake.notes)
+        : ["Awake mode is switched off in the config (awake: false), so the machine may sleep. Set awake: true, or set require_awake: false."];
+      if (problems.length > 0) throw new UnattendedError(problems);
+    }
     let night = ledger.activeNight();
     const resuming = night !== null;
     if (!night) {

@@ -21,9 +21,11 @@ import {
   requestTopup,
   runNight,
   runServe,
+  UnattendedError,
 } from "@moonlighter/daemon";
 import { CloudBridge } from "../../cloud/src/bridge.ts";
 import { SupabaseClient } from "../../cloud/src/client.ts";
+import { buildCommand } from "./build-command.ts";
 import { checkPrompt, childArgs, cloudWiring } from "./helpers.ts";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
@@ -57,6 +59,8 @@ const HELP = `moonlighter: a night crew for your tech debt
   moonlighter morning   Print the latest morning report.
   moonlighter undo <task-id>
       Delete the local branch a finished task produced.
+  moonlighter build lint|preview <plan-file> [--budget <tokens>]
+      Check a build plan (exit 1 on any error) or show its milestones in order. Needs no config.
 
   --config <file>   Config file (default: moonlighter.yaml)`;
 
@@ -68,6 +72,7 @@ const { values, positionals } = parseArgs({
     "pull-the-plug": { type: "string" },
     force: { type: "boolean", default: false },
     revoke: { type: "string" },
+    budget: { type: "string" },
     json: { type: "boolean", default: false },
     help: { type: "boolean", short: "h" },
   },
@@ -95,6 +100,11 @@ async function night(config: Config): Promise<number> {
     });
     return status === "tripwire" ? EXIT_TRIPWIRE : 0;
   } catch (error) {
+    if (error instanceof UnattendedError) {
+      for (const problem of error.problems) console.error(problem);
+      console.error("moonlighter: require_awake is on, so the night was not started.");
+      return EXIT_TRIPWIRE;
+    }
     fail((error as Error).message);
   }
 }
@@ -226,12 +236,23 @@ async function superviseNight(): Promise<number> {
   }
 }
 
+function build(subcommand: string | undefined, file: string | undefined): number {
+  if (subcommand === undefined || file === undefined) fail("usage: moonlighter build lint|preview <plan-file> [--budget <tokens>]");
+  const budget = values.budget === undefined ? undefined : Number(values.budget);
+  if (budget !== undefined && !(budget > 0)) fail("--budget takes a number of tokens above 0");
+  if (!existsSync(file)) fail(`no such file: ${file}`);
+  const { code, lines } = buildCommand(subcommand, readFileSync(file, "utf8"), { budgetTokens: budget });
+  for (const line of lines) console.log(line);
+  return code;
+}
+
 async function main(): Promise<number> {
-  const [command, argument] = positionals;
+  const [command, argument, second] = positionals;
   if (values.help || !command) {
     console.log(HELP);
     return 0;
   }
+  if (command === "build") return build(argument, second);
   let config: Config;
   try {
     config = loadConfig(values.config);
