@@ -17,6 +17,8 @@ export interface Adapter<R> {
   update(spec: DeploySpec, resource: R): Promise<R>;
   health(resource: R): Promise<{ ok: boolean; detail: string }>;
   destroy?(resource: R): Promise<void>;
+  /** Puts the previous deploy back in service after a bad redeploy. */
+  rollback?(resource: R): Promise<void>;
 }
 
 export interface IntentStore {

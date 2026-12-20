@@ -4,6 +4,7 @@ export interface FakeResource {
   id: string;
   name: string;
   updates: number;
+  url?: string;
 }
 
 export interface FakeOptions {
@@ -13,16 +14,24 @@ export interface FakeOptions {
   duplicateOnRetry?: boolean;
   /** The nth call takes effect, then throws as if the response was lost. */
   timeoutOnCall?: number;
+  /** Created resources carry this URL. */
+  url?: string;
 }
 
 export interface FakeAdapter extends Adapter<FakeResource> {
   calls: string[];
   resources: FakeResource[];
+  /** Every spec passed to `create` or `update`, in order. */
+  specs: DeploySpec[];
+  /** Resources `rollback` was called on, in order. */
+  rollbacks: FakeResource[];
 }
 
 export function fakeAdapter(name: string, options: FakeOptions = {}): FakeAdapter {
   const calls: string[] = [];
   const resources: FakeResource[] = [];
+  const specs: DeploySpec[] = [];
+  const rollbacks: FakeResource[] = [];
   let count = 0;
   let next = 1;
 
@@ -41,6 +50,8 @@ export function fakeAdapter(name: string, options: FakeOptions = {}): FakeAdapte
     name,
     calls,
     resources,
+    specs,
+    rollbacks,
     async find(spec: DeploySpec) {
       const call = enter("find");
       const found = options.duplicateOnRetry ? undefined : resources.find((r) => r.name === spec.name);
@@ -50,12 +61,15 @@ export function fakeAdapter(name: string, options: FakeOptions = {}): FakeAdapte
     async create(spec: DeploySpec) {
       const call = enter("create");
       const resource: FakeResource = { id: `${name}-${next++}`, name: spec.name, updates: 0 };
+      if (options.url !== undefined) resource.url = options.url;
+      specs.push(spec);
       resources.push(resource);
       leave(call);
       return resource;
     },
-    async update(_spec: DeploySpec, resource: FakeResource) {
+    async update(spec: DeploySpec, resource: FakeResource) {
       const call = enter("update");
+      specs.push(spec);
       resource.updates++;
       leave(call);
       return resource;
@@ -69,6 +83,11 @@ export function fakeAdapter(name: string, options: FakeOptions = {}): FakeAdapte
       const call = enter("destroy");
       const index = resources.indexOf(resource);
       if (index >= 0) resources.splice(index, 1);
+      leave(call);
+    },
+    async rollback(resource: FakeResource) {
+      const call = enter("rollback");
+      rollbacks.push(resource);
       leave(call);
     },
   };
