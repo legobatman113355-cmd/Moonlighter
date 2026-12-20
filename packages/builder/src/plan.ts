@@ -135,7 +135,7 @@ function parseRun(value: unknown): RunSpec | undefined {
   if (!isRecord(value)) throw new Error("Front matter field 'run' must be a mapping");
   const services = value.services ?? [];
   if (!Array.isArray(services)) throw new Error("Front matter field 'run.services' must be a list");
-  const run: RunSpec = { services: services.map(parseService) };
+  const run: RunSpec = { services: services.map((entry, index) => parseService(entry, index)) };
   if (value.e2e !== undefined && value.e2e !== null) {
     if (!isRecord(value.e2e)) throw new Error("Front matter field 'run.e2e' must be a mapping");
     run.e2e = { command: optionalText(value.e2e.command) ?? "", cwd: optionalText(value.e2e.cwd) ?? "." };

@@ -126,6 +126,8 @@ moonlighter build preview plan.md   # the milestones in order, with an estimate
 moonlighter build start plan.md     # builds locally; add --deploy to let it deploy
 ```
 
+The plan must be a `.md` file inside the folder you run the command from (under 1 MB); anything else is refused before it is read.
+
 What it does:
 
 - **Plan to milestones.** Each milestone has checks a machine can run. A vague plan fails lint.

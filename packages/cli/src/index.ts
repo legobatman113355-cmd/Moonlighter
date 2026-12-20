@@ -7,6 +7,7 @@ import { parseArgs } from "node:util";
 import qrcode from "qrcode-terminal";
 import { createPairingToken, createServer, describeDevices, listDevices, pairingUrl, revokeDevice, type PhoneServer } from "@moonlighter/api";
 import { describeGoals, git, loadConfig, type Config, type Outcome, type Task } from "@moonlighter/agents";
+import { readPlanFile } from "@moonlighter/builder";
 import {
   Ledger,
   describeSessions,
@@ -241,19 +242,27 @@ async function superviseNight(): Promise<number> {
   }
 }
 
+/** Reads a plan file after checking it is a .md file inside the current folder; exits with the reason if not. */
+function readPlanFileOrFail(file: string): string {
+  try {
+    return readPlanFile(file);
+  } catch (error) {
+    return fail(error instanceof Error ? error.message : String(error));
+  }
+}
+
 function build(subcommand: string | undefined, file: string | undefined): number {
   if (subcommand === undefined || file === undefined) fail("usage: moonlighter build lint|preview <plan-file> [--budget <tokens>]");
   const budget = values.budget === undefined ? undefined : Number(values.budget);
   if (budget !== undefined && !(budget > 0)) fail("--budget takes a number of tokens above 0");
-  if (!existsSync(file)) fail(`no such file: ${file}`);
-  const { code, lines } = buildCommand(subcommand, readFileSync(file, "utf8"), { budgetTokens: budget });
+  const { code, lines } = buildCommand(subcommand, readPlanFileOrFail(file), { budgetTokens: budget });
   for (const line of lines) console.log(line);
   return code;
 }
 
 async function buildStartCommand(config: Config, file: string | undefined): Promise<number> {
   if (file === undefined) fail("usage: moonlighter build start <plan-file> [--deploy] [--pull-the-plug <minutes>]");
-  if (!existsSync(file)) fail(`no such file: ${file}`);
+  readPlanFileOrFail(file);
   const minutes = values["pull-the-plug"] === undefined ? undefined : Number(values["pull-the-plug"]);
   if (minutes !== undefined && !(minutes > 0)) fail("--pull-the-plug takes a number of minutes above 0");
   try {
