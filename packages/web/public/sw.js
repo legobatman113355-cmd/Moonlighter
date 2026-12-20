@@ -1,5 +1,5 @@
 // Service worker: caches only this app's own static files. Never sees Supabase (other origin), /api/ calls or non-GET calls.
-const CACHE = "moonlighter-web-v1";
+const CACHE = "moonlighter-web-v2";
 const SHELL = [
   "./",
   "index.html",
@@ -8,6 +8,7 @@ const SHELL = [
   "supabase.js",
   "logic.js",
   "icons.js",
+  "markdown.js",
   "styles.css",
   "manifest.webmanifest",
   "icon.svg",

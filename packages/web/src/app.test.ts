@@ -1496,10 +1496,37 @@ describe("ask mode", () => {
     expect(JSON.parse(fake.calls[0]!.init.body)).toEqual({ question: "What needs me?" });
     expect(fake.server.only("POST", "commands")).toHaveLength(0);
     expect($$(".ask-user").map((n) => n.textContent)).toEqual(["What needs me?"]);
-    expect(text(".ask-assistant")).toBe(`Line one\nLine two ${EVIL}`);
+    expect(text(".ask-assistant")).toBe(`Line one Line two ${EVIL}`);
     expect($(".ask-log img")).toBeNull();
     expect($(".ask-pending")).toBeNull();
     expect($(".composer-input").value).toBe("");
+  });
+
+  it("shows an assistant answer as Markdown while user and error messages stay plain text", async () => {
+    fakeNow();
+    const markdown = "**bold**\n\n| a | b |\n|---|---|\n| 1 | 2 |";
+    const fake = askFetch(() => ({ status: 200, body: { answer: markdown, sessionId: "s1" } }));
+    await boot({ askMode: "ask", fetch: fake.fetch });
+    type($(".composer-input"), "**bold**");
+    press($(".composer-input"), "Enter");
+    await settle();
+    expect($(".ask-assistant strong").textContent).toBe("bold");
+    expect($(".ask-assistant table")).not.toBeNull();
+    expect($(".ask-assistant .md-bubble")).not.toBeNull();
+    expect($(".ask-user strong")).toBeNull();
+    expect($(".ask-user").textContent).toBe("**bold**");
+  });
+
+  it("keeps an error message as plain text", async () => {
+    fakeNow();
+    const fake = askFetch(() => ({ status: 429, body: { error: "**bold** | a |" } }));
+    await boot({ askMode: "ask", fetch: fake.fetch });
+    type($(".composer-input"), "Again");
+    press($(".composer-input"), "Enter");
+    await settle();
+    expect($(".ask-error strong")).toBeNull();
+    expect($(".ask-error table")).toBeNull();
+    expect($(".ask-error").textContent).toContain("Could not answer");
   });
 
   it("shows Thinking while it waits", async () => {

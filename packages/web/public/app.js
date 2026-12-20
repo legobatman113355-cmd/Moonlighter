@@ -36,6 +36,7 @@ import {
   validateTitle,
   MAX_PROMPT,
 } from "./logic.js";
+import { markdownToNode } from "./markdown.js";
 import { createStore } from "./store.js";
 import { createSupabase } from "./supabase.js";
 
@@ -756,9 +757,14 @@ export function createApp(options = {}) {
     }
   }
 
+  function askBubble(message) {
+    if (message.role === "assistant") return h("div", { class: "ask-bubble md-bubble" }, markdownToNode(message.text, h));
+    return h("div", { class: "ask-bubble" }, message.text);
+  }
+
   function renderAskLog(node) {
     node.hidden = ui.askMode !== "ask" || ui.ask.length === 0;
-    node.replaceChildren(...ui.ask.map((message) => h("div", { class: `ask-msg ask-${message.role}` }, h("div", { class: "ask-bubble" }, message.text))));
+    node.replaceChildren(...ui.ask.map((message) => h("div", { class: `ask-msg ask-${message.role}` }, askBubble(message))));
   }
 
   async function ask(question, sessionId) {
