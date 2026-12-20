@@ -277,12 +277,15 @@ export async function runNight(config: Config, options: NightOptions): Promise<N
       }
       const open = night.tasks.filter((t) => ledger.step(id, t.id, "record") === undefined);
       // A task that was interrupted mid-way is finished before anything new is started.
+      const ids = new Set(night.tasks.map((t) => t.id));
+      const waiting = (t: Task): boolean =>
+        (t.dependsOn ?? []).some((dep) => ids.has(dep) && ledger.step(id, dep, "record") === undefined);
       let task = open.find((t) => ledger.completedSteps(id, t.id).length > 0) ?? null;
       if (!task) {
         const history = night.tasks
           .filter((t) => ledger.step(id, t.id, "record") !== undefined)
           .map((t) => ({ estimated: t.estimatedTokens, actual: ledger.spent(id, t.id).tokens }));
-        task = nextTask(open, ledger.budget(id), ledger.spent(id).tokens, history);
+        task = nextTask(open.filter((t) => !waiting(t)), ledger.budget(id), ledger.spent(id).tokens, history);
         if (!task && open.length > 0) {
           const answer = await awaitTopup({ config, options, ledger, night, open, history, log });
           if (answer === "stop") return "stopped";
@@ -293,7 +296,16 @@ export async function runNight(config: Config, options: NightOptions): Promise<N
         if (open.length > 0) log("planner", `${open.length} task(s) do not fit in the remaining budget; stopping`);
         break;
       }
-      const outcome: Outcome = await runTask({ config, policy, ledger, log, night, task });
+      const blocker = (task.dependsOn ?? []).find((dep) => ledger.step<Outcome>(id, dep, "record")?.status !== "done");
+      let outcome: Outcome;
+      if (blocker) {
+        const reason = `skipped: dependency ${blocker} did not finish`;
+        log("daemon", `${task.id}: ${reason}`);
+        ledger.event(id, "skipped", `${task.id}: ${reason}`);
+        outcome = await ledger.once(id, task.id, "record", async (): Promise<Outcome> => ({ status: "needs_you", reason }));
+      } else {
+        outcome = await runTask({ config, policy, ledger, log, night, task });
+      }
       log("reporter", `${task.id}: ${outcome.status}`);
       if (outcome.status === "tripwire") {
         status = "tripwire";
