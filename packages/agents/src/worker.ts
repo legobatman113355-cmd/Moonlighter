@@ -10,9 +10,26 @@ export interface WorkerResult {
   tokensEstimated: boolean;
   /** Tirion never got going (provider outage, lost connection): waiting and trying again is worthwhile. */
   transient?: true;
+  /** The provider's allowance is used up: seconds to wait for it to reset. Always comes with `transient`. */
+  quotaWaitSeconds?: number;
 }
 
 const OUTAGE = /unavailable|server error|overloaded|rate.?limit|too many requests|connection (lost|reset|refused)|stream failed|temporar|try again|ECONN|ENOTFOUND/i;
+
+/** The provider says its allowance is used up and when it comes back, for example "quota exhausted; resets in 2h 22m". */
+const QUOTA = /quota exhausted/i;
+const RESET = /resets in (?:(\d{1,3})h)?\s*(?:(\d{1,2})m)?/i;
+
+/**
+ * How long to wait for a used-up quota to reset: the stated time plus two minutes, never under ten minutes
+ * or over twelve hours. Null when the text is not about a quota.
+ */
+export function quotaWaitSeconds(text: string): number | null {
+  if (!QUOTA.test(text)) return null;
+  const match = RESET.exec(text);
+  const minutes = Number(match?.[1] ?? 0) * 60 + Number(match?.[2] ?? 0);
+  return Math.min(Math.max(minutes * 60 + 120, 600), 12 * 3600);
+}
 
 /** Exit 75 is Tirion's own "connection lost, safe to run again". Otherwise it must have done nothing at all. */
 export function isTransient(code: number, report: any, text: string): boolean {
@@ -105,11 +122,14 @@ export async function runTirion(
     handedOver = changed === true;
     transient = !handedOver && (transient || changed === false);
   }
+  const quota = !completed && !handedOver && !result.timedOut ? quotaWaitSeconds(failure) : null;
+  if (quota !== null) transient = true;
   return {
     ok: completed || handedOver,
     summary: completed ? summary : handedOver ? `Tirion's provider failed after Tirion had edited files; the changes go to verification.\n${failure.slice(-600)}` : failure,
     tokens: reported ?? tokensFromChars(options.prompt.length + result.stdout.length + result.stderr.length),
     tokensEstimated: reported === null,
     ...(transient ? { transient: true as const } : {}),
+    ...(quota === null ? {} : { quotaWaitSeconds: quota }),
   };
 }

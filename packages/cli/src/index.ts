@@ -7,7 +7,24 @@ import { parseArgs } from "node:util";
 import qrcode from "qrcode-terminal";
 import { createPairingToken, createServer, describeDevices, listDevices, pairingUrl, revokeDevice, type PhoneServer } from "@moonlighter/api";
 import { describeGoals, git, loadConfig, type Config, type Outcome, type Task } from "@moonlighter/agents";
-import { Ledger, goalStatuses, ledgerPath, planFromSonar, planWithGoals, reportDir, requestStop, requestTopup, runNight } from "@moonlighter/daemon";
+import {
+  Ledger,
+  describeSessions,
+  goalStatuses,
+  ledgerPath,
+  listSessions,
+  planFromSonar,
+  planWithGoals,
+  postToInbox,
+  reportDir,
+  requestStop,
+  requestTopup,
+  runNight,
+  runServe,
+} from "@moonlighter/daemon";
+import { CloudBridge } from "../../cloud/src/bridge.ts";
+import { SupabaseClient } from "../../cloud/src/client.ts";
+import { checkPrompt, childArgs, cloudWiring } from "./helpers.ts";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
 
@@ -16,6 +33,13 @@ const HELP = `moonlighter: a night crew for your tech debt
   moonlighter start [--tasks file.json] [--pull-the-plug <minutes>]
       Run a night under a supervisor that restarts it if it dies.
       An unfinished night is resumed automatically.
+  moonlighter serve
+      Wait for prompts and run each as its own session (one task, the full workflow). Supervised
+      like 'start'; also serves the phone API and the cloud sync when they are enabled.
+  moonlighter task "<prompt>"
+      Queue a prompt for a running 'moonlighter serve' (at most 2000 characters).
+  moonlighter sessions [--json]
+      List nights and prompt sessions, newest first.
   moonlighter stop
       Stop the running night after its current task (waits up to 60s) and restore the
       machine's power settings. The next start resumes the night.
@@ -44,6 +68,7 @@ const { values, positionals } = parseArgs({
     "pull-the-plug": { type: "string" },
     force: { type: "boolean", default: false },
     revoke: { type: "string" },
+    json: { type: "boolean", default: false },
     help: { type: "boolean", short: "h" },
   },
 });
@@ -119,17 +144,72 @@ function devices(config: Config): number {
   return 0;
 }
 
+/** Starts the cloud sync in the supervisor. Missing sign-in details or a failure are printed, never fatal. */
+function startCloud(config: Config): CloudBridge | null {
+  const wiring = cloudWiring(config.cloud);
+  if (wiring.status === "off") return null;
+  if (wiring.status === "missing") {
+    console.error(`Cloud sync is enabled but these variables are missing or unusable: ${wiring.missing.join(", ")}. Continuing without it.`);
+    return null;
+  }
+  try {
+    const bridge = new CloudBridge({
+      client: new SupabaseClient(wiring.credentials),
+      stateDir: config.stateDir,
+      ledgerPath: ledgerPath(config),
+      intervalMs: config.cloud.syncSeconds * 1000,
+      maxTopupTokens: config.maxTopupTokens,
+      topupWaitMinutes: config.topupWaitMinutes,
+      log: (who, message) => console.log(`${new Date().toISOString()}  ${who}  ${message}`),
+    });
+    bridge.start();
+    return bridge;
+  } catch (error) {
+    console.error(`Cloud sync could not start: ${(error as Error).message}. Continuing without it.`);
+    return null;
+  }
+}
+
 async function supervise(config: Config): Promise<number> {
   const api = await startApi(config);
+  const cloud = startCloud(config);
   try {
     return await superviseNight();
   } finally {
+    await cloud?.stop().catch(() => undefined);
     await api?.close();
   }
 }
 
+async function serveLoop(config: Config): Promise<number> {
+  const controller = new AbortController();
+  for (const name of ["SIGINT", "SIGTERM"] as const) process.once(name, () => controller.abort());
+  try {
+    await runServe(config, { signal: controller.signal });
+    return 0;
+  } catch (error) {
+    fail((error as Error).message);
+  }
+}
+
+function sessions(config: Config): number {
+  if (!existsSync(ledgerPath(config))) {
+    console.log(values.json ? "[]" : "No sessions yet.");
+    return 0;
+  }
+  const ledger = new Ledger(ledgerPath(config), { readonly: true });
+  try {
+    const list = listSessions(ledger);
+    if (values.json) console.log(JSON.stringify(list, null, 2));
+    else for (const line of describeSessions(list)) console.log(line);
+    return 0;
+  } finally {
+    ledger.close();
+  }
+}
+
 async function superviseNight(): Promise<number> {
-  const args = process.argv.slice(2).map((arg) => (arg === "start" ? "night" : arg));
+  const args = childArgs(process.argv.slice(2));
   for (let restarts = 0; ; restarts++) {
     const code = await new Promise<number | null>((resolve) => {
       spawn(process.execPath, ["--import", import.meta.resolve("tsx"), fileURLToPath(import.meta.url), ...args], {
@@ -158,11 +238,22 @@ async function main(): Promise<number> {
   } catch (error) {
     fail((error as Error).message);
   }
-  if (command === "start") return supervise(config);
+  if (command === "start" || command === "serve") return supervise(config);
 
   switch (command) {
     case "night":
       return night(config);
+    case "serve-loop":
+      return serveLoop(config);
+    case "sessions":
+      return sessions(config);
+    case "task": {
+      const checked = checkPrompt(argument);
+      if (!checked.ok) fail(checked.message);
+      postToInbox(config.stateDir, { type: "task", text: checked.text, at: new Date().toISOString() });
+      console.log("Queued. A running 'moonlighter serve' will pick it up.");
+      return 0;
+    }
     case "stop":
       return stop(config);
     case "pair":

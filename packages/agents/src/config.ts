@@ -37,6 +37,8 @@ export interface Config {
   sonar: { url: string; projectKey: string | null; gateTimeoutMinutes: number };
   /** The phone API served by `moonlighter start`. Off by default. */
   api: { enabled: boolean; host: string; port: number };
+  /** The cloud relay (a Supabase database the web app and this laptop both reach). Off by default. */
+  cloud: { enabled: boolean; syncSeconds: number };
 }
 
 function expandHome(value: string): string {
@@ -73,6 +75,11 @@ export function loadConfig(file: string): Config {
   if (api.host !== undefined && (typeof api.host !== "string" || api.host === "")) {
     throw new Error(`${path}: "api.host" must be a non-empty string`);
   }
+  const cloud = (raw.cloud ?? {}) as Record<string, any>;
+  const syncSeconds = cloud.sync_seconds ?? 4;
+  if (typeof syncSeconds !== "number" || !Number.isFinite(syncSeconds) || syncSeconds < 2 || syncSeconds > 300) {
+    throw new Error(`${path}: "cloud.sync_seconds" must be a number from 2 to 300`);
+  }
   const dir = (value: string) => resolve(root, expandHome(value));
   return {
     repo: dir(need("repo")),
@@ -100,5 +107,6 @@ export function loadConfig(file: string): Config {
       gateTimeoutMinutes: raw.sonar?.gate_timeout_minutes ?? 15,
     },
     api: { enabled: api.enabled === true, host: api.host ?? "127.0.0.1", port: apiPort },
+    cloud: { enabled: cloud.enabled === true, syncSeconds },
   };
 }

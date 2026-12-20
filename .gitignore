@@ -10,3 +10,4 @@ moonlighter.*.yaml
 *.db
 *.db-wal
 *.db-shm
+packages/web/public/config.js

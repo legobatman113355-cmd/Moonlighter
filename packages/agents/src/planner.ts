@@ -3,7 +3,7 @@ import { evaluateGoals, isUnder, type Goal } from "./goals.ts";
 import type { FileCoverage, SonarIssue } from "./sonar.ts";
 
 export interface Task extends Budgeted {
-  kind: "sonar-fix" | "add-tests";
+  kind: "sonar-fix" | "add-tests" | "custom";
   title: string;
   risk: "low" | "medium";
   path: string;
@@ -89,6 +89,8 @@ export function planTasks(issues: SonarIssue[], coverage: FileCoverage[], maxTas
 }
 
 function serves(goal: Goal, task: Task): boolean {
+  // A custom (prompt) task serves no goal.
+  if (task.kind === "custom") return false;
   if (goal.kind === "coverage") return task.kind === "add-tests" && isUnder(task.path, goal.path);
   return task.kind === "sonar-fix" && (task.severities ?? []).some((s) => goal.severities.includes(s.toUpperCase()));
 }

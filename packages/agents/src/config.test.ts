@@ -39,7 +39,22 @@ describe("loadConfig", () => {
       maxTopupTokens: 1_000_000,
       sonar: { url: "https://sonarcloud.io", projectKey: null, gateTimeoutMinutes: 15 },
       api: { enabled: false, host: "127.0.0.1", port: 8787 },
+      cloud: { enabled: false, syncSeconds: 4 },
     });
+  });
+
+  it("reads the cloud section", () => {
+    expect(load({ repo: "r", test_command: "t", cloud: { enabled: true, sync_seconds: 10 } }).cloud).toEqual({ enabled: true, syncSeconds: 10 });
+    expect(load({ repo: "r", test_command: "t", cloud: { sync_seconds: 2 } }).cloud).toEqual({ enabled: false, syncSeconds: 2 });
+    expect(load({ repo: "r", test_command: "t", cloud: { enabled: "yes", sync_seconds: 300 } }).cloud).toEqual({ enabled: false, syncSeconds: 300 });
+  });
+
+  it("treats an empty sync_seconds as the default", () => {
+    expect(load({ repo: "r", test_command: "t", cloud: { sync_seconds: null } }).cloud.syncSeconds).toBe(4);
+  });
+
+  it.each([1, 1.99, 301, 0, -4, "4"])("rejects cloud.sync_seconds %s", (value) => {
+    expect(() => load({ repo: "r", test_command: "t", cloud: { sync_seconds: value } })).toThrow('"cloud.sync_seconds" must be a number from 2 to 300');
   });
 
   it("reads the api section", () => {

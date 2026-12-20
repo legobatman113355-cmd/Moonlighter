@@ -55,6 +55,12 @@ export class Ledger {
     return row ? { ...toNight(row), status: row.status } : null;
   }
 
+  /** Every night, newest first. */
+  nights(): (Night & { status: string })[] {
+    const rows = this.db.prepare("SELECT * FROM nights ORDER BY started_at DESC, rowid DESC").all() as any[];
+    return rows.map((row) => ({ ...toNight(row), status: row.status }));
+  }
+
   createNight(night: Night): void {
     this.db
       .prepare("INSERT INTO nights VALUES (?, ?, 'running', ?, ?)")
