@@ -93,9 +93,43 @@ goals:
 
 Set `api.enabled: true` and `api.host` to your Tailscale address, start a night, then run `moonlighter pair` and scan the QR code with your phone. The app shows tonight's timeline, the budget burn-down, what needs you, and lets you request a top-up, stop the night or leave a note. Notes are saved in the morning report; the crew does not act on them automatically yet. `moonlighter devices --revoke <name>` removes a phone. Only hashes of pairing tokens and device keys are stored, and the server never writes to the ledger.
 
+## What the long runs showed
+
+Both runs used the real Tirion on a clone of this repo, on a Windows laptop. Their logs and morning reports are in `runs/`. Personal paths in the logs were replaced with `~`; nothing else was edited.
+
+| | Night `ef306351` | Night `e9b740ae` |
+| --- | --- | --- |
+| Logged work | 3h53m | 9h19m, one unbroken run (18:59Z to 04:18Z) |
+| Tasks | 38 done, 23 needs you | 223 done, 17 needs you, 8 blocked by a guardrail |
+| Tokens | 10.7M of 12M (6M topped up) | 47.4M of 60M |
+
+What happened, including the parts that went wrong:
+
+- **Nobody touched it.** `e9b740ae` ran from a single start command. The laptop stayed on AC power with awake mode on. There was no restart and no sleep, and the log has one long silence, described next.
+- **A quota wait.** At 00:59:26Z Tirion's provider quota ran out. The log line is `Tirion's quota is used up; waiting 102 min for it to reset`. The crew waited, the same task then finished, and the night went on. An earlier night had marked over 200 tasks as `needs you` in a quota window; waiting for the reset is the fix, and it is why this run has a 103-minute gap.
+- **Three tasks needed a retry** after the local tests failed once. All three passed on the second attempt.
+- **`needs you` is mostly correct.** All 17 are Tirion saying a file needs no change, usually a file that only re-exports other files.
+- **Guardrails stopped 8 tasks, and some of them were false alarms.** The content rules read every added line, so test files whose fixtures mention SQL, publishing or key markers were blocked. They are listed in the report under "Blocked by a guardrail". A fix is planned; it is described in the roadmap below.
+- **A bug the first run found.** In `ef306351`, 11 early tasks ended in `needs you` because Tirion's provider dropped at the end of a session, after Tirion had already edited files, and the Worker threw that work away. The Worker now hands such edits to the Verifier. The 11 tasks stay in the log as they were.
+- **An interrupted run is not included.** One longer run was stopped by the laptop going to sleep and was restarted hours later. Its log is not in this repository because it is not an unattended run; `e9b740ae` replaces it.
+- **No Sonar gate on these branches.** These runs had `publish: false`, so the commits are local branches that passed the local tests only. The real publish loop was run once, as [PR #1](https://github.com/legobatman113355-cmd/Moonlighter/pull/1), which is left open.
+
+The crew has not merged anything. Nothing it makes reaches `main` without a person. The pull-the-plug behaviour is covered by the crash tests (kill before, during and after each step) and is shown in the demo video.
+
+## Roadmap: building a project from a plan
+
+Today the crew repairs an existing repo with small, independent tasks. The next step is a project mode, where you hand it a plan file and it builds toward it overnight. None of this exists yet.
+
+- **Plan to milestones.** The Planner would read a plan file and turn it into ordered milestones, each with its own checks (build passes, migrations apply to a local database, a smoke test).
+- **Stacked branches.** Each milestone would start from the previous one's branch, so later work can build on earlier work. Today every task starts from the same base.
+- **Deployment steps stay with a person.** Tools such as the Supabase CLI could be allowed against a local or preview target only. Anything that changes production would be written to the morning report as a step for you, along with what the crew did to verify the build.
+- **A morning report with three parts.** What was built, where it got stuck, and where a guardrail stopped it.
+
+Some of this depends on checking what headless Tirion can reach from its sandbox, which has not been tested.
+
 ## Tools used to build this
 
-- Tirion, with Vortex (SonarQube) checks
+- Tirion, for the features added after the scaffold (awake mode, goals, top-ups, the phone app) and for every change the crew makes. Tirion's Vortex (SonarQube) integration was not available to this project, so SonarQube was checked through CI and the SonarQube Cloud API instead
 - Claude Code, for the initial scaffold: repo setup, the crash-safe task runner, guardrails, budget, the first version of each agent and their tests
 
 ## License

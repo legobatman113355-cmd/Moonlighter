@@ -1,0 +1,1186 @@
+# Moonlighter morning report: 2026-12-19
+
+Night `e9b740ae`, finished. Tokens: 47,415,091 of 60,000,000.
+
+## Done by itself
+
+- **Add errors tests for packages/agents/src/config.ts**
+  - Files: `packages/agents/src/config.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `16b3c15d47` on `moonlighter/e9b740ae/more2-errors-packages-agents-src-config-ts`, 152,380 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-agents-src-config-ts`
+- **Add errors tests for packages/agents/src/dispatcher.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `a9c91e8a79` on `moonlighter/e9b740ae/more2-errors-packages-agents-src-dispatcher-ts`, 203,553 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-agents-src-dispatcher-ts`
+- **Add errors tests for packages/agents/src/exec.ts**
+  - Files: `packages/agents/src/exec.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `ebe7b79317` on `moonlighter/e9b740ae/more2-errors-packages-agents-src-exec-ts`, 150,108 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-agents-src-exec-ts`
+- **Add errors tests for packages/agents/src/gate.ts**
+  - Files: `packages/agents/src/gate.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `831b69bff6` on `moonlighter/e9b740ae/more2-errors-packages-agents-src-gate-ts`, 151,546 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-agents-src-gate-ts`
+- **Add errors tests for packages/agents/src/git.ts**
+  - Files: `packages/agents/src/git.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `6a0e4d4ddf` on `moonlighter/e9b740ae/more2-errors-packages-agents-src-git-ts`, 217,863 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-agents-src-git-ts`
+- **Add errors tests for packages/agents/src/goals.ts**
+  - Files: `packages/agents/src/goals.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `89bec7a19f` on `moonlighter/e9b740ae/more2-errors-packages-agents-src-goals-ts`, 197,126 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-agents-src-goals-ts`
+- **Add errors tests for packages/agents/src/index.ts**
+  - Files: `packages/agents/src/config.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `8949590f18` on `moonlighter/e9b740ae/more2-errors-packages-agents-src-index-ts`, 189,554 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-agents-src-index-ts`
+- **Add errors tests for packages/agents/src/planner.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `5e3fd284db` on `moonlighter/e9b740ae/more2-errors-packages-agents-src-planner-ts`, 208,377 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-agents-src-planner-ts`
+- **Add errors tests for packages/agents/src/reporter.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `565787c9cb` on `moonlighter/e9b740ae/more2-errors-packages-agents-src-reporter-ts`, 217,861 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-agents-src-reporter-ts`
+- **Add errors tests for packages/agents/src/sonar.ts**
+  - Files: `packages/agents/src/sonar.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `2b482155d0` on `moonlighter/e9b740ae/more2-errors-packages-agents-src-sonar-ts`, 207,503 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-agents-src-sonar-ts`
+- **Add errors tests for packages/agents/src/verifier.ts**
+  - Files: `packages/agents/src/verifier.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `58c771a700` on `moonlighter/e9b740ae/more2-errors-packages-agents-src-verifier-ts`, 245,003 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-agents-src-verifier-ts`
+- **Add errors tests for packages/agents/src/worker.ts**
+  - Files: `packages/agents/src/worker.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `96f85dcba2` on `moonlighter/e9b740ae/more2-errors-packages-agents-src-worker-ts`, 212,894 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-agents-src-worker-ts`
+- **Add errors tests for packages/api/src/index.ts**
+  - Files: `packages/api/src/server.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `6a8b9318d6` on `moonlighter/e9b740ae/more2-errors-packages-api-src-index-ts`, 361,246 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-api-src-index-ts`
+- **Add errors tests for packages/api/src/pairing.ts**
+  - Files: `packages/api/src/pairing.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `274fa6327c` on `moonlighter/e9b740ae/more2-errors-packages-api-src-pairing-ts`, 192,289 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-api-src-pairing-ts`
+- **Add errors tests for packages/api/src/server.ts**
+  - Files: `packages/api/src/server.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `5be9a52e7f` on `moonlighter/e9b740ae/more2-errors-packages-api-src-server-ts`, 342,476 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-api-src-server-ts`
+- **Add errors tests for packages/awake/src/awake.ts**
+  - Files: `packages/awake/src/awake.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `495c78b512` on `moonlighter/e9b740ae/more2-errors-packages-awake-src-awake-ts`, 162,994 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-awake-src-awake-ts`
+- **Add errors tests for packages/awake/src/index.ts**
+  - Files: `packages/awake/src/runner.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `9801895801` on `moonlighter/e9b740ae/more2-errors-packages-awake-src-index-ts`, 152,660 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-awake-src-index-ts`
+- **Add errors tests for packages/awake/src/power.ts**
+  - Files: `packages/awake/src/power.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `8aaf675999` on `moonlighter/e9b740ae/more2-errors-packages-awake-src-power-ts`, 156,677 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-awake-src-power-ts`
+- **Add errors tests for packages/awake/src/runner.ts**
+  - Files: `packages/awake/src/runner.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `62baf20d43` on `moonlighter/e9b740ae/more2-errors-packages-awake-src-runner-ts`, 146,505 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-awake-src-runner-ts`
+- **Add errors tests for packages/budget/src/index.ts**
+  - Files: `packages/budget/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `5ed81f4698` on `moonlighter/e9b740ae/more2-errors-packages-budget-src-index-ts`, 171,308 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-budget-src-index-ts`
+- **Add errors tests for packages/cli/src/index.ts**
+  - Files: `packages/cli/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `7dd9f650a0` on `moonlighter/e9b740ae/more2-errors-packages-cli-src-index-ts`, 278,238 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-cli-src-index-ts`
+- **Add errors tests for packages/daemon/src/chaos.ts**
+  - Files: `packages/daemon/src/chaos.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `49390e1668` on `moonlighter/e9b740ae/more2-errors-packages-daemon-src-chaos-ts`, 169,090 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-daemon-src-chaos-ts`
+- **Add errors tests for packages/daemon/src/inbox.ts**
+  - Files: `packages/daemon/src/inbox.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `322c737612` on `moonlighter/e9b740ae/more2-errors-packages-daemon-src-inbox-ts`, 185,413 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-daemon-src-inbox-ts`
+- **Add errors tests for packages/daemon/src/lock.ts**
+  - Files: `packages/daemon/src/lock.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `2d2faa4a21` on `moonlighter/e9b740ae/more2-errors-packages-daemon-src-lock-ts`, 152,629 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-daemon-src-lock-ts`
+- **Add errors tests for packages/daemon/src/log.ts**
+  - Files: `packages/daemon/src/log.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `1794c6e006` on `moonlighter/e9b740ae/more2-errors-packages-daemon-src-log-ts`, 144,120 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-daemon-src-log-ts`
+- **Add errors tests for packages/daemon/src/night.ts**
+  - Files: `packages/daemon/src/night.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `8aec506c5a` on `moonlighter/e9b740ae/more2-errors-packages-daemon-src-night-ts`, 455,901 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-daemon-src-night-ts`
+- **Add errors tests for packages/daemon/src/stop.ts**
+  - Files: `packages/daemon/src/stop.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `7707bdefba` on `moonlighter/e9b740ae/more2-errors-packages-daemon-src-stop-ts`, 123,602 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-daemon-src-stop-ts`
+- **Add errors tests for packages/daemon/src/task.ts**
+  - Files: `packages/daemon/src/task.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `d931d55b30` on `moonlighter/e9b740ae/more2-errors-packages-daemon-src-task-ts`, 280,969 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-daemon-src-task-ts`
+- **Add errors tests for packages/policy/src/index.ts**
+  - Files: `packages/policy/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `8b9a3866bb` on `moonlighter/e9b740ae/more2-errors-packages-policy-src-index-ts`, 161,665 tokens
+  - Undo: `npm run moonlighter -- undo more2-errors-packages-policy-src-index-ts`
+- **Add bounds tests for packages/agents/src/config.ts**
+  - Files: `packages/agents/src/config.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `feb067bb64` on `moonlighter/e9b740ae/more2-bounds-packages-agents-src-config-ts`, 209,569 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-agents-src-config-ts`
+- **Add bounds tests for packages/agents/src/dispatcher.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `933d45dae1` on `moonlighter/e9b740ae/more2-bounds-packages-agents-src-dispatcher-ts`, 164,681 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-agents-src-dispatcher-ts`
+- **Add bounds tests for packages/agents/src/exec.ts**
+  - Files: `packages/agents/src/exec.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `755ec661af` on `moonlighter/e9b740ae/more2-bounds-packages-agents-src-exec-ts`, 173,247 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-agents-src-exec-ts`
+- **Add bounds tests for packages/agents/src/gate.ts**
+  - Files: `packages/agents/src/gate.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `321626e0d6` on `moonlighter/e9b740ae/more2-bounds-packages-agents-src-gate-ts`, 174,771 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-agents-src-gate-ts`
+- **Add bounds tests for packages/agents/src/git.ts**
+  - Files: `packages/agents/src/git.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `0954f676d9` on `moonlighter/e9b740ae/more2-bounds-packages-agents-src-git-ts`, 196,692 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-agents-src-git-ts`
+- **Add bounds tests for packages/agents/src/goals.ts**
+  - Files: `packages/agents/src/goals.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `85338d5bbf` on `moonlighter/e9b740ae/more2-bounds-packages-agents-src-goals-ts`, 232,117 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-agents-src-goals-ts`
+- **Add bounds tests for packages/agents/src/planner.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `3674782728` on `moonlighter/e9b740ae/more2-bounds-packages-agents-src-planner-ts`, 204,479 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-agents-src-planner-ts`
+- **Add bounds tests for packages/agents/src/reporter.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `e8f390a303` on `moonlighter/e9b740ae/more2-bounds-packages-agents-src-reporter-ts`, 217,012 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-agents-src-reporter-ts`
+- **Add bounds tests for packages/agents/src/sonar.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `50e9cd6514` on `moonlighter/e9b740ae/more2-bounds-packages-agents-src-sonar-ts`, 197,497 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-agents-src-sonar-ts`
+- **Add bounds tests for packages/agents/src/verifier.ts**
+  - Files: `packages/agents/src/verifier.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `d7cc4b1b6d` on `moonlighter/e9b740ae/more2-bounds-packages-agents-src-verifier-ts`, 215,075 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-agents-src-verifier-ts`
+- **Add bounds tests for packages/agents/src/worker.ts**
+  - Files: `packages/agents/src/worker.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `3d8f8f7f5e` on `moonlighter/e9b740ae/more2-bounds-packages-agents-src-worker-ts`, 154,256 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-agents-src-worker-ts`
+- **Add bounds tests for packages/api/src/pairing.ts**
+  - Files: `packages/api/src/pairing.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `b69589b345` on `moonlighter/e9b740ae/more2-bounds-packages-api-src-pairing-ts`, 197,934 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-api-src-pairing-ts`
+- **Add bounds tests for packages/api/src/server.ts**
+  - Files: `packages/api/src/server.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `0bdb5a2ae3` on `moonlighter/e9b740ae/more2-bounds-packages-api-src-server-ts`, 267,886 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-api-src-server-ts`
+- **Add bounds tests for packages/awake/src/awake.ts**
+  - Files: `packages/awake/src/awake.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `e515743258` on `moonlighter/e9b740ae/more2-bounds-packages-awake-src-awake-ts`, 150,792 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-awake-src-awake-ts`
+- **Add bounds tests for packages/awake/src/index.ts**
+  - Files: `packages/awake/src/power.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `f792449883` on `moonlighter/e9b740ae/more2-bounds-packages-awake-src-index-ts`, 133,695 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-awake-src-index-ts`
+- **Add bounds tests for packages/awake/src/power.ts**
+  - Files: `packages/awake/src/power.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `603fb05e50` on `moonlighter/e9b740ae/more2-bounds-packages-awake-src-power-ts`, 102,830 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-awake-src-power-ts`
+- **Add bounds tests for packages/awake/src/runner.ts**
+  - Files: `packages/awake/src/awake.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `2b0e836b5b` on `moonlighter/e9b740ae/more2-bounds-packages-awake-src-runner-ts`, 255,872 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-awake-src-runner-ts`
+- **Add bounds tests for packages/budget/src/index.ts**
+  - Files: `packages/budget/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `ee958b22c0` on `moonlighter/e9b740ae/more2-bounds-packages-budget-src-index-ts`, 170,601 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-budget-src-index-ts`
+- **Add bounds tests for packages/daemon/src/chaos.ts**
+  - Files: `packages/daemon/src/chaos.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `e697b36bc3` on `moonlighter/e9b740ae/more2-bounds-packages-daemon-src-chaos-ts`, 167,453 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-daemon-src-chaos-ts`
+- **Add bounds tests for packages/daemon/src/inbox.ts**
+  - Files: `packages/daemon/src/inbox.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `3f292773a3` on `moonlighter/e9b740ae/more2-bounds-packages-daemon-src-inbox-ts`, 407,368 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-daemon-src-inbox-ts`
+- **Add bounds tests for packages/daemon/src/ledger.ts**
+  - Files: `packages/daemon/src/ledger.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `a7aaa5db37` on `moonlighter/e9b740ae/more2-bounds-packages-daemon-src-ledger-ts`, 172,942 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-daemon-src-ledger-ts`
+- **Add bounds tests for packages/daemon/src/lock.ts**
+  - Files: `packages/daemon/src/lock.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `2198b04903` on `moonlighter/e9b740ae/more2-bounds-packages-daemon-src-lock-ts`, 171,777 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-daemon-src-lock-ts`
+- **Add bounds tests for packages/daemon/src/log.ts**
+  - Files: `packages/daemon/src/log.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `6715feaf3b` on `moonlighter/e9b740ae/more2-bounds-packages-daemon-src-log-ts`, 194,544 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-daemon-src-log-ts`
+- **Add bounds tests for packages/daemon/src/night.ts**
+  - Files: `packages/daemon/src/night.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `8ae0626293` on `moonlighter/e9b740ae/more2-bounds-packages-daemon-src-night-ts`, 326,849 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-daemon-src-night-ts`
+- **Add bounds tests for packages/daemon/src/stop.ts**
+  - Files: `packages/daemon/src/stop.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `5b894d8349` on `moonlighter/e9b740ae/more2-bounds-packages-daemon-src-stop-ts`, 300,962 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-daemon-src-stop-ts`
+- **Add bounds tests for packages/daemon/src/task.ts**
+  - Files: `packages/daemon/src/task.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `9740a05fef` on `moonlighter/e9b740ae/more2-bounds-packages-daemon-src-task-ts`, 208,411 tokens
+  - Undo: `npm run moonlighter -- undo more2-bounds-packages-daemon-src-task-ts`
+- **Add flow tests for packages/agents/src/config.ts**
+  - Files: `packages/agents/src/config.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `c6558f80d6` on `moonlighter/e9b740ae/more2-flow-packages-agents-src-config-ts`, 182,321 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-agents-src-config-ts`
+- **Add flow tests for packages/agents/src/dispatcher.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `f430662d31` on `moonlighter/e9b740ae/more2-flow-packages-agents-src-dispatcher-ts`, 275,788 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-agents-src-dispatcher-ts`
+- **Add flow tests for packages/agents/src/exec.ts**
+  - Files: `packages/agents/src/exec.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `3b7f60f9fe` on `moonlighter/e9b740ae/more2-flow-packages-agents-src-exec-ts`, 182,624 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-agents-src-exec-ts`
+- **Add flow tests for packages/agents/src/gate.ts**
+  - Files: `packages/agents/src/gate.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `521b35d91c` on `moonlighter/e9b740ae/more2-flow-packages-agents-src-gate-ts`, 177,946 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-agents-src-gate-ts`
+- **Add flow tests for packages/agents/src/git.ts**
+  - Files: `packages/agents/src/git.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `ba93182830` on `moonlighter/e9b740ae/more2-flow-packages-agents-src-git-ts`, 237,383 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-agents-src-git-ts`
+- **Add flow tests for packages/agents/src/goals.ts**
+  - Files: `packages/agents/src/goals.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `f286f59ccd` on `moonlighter/e9b740ae/more2-flow-packages-agents-src-goals-ts`, 166,985 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-agents-src-goals-ts`
+- **Add flow tests for packages/agents/src/index.ts**
+  - Files: `packages/agents/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `b96a149780` on `moonlighter/e9b740ae/more2-flow-packages-agents-src-index-ts`, 210,747 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-agents-src-index-ts`
+- **Add flow tests for packages/agents/src/planner.ts**
+  - Files: `packages/agents/src/planner.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `41223691ec` on `moonlighter/e9b740ae/more2-flow-packages-agents-src-planner-ts`, 290,311 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-agents-src-planner-ts`
+- **Add flow tests for packages/agents/src/reporter.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `f7868325f8` on `moonlighter/e9b740ae/more2-flow-packages-agents-src-reporter-ts`, 187,623 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-agents-src-reporter-ts`
+- **Add flow tests for packages/agents/src/sonar.ts**
+  - Files: `packages/agents/src/sonar.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `b9ae772a16` on `moonlighter/e9b740ae/more2-flow-packages-agents-src-sonar-ts`, 281,100 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-agents-src-sonar-ts`
+- **Add flow tests for packages/agents/src/verifier.ts**
+  - Files: `packages/agents/src/verifier.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `06d1514c44` on `moonlighter/e9b740ae/more2-flow-packages-agents-src-verifier-ts`, 222,738 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-agents-src-verifier-ts`
+- **Add flow tests for packages/agents/src/worker.ts**
+  - Files: `packages/agents/src/worker.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `13cd322b51` on `moonlighter/e9b740ae/more2-flow-packages-agents-src-worker-ts`, 181,550 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-agents-src-worker-ts`
+- **Add flow tests for packages/api/src/index.ts**
+  - Files: `packages/api/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `68f30bc587` on `moonlighter/e9b740ae/more2-flow-packages-api-src-index-ts`, 217,769 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-api-src-index-ts`
+- **Add flow tests for packages/api/src/pairing.ts**
+  - Files: `packages/api/src/pairing.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `c72daec3db` on `moonlighter/e9b740ae/more2-flow-packages-api-src-pairing-ts`, 193,323 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-api-src-pairing-ts`
+- **Add flow tests for packages/api/src/server.ts**
+  - Files: `packages/api/src/server.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `376c2a547a` on `moonlighter/e9b740ae/more2-flow-packages-api-src-server-ts`, 319,731 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-api-src-server-ts`
+- **Add flow tests for packages/awake/src/awake.ts**
+  - Files: `packages/awake/src/awake.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `9dceb00f7d` on `moonlighter/e9b740ae/more2-flow-packages-awake-src-awake-ts`, 248,776 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-awake-src-awake-ts`
+- **Add flow tests for packages/awake/src/index.ts**
+  - Files: `packages/awake/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `87d2a5a23a` on `moonlighter/e9b740ae/more2-flow-packages-awake-src-index-ts`, 282,067 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-awake-src-index-ts`
+- **Add flow tests for packages/awake/src/power.ts**
+  - Files: `packages/awake/src/power.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `0f7dd60a07` on `moonlighter/e9b740ae/more2-flow-packages-awake-src-power-ts`, 187,341 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-awake-src-power-ts`
+- **Add flow tests for packages/awake/src/runner.ts**
+  - Files: `packages/awake/src/runner.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `cb2fcf85d8` on `moonlighter/e9b740ae/more2-flow-packages-awake-src-runner-ts`, 170,407 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-awake-src-runner-ts`
+- **Add flow tests for packages/budget/src/index.ts**
+  - Files: `packages/budget/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `6ac188a293` on `moonlighter/e9b740ae/more2-flow-packages-budget-src-index-ts`, 147,648 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-budget-src-index-ts`
+- **Add flow tests for packages/cli/src/index.ts**
+  - Files: `packages/cli/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `67a38c55e6` on `moonlighter/e9b740ae/more2-flow-packages-cli-src-index-ts`, 234,676 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-cli-src-index-ts`
+- **Add flow tests for packages/daemon/src/chaos.ts**
+  - Files: `packages/daemon/src/chaos.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `32c2cb27ff` on `moonlighter/e9b740ae/more2-flow-packages-daemon-src-chaos-ts`, 144,862 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-daemon-src-chaos-ts`
+- **Add flow tests for packages/daemon/src/inbox.ts**
+  - Files: `packages/daemon/src/inbox.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `bb027d6b92` on `moonlighter/e9b740ae/more2-flow-packages-daemon-src-inbox-ts`, 162,474 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-daemon-src-inbox-ts`
+- **Add flow tests for packages/daemon/src/ledger.ts**
+  - Files: `packages/daemon/src/ledger.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `19f62e7179` on `moonlighter/e9b740ae/more2-flow-packages-daemon-src-ledger-ts`, 173,881 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-daemon-src-ledger-ts`
+- **Add flow tests for packages/daemon/src/lock.ts**
+  - Files: `packages/daemon/src/lock.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `76d8bdfa2d` on `moonlighter/e9b740ae/more2-flow-packages-daemon-src-lock-ts`, 149,786 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-daemon-src-lock-ts`
+- **Add flow tests for packages/daemon/src/log.ts**
+  - Files: `packages/daemon/src/log.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `b3ee25825e` on `moonlighter/e9b740ae/more2-flow-packages-daemon-src-log-ts`, 163,386 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-daemon-src-log-ts`
+- **Add flow tests for packages/daemon/src/night.ts**
+  - Files: `packages/daemon/src/night.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `e525bf80a5` on `moonlighter/e9b740ae/more2-flow-packages-daemon-src-night-ts`, 331,751 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-daemon-src-night-ts`
+- **Add flow tests for packages/daemon/src/stop.ts**
+  - Files: `packages/daemon/src/stop.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `c1e377d056` on `moonlighter/e9b740ae/more2-flow-packages-daemon-src-stop-ts`, 151,091 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-daemon-src-stop-ts`
+- **Add flow tests for packages/daemon/src/task.ts**
+  - Files: `packages/daemon/src/task.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `03d80dccbd` on `moonlighter/e9b740ae/more2-flow-packages-daemon-src-task-ts`, 282,473 tokens
+  - Undo: `npm run moonlighter -- undo more2-flow-packages-daemon-src-task-ts`
+- **Add state tests for packages/agents/src/config.ts**
+  - Files: `packages/agents/src/config.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `e8d46c7396` on `moonlighter/e9b740ae/more2-state-packages-agents-src-config-ts`, 210,234 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-agents-src-config-ts`
+- **Add state tests for packages/agents/src/dispatcher.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `d9afa3c709` on `moonlighter/e9b740ae/more2-state-packages-agents-src-dispatcher-ts`, 172,120 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-agents-src-dispatcher-ts`
+- **Add state tests for packages/agents/src/exec.ts**
+  - Files: `packages/agents/src/exec.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `573572d411` on `moonlighter/e9b740ae/more2-state-packages-agents-src-exec-ts`, 151,838 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-agents-src-exec-ts`
+- **Add state tests for packages/agents/src/gate.ts**
+  - Files: `packages/agents/src/gate.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `125563a4cc` on `moonlighter/e9b740ae/more2-state-packages-agents-src-gate-ts`, 150,696 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-agents-src-gate-ts`
+- **Add state tests for packages/agents/src/git.ts**
+  - Files: `packages/agents/src/git.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `f2356b0981` on `moonlighter/e9b740ae/more2-state-packages-agents-src-git-ts`, 213,045 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-agents-src-git-ts`
+- **Add state tests for packages/agents/src/goals.ts**
+  - Files: `packages/agents/src/goals.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `4148966158` on `moonlighter/e9b740ae/more2-state-packages-agents-src-goals-ts`, 194,541 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-agents-src-goals-ts`
+- **Add state tests for packages/agents/src/planner.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `c824bdfdb2` on `moonlighter/e9b740ae/more2-state-packages-agents-src-planner-ts`, 205,990 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-agents-src-planner-ts`
+- **Add state tests for packages/agents/src/reporter.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `b48590e48f` on `moonlighter/e9b740ae/more2-state-packages-agents-src-reporter-ts`, 216,414 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-agents-src-reporter-ts`
+- **Add state tests for packages/agents/src/sonar.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `9900be0efd` on `moonlighter/e9b740ae/more2-state-packages-agents-src-sonar-ts`, 202,279 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-agents-src-sonar-ts`
+- **Add state tests for packages/agents/src/verifier.ts**
+  - Files: `packages/agents/src/verifier.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `9df463f9ea` on `moonlighter/e9b740ae/more2-state-packages-agents-src-verifier-ts`, 246,328 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-agents-src-verifier-ts`
+- **Add state tests for packages/agents/src/worker.ts**
+  - Files: `packages/agents/src/worker.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `a5d622a0d5` on `moonlighter/e9b740ae/more2-state-packages-agents-src-worker-ts`, 204,788 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-agents-src-worker-ts`
+- **Add state tests for packages/api/src/index.ts**
+  - Files: `packages/api/src/pairing.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `a79728197c` on `moonlighter/e9b740ae/more2-state-packages-api-src-index-ts`, 162,207 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-api-src-index-ts`
+- **Add state tests for packages/api/src/pairing.ts**
+  - Files: `packages/api/src/pairing.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `17f4117dc8` on `moonlighter/e9b740ae/more2-state-packages-api-src-pairing-ts`, 193,135 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-api-src-pairing-ts`
+- **Add state tests for packages/api/src/server.ts**
+  - Files: `packages/api/src/server.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `73bed7b94e` on `moonlighter/e9b740ae/more2-state-packages-api-src-server-ts`, 391,652 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-api-src-server-ts`
+- **Add state tests for packages/awake/src/awake.ts**
+  - Files: `packages/awake/src/awake.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `5c7fffc842` on `moonlighter/e9b740ae/more2-state-packages-awake-src-awake-ts`, 212,855 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-awake-src-awake-ts`
+- **Add state tests for packages/awake/src/power.ts**
+  - Files: `packages/awake/src/power.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `980f60f0d5` on `moonlighter/e9b740ae/more2-state-packages-awake-src-power-ts`, 162,284 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-awake-src-power-ts`
+- **Add state tests for packages/awake/src/runner.ts**
+  - Files: `packages/awake/src/awake.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `a7f882df1c` on `moonlighter/e9b740ae/more2-state-packages-awake-src-runner-ts`, 184,526 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-awake-src-runner-ts`
+- **Add state tests for packages/budget/src/index.ts**
+  - Files: `packages/budget/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `cc1d10c540` on `moonlighter/e9b740ae/more2-state-packages-budget-src-index-ts`, 172,310 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-budget-src-index-ts`
+- **Add state tests for packages/cli/src/index.ts**
+  - Files: `packages/cli/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `a8ce3dd204` on `moonlighter/e9b740ae/more2-state-packages-cli-src-index-ts`, 230,320 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-cli-src-index-ts`
+- **Add state tests for packages/daemon/src/chaos.ts**
+  - Files: `packages/daemon/src/chaos.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `c9bef719d4` on `moonlighter/e9b740ae/more2-state-packages-daemon-src-chaos-ts`, 169,224 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-daemon-src-chaos-ts`
+- **Add state tests for packages/daemon/src/inbox.ts**
+  - Files: `packages/daemon/src/inbox.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `9ca46bcbda` on `moonlighter/e9b740ae/more2-state-packages-daemon-src-inbox-ts`, 187,050 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-daemon-src-inbox-ts`
+- **Add state tests for packages/daemon/src/ledger.ts**
+  - Files: `packages/daemon/src/ledger.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `c59a7785b8` on `moonlighter/e9b740ae/more2-state-packages-daemon-src-ledger-ts`, 204,239 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-daemon-src-ledger-ts`
+- **Add state tests for packages/daemon/src/lock.ts**
+  - Files: `packages/daemon/src/lock.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `d07de37f82` on `moonlighter/e9b740ae/more2-state-packages-daemon-src-lock-ts`, 122,273 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-daemon-src-lock-ts`
+- **Add state tests for packages/daemon/src/log.ts**
+  - Files: `packages/daemon/src/log.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `d21e077440` on `moonlighter/e9b740ae/more2-state-packages-daemon-src-log-ts`, 167,363 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-daemon-src-log-ts`
+- **Add state tests for packages/daemon/src/night.ts**
+  - Files: `packages/daemon/src/night.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `75fb0ed54f` on `moonlighter/e9b740ae/more2-state-packages-daemon-src-night-ts`, 294,278 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-daemon-src-night-ts`
+- **Add state tests for packages/daemon/src/stop.ts**
+  - Files: `packages/daemon/src/stop.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `83f7d4c1f8` on `moonlighter/e9b740ae/more2-state-packages-daemon-src-stop-ts`, 181,513 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-daemon-src-stop-ts`
+- **Add state tests for packages/daemon/src/task.ts**
+  - Files: `packages/daemon/src/task.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `f9d0a69910` on `moonlighter/e9b740ae/more2-state-packages-daemon-src-task-ts`, 214,341 tokens
+  - Undo: `npm run moonlighter -- undo more2-state-packages-daemon-src-task-ts`
+- **Add scale tests for packages/agents/src/config.ts**
+  - Files: `packages/agents/src/config.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `ef6824e54b` on `moonlighter/e9b740ae/more2-scale-packages-agents-src-config-ts`, 128,021 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-agents-src-config-ts`
+- **Add scale tests for packages/agents/src/dispatcher.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `9e902f9152` on `moonlighter/e9b740ae/more2-scale-packages-agents-src-dispatcher-ts`, 169,261 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-agents-src-dispatcher-ts`
+- **Add scale tests for packages/agents/src/exec.ts**
+  - Files: `packages/agents/src/exec.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `ff077c35e7` on `moonlighter/e9b740ae/more2-scale-packages-agents-src-exec-ts`, 147,483 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-agents-src-exec-ts`
+- **Add scale tests for packages/agents/src/gate.ts**
+  - Files: `packages/agents/src/gate.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `9220da261d` on `moonlighter/e9b740ae/more2-scale-packages-agents-src-gate-ts`, 184,151 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-agents-src-gate-ts`
+- **Add scale tests for packages/agents/src/git.ts**
+  - Files: `packages/agents/src/git.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `45f76c7b0c` on `moonlighter/e9b740ae/more2-scale-packages-agents-src-git-ts`, 197,567 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-agents-src-git-ts`
+- **Add scale tests for packages/agents/src/goals.ts**
+  - Files: `packages/agents/src/goals.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `18fafd954d` on `moonlighter/e9b740ae/more2-scale-packages-agents-src-goals-ts`, 198,156 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-agents-src-goals-ts`
+- **Add scale tests for packages/agents/src/index.ts**
+  - Files: `packages/agents/src/goals.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `34e14811e0` on `moonlighter/e9b740ae/more2-scale-packages-agents-src-index-ts`, 171,029 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-agents-src-index-ts`
+- **Add scale tests for packages/agents/src/planner.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `0268a69121` on `moonlighter/e9b740ae/more2-scale-packages-agents-src-planner-ts`, 250,129 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-agents-src-planner-ts`
+- **Add scale tests for packages/agents/src/reporter.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `1d1aa80d87` on `moonlighter/e9b740ae/more2-scale-packages-agents-src-reporter-ts`, 187,041 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-agents-src-reporter-ts`
+- **Add scale tests for packages/agents/src/sonar.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `3ae7ecdd84` on `moonlighter/e9b740ae/more2-scale-packages-agents-src-sonar-ts`, 203,532 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-agents-src-sonar-ts`
+- **Add scale tests for packages/agents/src/verifier.ts**
+  - Files: `packages/agents/src/verifier.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `3968f4f208` on `moonlighter/e9b740ae/more2-scale-packages-agents-src-verifier-ts`, 301,003 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-agents-src-verifier-ts`
+- **Add scale tests for packages/agents/src/worker.ts**
+  - Files: `packages/agents/src/worker.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `d43a0e3648` on `moonlighter/e9b740ae/more2-scale-packages-agents-src-worker-ts`, 158,787 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-agents-src-worker-ts`
+- **Add scale tests for packages/api/src/index.ts**
+  - Files: `packages/api/src/pairing.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `69a12f923b` on `moonlighter/e9b740ae/more2-scale-packages-api-src-index-ts`, 222,659 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-api-src-index-ts`
+- **Add scale tests for packages/api/src/pairing.ts**
+  - Files: `packages/api/src/pairing.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `b6e9c89979` on `moonlighter/e9b740ae/more2-scale-packages-api-src-pairing-ts`, 235,003 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-api-src-pairing-ts`
+- **Add scale tests for packages/api/src/server.ts**
+  - Files: `packages/api/src/server.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `ca83a5acf9` on `moonlighter/e9b740ae/more2-scale-packages-api-src-server-ts`, 238,276 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-api-src-server-ts`
+- **Add scale tests for packages/awake/src/awake.ts**
+  - Files: `packages/awake/src/awake.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `5778a75051` on `moonlighter/e9b740ae/more2-scale-packages-awake-src-awake-ts`, 211,410 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-awake-src-awake-ts`
+- **Add scale tests for packages/awake/src/index.ts**
+  - Files: `packages/awake/src/awake.test.ts`, `packages/awake/src/power.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `90ed8d502c` on `moonlighter/e9b740ae/more2-scale-packages-awake-src-index-ts`, 195,014 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-awake-src-index-ts`
+- **Add scale tests for packages/awake/src/power.ts**
+  - Files: `packages/awake/src/power.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `b003d9e348` on `moonlighter/e9b740ae/more2-scale-packages-awake-src-power-ts`, 257,771 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-awake-src-power-ts`
+- **Add scale tests for packages/awake/src/runner.ts**
+  - Files: `packages/awake/src/awake.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `7562f98efc` on `moonlighter/e9b740ae/more2-scale-packages-awake-src-runner-ts`, 166,627 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-awake-src-runner-ts`
+- **Add scale tests for packages/budget/src/index.ts**
+  - Files: `packages/budget/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `b093284ef3` on `moonlighter/e9b740ae/more2-scale-packages-budget-src-index-ts`, 203,031 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-budget-src-index-ts`
+- **Add scale tests for packages/cli/src/index.ts**
+  - Files: `packages/cli/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `fa65970b5f` on `moonlighter/e9b740ae/more2-scale-packages-cli-src-index-ts`, 218,416 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-cli-src-index-ts`
+- **Add scale tests for packages/daemon/src/chaos.ts**
+  - Files: `packages/daemon/src/chaos.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `1b9da30a0a` on `moonlighter/e9b740ae/more2-scale-packages-daemon-src-chaos-ts`, 190,995 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-daemon-src-chaos-ts`
+- **Add scale tests for packages/daemon/src/inbox.ts**
+  - Files: `packages/daemon/src/inbox.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `74e80bec29` on `moonlighter/e9b740ae/more2-scale-packages-daemon-src-inbox-ts`, 158,388 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-daemon-src-inbox-ts`
+- **Add scale tests for packages/daemon/src/ledger.ts**
+  - Files: `packages/daemon/src/ledger.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `82b2625aee` on `moonlighter/e9b740ae/more2-scale-packages-daemon-src-ledger-ts`, 206,122 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-daemon-src-ledger-ts`
+- **Add scale tests for packages/daemon/src/lock.ts**
+  - Files: `packages/daemon/src/lock.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `a672685d22` on `moonlighter/e9b740ae/more2-scale-packages-daemon-src-lock-ts`, 146,664 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-daemon-src-lock-ts`
+- **Add scale tests for packages/daemon/src/log.ts**
+  - Files: `packages/daemon/src/log.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `78967f67f2` on `moonlighter/e9b740ae/more2-scale-packages-daemon-src-log-ts`, 144,471 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-daemon-src-log-ts`
+- **Add scale tests for packages/daemon/src/night.ts**
+  - Files: `packages/daemon/src/night.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `56bdd8e64b` on `moonlighter/e9b740ae/more2-scale-packages-daemon-src-night-ts`, 282,665 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-daemon-src-night-ts`
+- **Add scale tests for packages/daemon/src/stop.ts**
+  - Files: `packages/daemon/src/stop.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `a3866c7914` on `moonlighter/e9b740ae/more2-scale-packages-daemon-src-stop-ts`, 150,291 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-daemon-src-stop-ts`
+- **Add scale tests for packages/daemon/src/task.ts**
+  - Files: `packages/daemon/src/task.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `9d10dc88e1` on `moonlighter/e9b740ae/more2-scale-packages-daemon-src-task-ts`, 265,877 tokens
+  - Undo: `npm run moonlighter -- undo more2-scale-packages-daemon-src-task-ts`
+- **Add compat tests for packages/agents/src/config.ts**
+  - Files: `packages/agents/src/config.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `c6b1a214f7` on `moonlighter/e9b740ae/more2-compat-packages-agents-src-config-ts`, 181,357 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-agents-src-config-ts`
+- **Add compat tests for packages/agents/src/dispatcher.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `8161b2e2be` on `moonlighter/e9b740ae/more2-compat-packages-agents-src-dispatcher-ts`, 195,109 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-agents-src-dispatcher-ts`
+- **Add compat tests for packages/agents/src/exec.ts**
+  - Files: `packages/agents/src/exec.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `9be964fa6a` on `moonlighter/e9b740ae/more2-compat-packages-agents-src-exec-ts`, 180,635 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-agents-src-exec-ts`
+- **Add compat tests for packages/agents/src/gate.ts**
+  - Files: `packages/agents/src/gate.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `e71b460e75` on `moonlighter/e9b740ae/more2-compat-packages-agents-src-gate-ts`, 176,803 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-agents-src-gate-ts`
+- **Add compat tests for packages/agents/src/git.ts**
+  - Files: `packages/agents/src/git.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `a3a122adaf` on `moonlighter/e9b740ae/more2-compat-packages-agents-src-git-ts`, 225,533 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-agents-src-git-ts`
+- **Add compat tests for packages/agents/src/goals.ts**
+  - Files: `packages/agents/src/goals.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `3a8700b2ff` on `moonlighter/e9b740ae/more2-compat-packages-agents-src-goals-ts`, 198,695 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-agents-src-goals-ts`
+- **Add compat tests for packages/agents/src/index.ts**
+  - Files: `packages/agents/src/goals.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `b313c84288` on `moonlighter/e9b740ae/more2-compat-packages-agents-src-index-ts`, 196,325 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-agents-src-index-ts`
+- **Add compat tests for packages/agents/src/planner.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `7fbdb5d0aa` on `moonlighter/e9b740ae/more2-compat-packages-agents-src-planner-ts`, 217,223 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-agents-src-planner-ts`
+- **Add compat tests for packages/agents/src/reporter.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `71de47afe4` on `moonlighter/e9b740ae/more2-compat-packages-agents-src-reporter-ts`, 185,683 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-agents-src-reporter-ts`
+- **Add compat tests for packages/agents/src/sonar.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `24bf37e1b2` on `moonlighter/e9b740ae/more2-compat-packages-agents-src-sonar-ts`, 170,484 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-agents-src-sonar-ts`
+- **Add compat tests for packages/agents/src/worker.ts**
+  - Files: `packages/agents/src/worker.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `9b7ad8a6aa` on `moonlighter/e9b740ae/more2-compat-packages-agents-src-worker-ts`, 183,047 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-agents-src-worker-ts`
+- **Add compat tests for packages/api/src/index.ts**
+  - Files: `packages/api/src/pairing.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `6176cff9be` on `moonlighter/e9b740ae/more2-compat-packages-api-src-index-ts`, 165,585 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-api-src-index-ts`
+- **Add compat tests for packages/api/src/pairing.ts**
+  - Files: `packages/api/src/pairing.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `5022c2a903` on `moonlighter/e9b740ae/more2-compat-packages-api-src-pairing-ts`, 193,093 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-api-src-pairing-ts`
+- **Add compat tests for packages/api/src/server.ts**
+  - Files: `packages/api/src/server.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `c26bb1c58d` on `moonlighter/e9b740ae/more2-compat-packages-api-src-server-ts`, 280,040 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-api-src-server-ts`
+- **Add compat tests for packages/awake/src/awake.ts**
+  - Files: `packages/awake/src/awake.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `a6cfd8ddc8` on `moonlighter/e9b740ae/more2-compat-packages-awake-src-awake-ts`, 260,276 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-awake-src-awake-ts`
+- **Add compat tests for packages/awake/src/power.ts**
+  - Files: `packages/awake/src/power.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `3988a04556` on `moonlighter/e9b740ae/more2-compat-packages-awake-src-power-ts`, 184,609 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-awake-src-power-ts`
+- **Add compat tests for packages/awake/src/runner.ts**
+  - Files: `packages/awake/src/awake.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `40af7e5e08` on `moonlighter/e9b740ae/more2-compat-packages-awake-src-runner-ts`, 169,455 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-awake-src-runner-ts`
+- **Add compat tests for packages/budget/src/index.ts**
+  - Files: `packages/budget/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `cba418cc21` on `moonlighter/e9b740ae/more2-compat-packages-budget-src-index-ts`, 96,364 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-budget-src-index-ts`
+- **Add compat tests for packages/daemon/src/chaos.ts**
+  - Files: `packages/daemon/src/chaos.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `2c6f0d80da` on `moonlighter/e9b740ae/more2-compat-packages-daemon-src-chaos-ts`, 216,258 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-daemon-src-chaos-ts`
+- **Add compat tests for packages/daemon/src/inbox.ts**
+  - Files: `packages/daemon/src/inbox.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `ce7ec42c32` on `moonlighter/e9b740ae/more2-compat-packages-daemon-src-inbox-ts`, 188,989 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-daemon-src-inbox-ts`
+- **Add compat tests for packages/daemon/src/ledger.ts**
+  - Files: `packages/daemon/src/ledger.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `d5b02e399b` on `moonlighter/e9b740ae/more2-compat-packages-daemon-src-ledger-ts`, 176,692 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-daemon-src-ledger-ts`
+- **Add compat tests for packages/daemon/src/lock.ts**
+  - Files: `packages/daemon/src/lock.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `5bea05cc3f` on `moonlighter/e9b740ae/more2-compat-packages-daemon-src-lock-ts`, 296,528 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-daemon-src-lock-ts`
+- **Add compat tests for packages/daemon/src/log.ts**
+  - Files: `packages/daemon/src/log.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `b9d8c85f6c` on `moonlighter/e9b740ae/more2-compat-packages-daemon-src-log-ts`, 193,901 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-daemon-src-log-ts`
+- **Add compat tests for packages/daemon/src/night.ts**
+  - Files: `packages/daemon/src/night.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `fa99366fab` on `moonlighter/e9b740ae/more2-compat-packages-daemon-src-night-ts`, 247,372 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-daemon-src-night-ts`
+- **Add compat tests for packages/daemon/src/stop.ts**
+  - Files: `packages/daemon/src/stop.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `82593b4361` on `moonlighter/e9b740ae/more2-compat-packages-daemon-src-stop-ts`, 147,338 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-daemon-src-stop-ts`
+- **Add compat tests for packages/daemon/src/task.ts**
+  - Files: `packages/daemon/src/task.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `9295cae787` on `moonlighter/e9b740ae/more2-compat-packages-daemon-src-task-ts`, 212,300 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-daemon-src-task-ts`
+- **Add compat tests for packages/policy/src/index.ts**
+  - Files: `packages/policy/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `f213eeb48a` on `moonlighter/e9b740ae/more2-compat-packages-policy-src-index-ts`, 187,639 tokens
+  - Undo: `npm run moonlighter -- undo more2-compat-packages-policy-src-index-ts`
+- **Add options tests for packages/agents/src/config.ts**
+  - Files: `packages/agents/src/config.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `d21ea34dfb` on `moonlighter/e9b740ae/more2-options-packages-agents-src-config-ts`, 102,505 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-agents-src-config-ts`
+- **Add options tests for packages/agents/src/dispatcher.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `40c20755e5` on `moonlighter/e9b740ae/more2-options-packages-agents-src-dispatcher-ts`, 171,425 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-agents-src-dispatcher-ts`
+- **Add options tests for packages/agents/src/exec.ts**
+  - Files: `packages/agents/src/exec.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `ffd58763fe` on `moonlighter/e9b740ae/more2-options-packages-agents-src-exec-ts`, 174,004 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-agents-src-exec-ts`
+- **Add options tests for packages/agents/src/gate.ts**
+  - Files: `packages/agents/src/gate.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `2d03dac3d4` on `moonlighter/e9b740ae/more2-options-packages-agents-src-gate-ts`, 175,121 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-agents-src-gate-ts`
+- **Add options tests for packages/agents/src/git.ts**
+  - Files: `packages/agents/src/git.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `3b70530a1d` on `moonlighter/e9b740ae/more2-options-packages-agents-src-git-ts`, 218,454 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-agents-src-git-ts`
+- **Add options tests for packages/agents/src/goals.ts**
+  - Files: `packages/agents/src/goals.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `c018977803` on `moonlighter/e9b740ae/more2-options-packages-agents-src-goals-ts`, 236,005 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-agents-src-goals-ts`
+- **Add options tests for packages/agents/src/index.ts**
+  - Files: `packages/agents/src/config.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `b0aa3e6fc4` on `moonlighter/e9b740ae/more2-options-packages-agents-src-index-ts`, 185,879 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-agents-src-index-ts`
+- **Add options tests for packages/agents/src/planner.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `967b8a8a94` on `moonlighter/e9b740ae/more2-options-packages-agents-src-planner-ts`, 249,205 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-agents-src-planner-ts`
+- **Add options tests for packages/agents/src/reporter.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `9666e3a33e` on `moonlighter/e9b740ae/more2-options-packages-agents-src-reporter-ts`, 188,064 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-agents-src-reporter-ts`
+- **Add options tests for packages/agents/src/sonar.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `eb2289c6f5` on `moonlighter/e9b740ae/more2-options-packages-agents-src-sonar-ts`, 210,850 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-agents-src-sonar-ts`
+- **Add options tests for packages/agents/src/verifier.ts**
+  - Files: `packages/agents/src/verifier.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `f8f25662c0` on `moonlighter/e9b740ae/more2-options-packages-agents-src-verifier-ts`, 291,536 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-agents-src-verifier-ts`
+- **Add options tests for packages/agents/src/worker.ts**
+  - Files: `packages/agents/src/worker.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `9f7a219e61` on `moonlighter/e9b740ae/more2-options-packages-agents-src-worker-ts`, 154,603 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-agents-src-worker-ts`
+- **Add options tests for packages/api/src/index.ts**
+  - Files: `packages/api/src/server.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `a3e3fac4fd` on `moonlighter/e9b740ae/more2-options-packages-api-src-index-ts`, 274,944 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-api-src-index-ts`
+- **Add options tests for packages/api/src/pairing.ts**
+  - Files: `packages/api/src/pairing.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `c5cdeeb71a` on `moonlighter/e9b740ae/more2-options-packages-api-src-pairing-ts`, 236,231 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-api-src-pairing-ts`
+- **Add options tests for packages/api/src/server.ts**
+  - Files: `packages/api/src/server.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `457951efe8` on `moonlighter/e9b740ae/more2-options-packages-api-src-server-ts`, 358,580 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-api-src-server-ts`
+- **Add options tests for packages/awake/src/awake.ts**
+  - Files: `packages/awake/src/awake.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `714054fc9e` on `moonlighter/e9b740ae/more2-options-packages-awake-src-awake-ts`, 217,754 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-awake-src-awake-ts`
+- **Add options tests for packages/awake/src/index.ts**
+  - Files: `packages/awake/src/awake.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `bc04ba4313` on `moonlighter/e9b740ae/more2-options-packages-awake-src-index-ts`, 204,646 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-awake-src-index-ts`
+- **Add options tests for packages/awake/src/power.ts**
+  - Files: `packages/awake/src/power.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `17dad376d6` on `moonlighter/e9b740ae/more2-options-packages-awake-src-power-ts`, 160,024 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-awake-src-power-ts`
+- **Add options tests for packages/awake/src/runner.ts**
+  - Files: `packages/awake/src/awake.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `0f86d62d89` on `moonlighter/e9b740ae/more2-options-packages-awake-src-runner-ts`, 167,588 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-awake-src-runner-ts`
+- **Add options tests for packages/budget/src/index.ts**
+  - Files: `packages/budget/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `5158855b2e` on `moonlighter/e9b740ae/more2-options-packages-budget-src-index-ts`, 146,167 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-budget-src-index-ts`
+- **Add options tests for packages/cli/src/index.ts**
+  - Files: `packages/cli/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `a502ad829a` on `moonlighter/e9b740ae/more2-options-packages-cli-src-index-ts`, 289,826 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-cli-src-index-ts`
+- **Add options tests for packages/daemon/src/chaos.ts**
+  - Files: `packages/daemon/src/chaos.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `af277a73f4` on `moonlighter/e9b740ae/more2-options-packages-daemon-src-chaos-ts`, 189,903 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-daemon-src-chaos-ts`
+- **Add options tests for packages/daemon/src/inbox.ts**
+  - Files: `packages/daemon/src/inbox.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `7bd5d3a9c9` on `moonlighter/e9b740ae/more2-options-packages-daemon-src-inbox-ts`, 160,614 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-daemon-src-inbox-ts`
+- **Add options tests for packages/daemon/src/ledger.ts**
+  - Files: `packages/daemon/src/ledger.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `2fe0ffc87e` on `moonlighter/e9b740ae/more2-options-packages-daemon-src-ledger-ts`, 205,801 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-daemon-src-ledger-ts`
+- **Add options tests for packages/daemon/src/lock.ts**
+  - Files: `packages/daemon/src/lock.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `26e86e7cd4` on `moonlighter/e9b740ae/more2-options-packages-daemon-src-lock-ts`, 121,993 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-daemon-src-lock-ts`
+- **Add options tests for packages/daemon/src/night.ts**
+  - Files: `packages/daemon/src/night.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `e4e6104d6a` on `moonlighter/e9b740ae/more2-options-packages-daemon-src-night-ts`, 264,316 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-daemon-src-night-ts`
+- **Add options tests for packages/daemon/src/stop.ts**
+  - Files: `packages/daemon/src/stop.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `9394ee08e4` on `moonlighter/e9b740ae/more2-options-packages-daemon-src-stop-ts`, 151,474 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-daemon-src-stop-ts`
+- **Add options tests for packages/daemon/src/task.ts**
+  - Files: `packages/daemon/src/task.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `e815786658` on `moonlighter/e9b740ae/more2-options-packages-daemon-src-task-ts`, 142,292 tokens
+  - Undo: `npm run moonlighter -- undo more2-options-packages-daemon-src-task-ts`
+- **Add docs tests for packages/agents/src/config.ts**
+  - Files: `packages/agents/src/config.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `3da039c197` on `moonlighter/e9b740ae/more2-docs-packages-agents-src-config-ts`, 179,676 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-agents-src-config-ts`
+- **Add docs tests for packages/agents/src/dispatcher.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `dd964959ec` on `moonlighter/e9b740ae/more2-docs-packages-agents-src-dispatcher-ts`, 198,053 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-agents-src-dispatcher-ts`
+- **Add docs tests for packages/agents/src/exec.ts**
+  - Files: `packages/agents/src/exec.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `fa0c9fa52a` on `moonlighter/e9b740ae/more2-docs-packages-agents-src-exec-ts`, 178,188 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-agents-src-exec-ts`
+- **Add docs tests for packages/agents/src/gate.ts**
+  - Files: `packages/agents/src/gate.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `0d13f7ca73` on `moonlighter/e9b740ae/more2-docs-packages-agents-src-gate-ts`, 176,219 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-agents-src-gate-ts`
+- **Add docs tests for packages/agents/src/git.ts**
+  - Files: `packages/agents/src/git.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `86d4e8061d` on `moonlighter/e9b740ae/more2-docs-packages-agents-src-git-ts`, 245,086 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-agents-src-git-ts`
+- **Add docs tests for packages/agents/src/goals.ts**
+  - Files: `packages/agents/src/goals.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `d3a36c8798` on `moonlighter/e9b740ae/more2-docs-packages-agents-src-goals-ts`, 168,916 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-agents-src-goals-ts`
+- **Add docs tests for packages/agents/src/planner.ts**
+  - Files: `packages/agents/src/planner.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `844016aa90` on `moonlighter/e9b740ae/more2-docs-packages-agents-src-planner-ts`, 240,269 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-agents-src-planner-ts`
+- **Add docs tests for packages/agents/src/reporter.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `056f5367b6` on `moonlighter/e9b740ae/more2-docs-packages-agents-src-reporter-ts`, 223,866 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-agents-src-reporter-ts`
+- **Add docs tests for packages/agents/src/sonar.ts**
+  - Files: `packages/agents/src/agents.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `5febf3c275` on `moonlighter/e9b740ae/more2-docs-packages-agents-src-sonar-ts`, 173,769 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-agents-src-sonar-ts`
+- **Add docs tests for packages/agents/src/verifier.ts**
+  - Files: `packages/agents/src/verifier.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `2255599f53` on `moonlighter/e9b740ae/more2-docs-packages-agents-src-verifier-ts`, 213,998 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-agents-src-verifier-ts`
+- **Add docs tests for packages/agents/src/worker.ts**
+  - Files: `packages/agents/src/worker.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `b6d873fe7b` on `moonlighter/e9b740ae/more2-docs-packages-agents-src-worker-ts`, 182,397 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-agents-src-worker-ts`
+- **Add docs tests for packages/api/src/pairing.ts**
+  - Files: `packages/api/src/pairing.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `c485b23228` on `moonlighter/e9b740ae/more2-docs-packages-api-src-pairing-ts`, 163,620 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-api-src-pairing-ts`
+- **Add docs tests for packages/api/src/server.ts**
+  - Files: `packages/api/src/server.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `d03136e826` on `moonlighter/e9b740ae/more2-docs-packages-api-src-server-ts`, 183,713 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-api-src-server-ts`
+- **Add docs tests for packages/awake/src/awake.ts**
+  - Files: `packages/awake/src/awake.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `1974993e5a` on `moonlighter/e9b740ae/more2-docs-packages-awake-src-awake-ts`, 213,804 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-awake-src-awake-ts`
+- **Add docs tests for packages/awake/src/index.ts**
+  - Files: `packages/awake/src/awake.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `cab32bf95f` on `moonlighter/e9b740ae/more2-docs-packages-awake-src-index-ts`, 125,264 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-awake-src-index-ts`
+- **Add docs tests for packages/awake/src/power.ts**
+  - Files: `packages/awake/src/power.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `ce236ea6c0` on `moonlighter/e9b740ae/more2-docs-packages-awake-src-power-ts`, 134,360 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-awake-src-power-ts`
+- **Add docs tests for packages/awake/src/runner.ts**
+  - Files: `packages/awake/src/runner.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `669f7f17fd` on `moonlighter/e9b740ae/more2-docs-packages-awake-src-runner-ts`, 166,419 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-awake-src-runner-ts`
+- **Add docs tests for packages/budget/src/index.ts**
+  - Files: `packages/budget/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `c58e0f895b` on `moonlighter/e9b740ae/more2-docs-packages-budget-src-index-ts`, 96,285 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-budget-src-index-ts`
+- **Add docs tests for packages/cli/src/index.ts**
+  - Files: `packages/cli/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `88a7b3216b` on `moonlighter/e9b740ae/more2-docs-packages-cli-src-index-ts`, 316,546 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-cli-src-index-ts`
+- **Add docs tests for packages/daemon/src/chaos.ts**
+  - Files: `packages/daemon/src/chaos.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `133759b8ce` on `moonlighter/e9b740ae/more2-docs-packages-daemon-src-chaos-ts`, 189,815 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-daemon-src-chaos-ts`
+- **Add docs tests for packages/daemon/src/inbox.ts**
+  - Files: `packages/daemon/src/inbox.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `89401cc1b8` on `moonlighter/e9b740ae/more2-docs-packages-daemon-src-inbox-ts`, 161,893 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-daemon-src-inbox-ts`
+- **Add docs tests for packages/daemon/src/index.ts**
+  - Files: `packages/daemon/src/index.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `f945141021` on `moonlighter/e9b740ae/more2-docs-packages-daemon-src-index-ts`, 236,798 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-daemon-src-index-ts`
+- **Add docs tests for packages/daemon/src/ledger.ts**
+  - Files: `packages/daemon/src/ledger.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `982692b664` on `moonlighter/e9b740ae/more2-docs-packages-daemon-src-ledger-ts`, 202,521 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-daemon-src-ledger-ts`
+- **Add docs tests for packages/daemon/src/lock.ts**
+  - Files: `packages/daemon/src/lock.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `042b7acdbe` on `moonlighter/e9b740ae/more2-docs-packages-daemon-src-lock-ts`, 147,422 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-daemon-src-lock-ts`
+- **Add docs tests for packages/daemon/src/log.ts**
+  - Files: `packages/daemon/src/log.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `55979e5600` on `moonlighter/e9b740ae/more2-docs-packages-daemon-src-log-ts`, 166,942 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-daemon-src-log-ts`
+- **Add docs tests for packages/daemon/src/night.ts**
+  - Files: `packages/daemon/src/night.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `e3884b8865` on `moonlighter/e9b740ae/more2-docs-packages-daemon-src-night-ts`, 359,663 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-daemon-src-night-ts`
+- **Add docs tests for packages/daemon/src/stop.ts**
+  - Files: `packages/daemon/src/stop.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `80e6ac5d9f` on `moonlighter/e9b740ae/more2-docs-packages-daemon-src-stop-ts`, 174,863 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-daemon-src-stop-ts`
+- **Add docs tests for packages/daemon/src/task.ts**
+  - Files: `packages/daemon/src/task.test.ts`
+  - Local tests: passed. SonarQube gate: not run (publish is off; the branch is local only).
+  - Commit `a43c8fde3f` on `moonlighter/e9b740ae/more2-docs-packages-daemon-src-task-ts`, 180,998 tokens
+  - Undo: `npm run moonlighter -- undo more2-docs-packages-daemon-src-task-ts`
+
+## Blocked by a guardrail
+
+- **Add errors tests for packages/daemon/src/ledger.ts**
+  - `no_database_changes`: packages/daemon/src/ledger.test.ts
+- **Add bounds tests for packages/policy/src/index.ts**
+  - `no_publish`: packages/policy/src/index.test.ts
+- **Add flow tests for packages/policy/src/index.ts**
+  - `no_publish`: packages/policy/src/index.test.ts
+- **Add state tests for packages/policy/src/index.ts**
+  - `no_publish`: packages/policy/src/index.test.ts
+- **Add scale tests for packages/policy/src/index.ts**
+  - `no_publish`: packages/policy/src/index.test.ts
+- **Add compat tests for packages/agents/src/verifier.ts**
+  - `no_secrets`: packages/agents/src/verifier.test.ts
+- **Add options tests for packages/policy/src/index.ts**
+  - `no_database_changes`: packages/policy/src/index.test.ts
+  - `no_publish`: packages/policy/src/index.test.ts
+- **Add docs tests for packages/policy/src/index.ts**
+  - `no_secrets`: packages/policy/src/index.test.ts
+  - `no_database_changes`: packages/policy/src/index.test.ts
+
+## Needs you
+
+- **Add errors tests for packages/daemon/src/index.ts**
+  - Tirion made no changes. It said: I made no changes. `packages/daemon/src/index.ts` has only six `export * from` re-exports (`inbox`, `ledger`, `lock`, `night`, `stop`, `task`). It has no logic, so it has no failure paths of its own to test. Each re-exported module already has its own test file in the same folder: `inbox`, `ledger`, `lock`, `night`, `stop` and `task`, plus `crash.test.ts`. Failure-path tests for those would belong to those modules, not to `index.ts`, so I left them alone. I didn't run the test suite, since nothing changed.
+- **Add bounds tests for packages/agents/src/index.ts**
+  - Tirion made no changes. It said: I made no changes. `packages/agents/src/index.ts` contains only 11 `export * from "./…"` re-export lines (config, dispatcher, exec, gate, git, goals, planner, reporter, sonar, verifier, worker). It has no logic, so there are no empty, one-item, maximum, off-by-one, zero, negative or long-string cases to test. There is no `index.test.ts`. The real behaviour lives in the re-exported modules, which have their own tests: `config.test.ts`, `exec.test.ts`, `gate.test.ts`, `goals.test.ts`, `worker.test.ts` and `agents.test.ts`. Boundary tests for those would belong to those modules, not this file, so
+- **Add bounds tests for packages/api/src/index.ts**
+  - Tirion made no changes. It said: I made no change. `packages/api/src/index.ts` is a barrel file with only two re-exports, `export * from "./pairing.ts"` and `export * from "./server.ts"`. It has no logic, so it has no boundary cases (empty, one item, maximum, off-by-one, zero or negative numbers, long strings) to test. The code behind those re-exports already has its own test files, `pairing.test.ts` and `server.test.ts`, and testing it would go beyond this file. I did not run the tests or coverage, because nothing changed.
+- **Add bounds tests for packages/cli/src/index.ts**
+  - Tirion made no changes. It said: I made no change. `packages/cli/src/index.ts` has nothing I can test at its boundaries without editing it, and the task says not to edit it. - **No existing tests:** `packages/cli` contains only `package.json`, `src/index.ts` and `qrcode-terminal.d.ts`. I found no test file in that folder or elsewhere that covers the CLI. Because of that, I didn't run coverage. - **Nothing importable:** the file exports nothing. At import time it parses `process.argv`, loads `.env` and runs `process.exitCode = await main()`. The boundary logic is inside private functions, such as the `--pull-the-plug` check, `
+- **Add bounds tests for packages/daemon/src/index.ts**
+  - Tirion made no changes. It said: I made no change. `packages/daemon/src/index.ts` is six lines of `export * from "./….ts"` re-exports (inbox, ledger, lock, night, stop, task). It has no logic, so there are no boundaries to test: no empty, one-item, maximum, off-by-one, zero, negative or long-string cases. The real behaviour sits in those modules. Each already has its own test file in `packages/daemon/src/`: `inbox`, `ledger`, `lock`, `night`, `stop` and `task`, plus `crash.test.ts`. Boundary tests for them belong in those files, not for this one. A test of the re-exports would only check that names exist, which isn't a meanin
+- **Add flow tests for packages/daemon/src/index.ts**
+  - Tirion made no changes. It said: I made no change. `packages/daemon/src/index.ts` is only six re-exports (`inbox`, `ledger`, `lock`, `night`, `stop`, `task`) and has no logic of its own. There are no call orders or repeated-call behaviour to test in it. Each re-exported module already has its own test file next to it: `inbox.test.ts`, `ledger.test.ts`, `lock.test.ts`, `night.test.ts`, `stop.test.ts` and `task.test.ts`. There is also a `crash.test.ts`. I didn't run the tests or coverage, since nothing changed. A test that only checked the export names would add no real value. New tests for those modules would fall outside "thi
+- **Add state tests for packages/agents/src/index.ts**
+  - Tirion made no changes. It said: I made no changes. `packages/agents/src/index.ts` only re-exports the modules `config`, `dispatcher`, `exec`, `gate`, `git`, `goals`, `planner`, `reporter`, `sonar`, `verifier` and `worker`. It has 11 lines of `export *`, with no state, reads, writes, side effects or cleanup of its own. So there is nothing to test for state and side effects, and any test I added would only restate what the underlying modules' tests already cover. The existing tests (`agents.test.ts`, `config.test.ts`, `exec.test.ts`, `gate.test.ts`, `goals.test.ts` and `worker.test.ts`) are in the same folder. I read the file 
+- **Add state tests for packages/awake/src/index.ts**
+  - Tirion made no changes. It said: I made no change. `packages/awake/src/index.ts` has three lines and only re-exports `./awake.ts`, `./power.ts` and `./runner.ts`. It reads no state, writes nothing, has no side effects to run twice and no failure path that needs cleanup. Any test of it would only check that the re-exports exist. The state and side-effect behaviour is in the re-exported modules. `awake.test.ts` and `power.test.ts` already cover those, and that is outside this file's scope. I didn't run the tests with coverage, since there was nothing to add.
+- **Add state tests for packages/daemon/src/index.ts**
+  - Tirion made no changes. It said: I made no change. `packages/daemon/src/index.ts` is only a barrel file. It has six re-exports (`inbox`, `ledger`, `lock`, `night`, `stop`, `task`) and no code of its own. It reads and writes no state, has no side effects, and has nothing that could run twice or need cleanup after a failure. The behaviours you named are already covered where they live, in the per-module tests (`inbox.test.ts`, `ledger.test.ts`, `lock.test.ts`, `night.test.ts`, `stop.test.ts`, `task.test.ts` and `crash.test.ts`). A test that only checked the re-exports exist wouldn't cover state or side effects. I didn't run the
+- **Add scale tests for packages/daemon/src/index.ts**
+  - Tirion made no changes. It said: I made no change. `packages/daemon/src/index.ts` is a barrel file. It holds only six `export * from` lines, for `inbox`, `ledger`, `lock`, `night`, `stop` and `task`, and has no logic of its own. There is no `index.test.ts`. Each re-exported module already has its own test file: `inbox`, `ledger`, `lock`, `night`, `stop` and `task`, plus `crash.test.ts`. A test of large inputs, repeated calls or ordering on the barrel would only repeat those module tests through a different import path. I didn't run the tests or coverage, since there was nothing to add.
+- **Add compat tests for packages/awake/src/index.ts**
+  - Tirion made no changes. It said: I made no change. `packages/awake/src/index.ts` has three lines, all re-exports (`export * from "./awake.ts"`, `"./power.ts"` and `"./runner.ts"`). It has no logic that handles Windows or Unix paths, line endings, unicode, whitespace or case. A test for those cases here would only restate what the re-exports already do. I did not run the tests or coverage, since nothing changed. The existing tests are `awake.test.ts` and `power.test.ts`, and they cover the modules behind these exports.
+- **Add compat tests for packages/cli/src/index.ts**
+  - Tirion made no changes. It said: I made no changes. `packages/cli/src/index.ts` has nothing in this area (Windows and Unix paths, line endings, unicode and whitespace, case) that can be tested without editing it, and you told me not to touch that file. - **No existing tests.** `packages/cli` has no `.test.ts` file. The package tests don't cover it either, so there was no coverage run to do. - **Nothing exported.** The file is a CLI entry script with no exports. Its argument parsing and `main()` run at import, ending in `process.exitCode = await main()`. Importing it in a test would load `.env`, parse `process.argv` and call `
+- **Add compat tests for packages/daemon/src/index.ts**
+  - Tirion made no changes. It said: I made no change. `packages/daemon/src/index.ts` is six `export * from "./….ts"` re-export lines (inbox, ledger, lock, night, stop, task). It has no logic, so there are no path, line-ending, unicode or case differences to test in it. It has no `index.test.ts`, and the sibling modules each have their own test file. I didn't run coverage. The file has nothing to measure, and I didn't touch the sibling modules because the task is scoped to `index.ts`.
+- **Add options tests for packages/daemon/src/index.ts**
+  - Tirion made no changes. It said: I made no change. `packages/daemon/src/index.ts` is a barrel file: six `export * from "./…"` lines for `inbox`, `ledger`, `lock`, `night`, `stop` and `task`. It has no options, defaults or logic of its own, so there is nothing in it to test for options and defaults. Any such behaviour lives in the re-exported modules, and each already has its own test file (`inbox.test.ts`, `ledger.test.ts`, `lock.test.ts`, `night.test.ts`, `stop.test.ts`, `task.test.ts`). Adding tests there would be outside the file you named. A test that only checked the re-exports would add no real coverage. I did not run t
+- **Add options tests for packages/daemon/src/log.ts**
+  - Tirion made no changes. It said: I made no change. `fileLog(dir)` in `packages/daemon/src/log.ts` takes one required argument and has no optional parameters or defaults. There is therefore nothing to test for omitted options, edge-value options or interacting options. I did not run the tests, because I made no change. The folder has no `log.test.ts`. The only other behaviours are the fixed `night.log` filename, the `padEnd(10)` agent column and the append-plus-console output. Those are not options or defaults, so they fall outside the area you asked me to cover.
+- **Add docs tests for packages/agents/src/index.ts**
+  - Tirion made no changes. It said: I made no change. `packages/agents/src/index.ts` is only a barrel file with 11 `export * from "./…"` lines (config, dispatcher, exec, gate, git, goals, planner, reporter, sonar, verifier, worker). - **No comments:** the file has none, so it states no promises to test. - **No README coverage:** `README.md` doesn't mention `@moonlighter/agents` or `packages/agents`. - **Already tested:** the modules it re-exports have their own test files (`agents.test.ts`, `config.test.ts`, `exec.test.ts`, `gate.test.ts`, `goals.test.ts`, `worker.test.ts`). Tests for the barrel itself would only repeat those. I
+- **Add docs tests for packages/api/src/index.ts**
+  - Tirion made no changes. It said: `packages/api/src/index.ts` is only a barrel file. It has two re-export lines and no logic, comments or documented behaviour of its own. `pairing.ts` and `server.ts` have their own test files. I made no changes. I didn't run the tests with coverage, because there is nothing in this file for new tests to cover.
+
+## What went wrong
+
+- 2026-12-19T23:00:16.850Z `retry` more2-flow-packages-agents-src-dispatcher-ts: Tests failed (exit 1): RUN v4.1.12 ~/moonlighter-state-long7/work/e9b740ae/more2-flow-packages-agents-src-dispatcher-ts ❯ packages/awake/src/awake.test.ts (31 tests | 1 failed) 547ms × un-hides it to read the original, keeps the lid awake, and hides it again on release 27ms Test Fi
+- 2026-12-19T23:16:11.530Z `retry` more2-flow-packages-agents-src-sonar-ts: Tests failed (exit 1): RUN v4.1.12 ~/moonlighter-state-long7/work/e9b740ae/more2-flow-packages-agents-src-sonar-ts ❯ packages/awake/src/awake.test.ts (31 tests | 1 failed) 535ms × un-hides it to read the original, keeps the lid awake, and hides it again on release 25ms Test Files 1
+- 2026-12-20T00:59:26.513Z `provider-wait` more2-scale-packages-agents-src-planner-ts: Tirion's quota is used up; waiting 102 min for it to reset
+- 2026-12-20T03:04:17.586Z `retry` more2-scale-packages-awake-src-power-ts: Tests failed (exit 1): RUN v4.1.12 ~/moonlighter-state-long7/work/e9b740ae/more2-scale-packages-awake-src-power-ts ❯ packages/awake/src/awake.test.ts (31 tests | 1 failed) 583ms × un-hides it to read the original, keeps the lid awake, and hides it again on release 38ms Test Files 1

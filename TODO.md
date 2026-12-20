@@ -3,10 +3,10 @@
 Each item is sized for one Tirion session, in priority order. Run `npm run typecheck` and `npm test` before finishing any of them.
 
 ## Unverified against the real services (do these first)
-- [ ] Run one task with the real Tirion. Confirm the flags in `packages/agents/src/worker.ts` and the key names inside `usage.session` in the result file (token parsing assumes `input_tokens`/`output_tokens` or camelCase equivalents).
-- [ ] Run one task with `publish: true` against a fork connected to SonarQube Cloud. Confirm push, draft PR, the API responses assumed in `packages/agents/src/sonar.ts`, and `gh pr ready`.
-- [ ] Get CI green on GitHub (the kill tests have only run on Windows so far) and the Sonar gate passing on `main`.
-- [ ] Do a 1-hour unattended run, then the 6-hour run.
+- [x] Run one task with the real Tirion. Confirm the flags in `packages/agents/src/worker.ts` and the key names inside `usage.session` in the result file (token parsing assumes `input_tokens`/`output_tokens` or camelCase equivalents).
+- [x] Run one task with `publish: true` against a fork connected to SonarQube Cloud. Confirm push, draft PR, the API responses assumed in `packages/agents/src/sonar.ts`, and `gh pr ready`.
+- [x] Get CI green on GitHub (the kill tests have only run on Windows so far) and the Sonar gate passing on `main`.
+- [x] Do a 1-hour unattended run, then the 6-hour run (night e9b740ae: 9h19m unbroken, 223 done, one 102-minute quota wait)
 
 ## Must-have, not built yet
 - [x] Awake mode: `packages/awake`, powercfg lid action on Windows with save/restore, battery watchdog (plan 4.5)

@@ -1,0 +1,1989 @@
+2026-12-19T18:59:47.746Z  daemon      night e9b740ae: started with 248 tasks
+2026-12-19T18:59:47.748Z  awake       could not read LIDACTION from powercfg; it is left alone
+2026-12-19T18:59:47.749Z  awake       keeping the machine awake on AC power (lid close and sleep timeout disabled)
+2026-12-19T18:59:49.131Z  planner     more2-bounds-packages-agents-src-config-ts: step 1 of 7, plan
+2026-12-19T18:59:49.262Z  worker      more2-bounds-packages-agents-src-config-ts: step 2 of 7, worktree
+2026-12-19T19:00:09.854Z  worker      more2-bounds-packages-agents-src-config-ts: step 3 of 7, tirion
+2026-12-19T19:02:39.534Z  verifier    more2-bounds-packages-agents-src-config-ts: step 4 of 7, verify
+2026-12-19T19:03:09.289Z  verifier    more2-bounds-packages-agents-src-config-ts: step 5 of 7, commit
+2026-12-19T19:03:09.524Z  verifier    more2-bounds-packages-agents-src-config-ts: step 6 of 7, gate
+2026-12-19T19:03:09.534Z  reporter    more2-bounds-packages-agents-src-config-ts: step 7 of 7, record
+2026-12-19T19:03:15.521Z  reporter    more2-bounds-packages-agents-src-config-ts: done
+2026-12-19T19:03:16.648Z  planner     more2-bounds-packages-agents-src-dispatcher-ts: step 1 of 7, plan
+2026-12-19T19:03:16.771Z  worker      more2-bounds-packages-agents-src-dispatcher-ts: step 2 of 7, worktree
+2026-12-19T19:03:36.735Z  worker      more2-bounds-packages-agents-src-dispatcher-ts: step 3 of 7, tirion
+2026-12-19T19:05:30.125Z  verifier    more2-bounds-packages-agents-src-dispatcher-ts: step 4 of 7, verify
+2026-12-19T19:05:58.167Z  verifier    more2-bounds-packages-agents-src-dispatcher-ts: step 5 of 7, commit
+2026-12-19T19:05:58.431Z  verifier    more2-bounds-packages-agents-src-dispatcher-ts: step 6 of 7, gate
+2026-12-19T19:05:58.439Z  reporter    more2-bounds-packages-agents-src-dispatcher-ts: step 7 of 7, record
+2026-12-19T19:06:04.894Z  reporter    more2-bounds-packages-agents-src-dispatcher-ts: done
+2026-12-19T19:06:06.074Z  planner     more2-bounds-packages-agents-src-exec-ts: step 1 of 7, plan
+2026-12-19T19:06:06.187Z  worker      more2-bounds-packages-agents-src-exec-ts: step 2 of 7, worktree
+2026-12-19T19:06:26.236Z  worker      more2-bounds-packages-agents-src-exec-ts: step 3 of 7, tirion
+2026-12-19T19:08:27.607Z  verifier    more2-bounds-packages-agents-src-exec-ts: step 4 of 7, verify
+2026-12-19T19:08:56.782Z  verifier    more2-bounds-packages-agents-src-exec-ts: step 5 of 7, commit
+2026-12-19T19:08:57.015Z  verifier    more2-bounds-packages-agents-src-exec-ts: step 6 of 7, gate
+2026-12-19T19:08:57.023Z  reporter    more2-bounds-packages-agents-src-exec-ts: step 7 of 7, record
+2026-12-19T19:09:02.865Z  reporter    more2-bounds-packages-agents-src-exec-ts: done
+2026-12-19T19:09:04.294Z  planner     more2-bounds-packages-agents-src-gate-ts: step 1 of 7, plan
+2026-12-19T19:09:04.426Z  worker      more2-bounds-packages-agents-src-gate-ts: step 2 of 7, worktree
+2026-12-19T19:09:22.641Z  worker      more2-bounds-packages-agents-src-gate-ts: step 3 of 7, tirion
+2026-12-19T19:11:22.698Z  verifier    more2-bounds-packages-agents-src-gate-ts: step 4 of 7, verify
+2026-12-19T19:11:49.094Z  verifier    more2-bounds-packages-agents-src-gate-ts: step 5 of 7, commit
+2026-12-19T19:11:49.332Z  verifier    more2-bounds-packages-agents-src-gate-ts: step 6 of 7, gate
+2026-12-19T19:11:49.340Z  reporter    more2-bounds-packages-agents-src-gate-ts: step 7 of 7, record
+2026-12-19T19:11:55.595Z  reporter    more2-bounds-packages-agents-src-gate-ts: done
+2026-12-19T19:11:56.947Z  planner     more2-bounds-packages-agents-src-git-ts: step 1 of 7, plan
+2026-12-19T19:11:57.073Z  worker      more2-bounds-packages-agents-src-git-ts: step 2 of 7, worktree
+2026-12-19T19:12:15.494Z  worker      more2-bounds-packages-agents-src-git-ts: step 3 of 7, tirion
+2026-12-19T19:14:26.660Z  verifier    more2-bounds-packages-agents-src-git-ts: step 4 of 7, verify
+2026-12-19T19:14:57.143Z  verifier    more2-bounds-packages-agents-src-git-ts: step 5 of 7, commit
+2026-12-19T19:14:57.338Z  verifier    more2-bounds-packages-agents-src-git-ts: step 6 of 7, gate
+2026-12-19T19:14:57.346Z  reporter    more2-bounds-packages-agents-src-git-ts: step 7 of 7, record
+2026-12-19T19:15:03.312Z  reporter    more2-bounds-packages-agents-src-git-ts: done
+2026-12-19T19:15:04.429Z  planner     more2-bounds-packages-agents-src-goals-ts: step 1 of 7, plan
+2026-12-19T19:15:04.536Z  worker      more2-bounds-packages-agents-src-goals-ts: step 2 of 7, worktree
+2026-12-19T19:15:22.446Z  worker      more2-bounds-packages-agents-src-goals-ts: step 3 of 7, tirion
+2026-12-19T19:17:49.170Z  verifier    more2-bounds-packages-agents-src-goals-ts: step 4 of 7, verify
+2026-12-19T19:18:18.719Z  verifier    more2-bounds-packages-agents-src-goals-ts: step 5 of 7, commit
+2026-12-19T19:18:18.977Z  verifier    more2-bounds-packages-agents-src-goals-ts: step 6 of 7, gate
+2026-12-19T19:18:18.987Z  reporter    more2-bounds-packages-agents-src-goals-ts: step 7 of 7, record
+2026-12-19T19:18:25.595Z  reporter    more2-bounds-packages-agents-src-goals-ts: done
+2026-12-19T19:18:27.122Z  planner     more2-bounds-packages-agents-src-index-ts: step 1 of 7, plan
+2026-12-19T19:18:27.255Z  worker      more2-bounds-packages-agents-src-index-ts: step 2 of 7, worktree
+2026-12-19T19:18:56.674Z  worker      more2-bounds-packages-agents-src-index-ts: step 3 of 7, tirion
+2026-12-19T19:19:23.669Z  verifier    more2-bounds-packages-agents-src-index-ts: step 4 of 7, verify
+2026-12-19T19:19:24.213Z  verifier    more2-bounds-packages-agents-src-index-ts: step 5 of 7, commit
+2026-12-19T19:19:24.230Z  verifier    more2-bounds-packages-agents-src-index-ts: step 6 of 7, gate
+2026-12-19T19:19:24.249Z  reporter    more2-bounds-packages-agents-src-index-ts: step 7 of 7, record
+2026-12-19T19:19:31.395Z  reporter    more2-bounds-packages-agents-src-index-ts: needs_you
+2026-12-19T19:19:32.398Z  planner     more2-bounds-packages-agents-src-planner-ts: step 1 of 7, plan
+2026-12-19T19:19:32.534Z  worker      more2-bounds-packages-agents-src-planner-ts: step 2 of 7, worktree
+2026-12-19T19:19:50.653Z  worker      more2-bounds-packages-agents-src-planner-ts: step 3 of 7, tirion
+2026-12-19T19:21:48.250Z  verifier    more2-bounds-packages-agents-src-planner-ts: step 4 of 7, verify
+2026-12-19T19:22:15.515Z  verifier    more2-bounds-packages-agents-src-planner-ts: step 5 of 7, commit
+2026-12-19T19:22:15.729Z  verifier    more2-bounds-packages-agents-src-planner-ts: step 6 of 7, gate
+2026-12-19T19:22:15.736Z  reporter    more2-bounds-packages-agents-src-planner-ts: step 7 of 7, record
+2026-12-19T19:22:21.478Z  reporter    more2-bounds-packages-agents-src-planner-ts: done
+2026-12-19T19:22:22.509Z  planner     more2-bounds-packages-agents-src-reporter-ts: step 1 of 7, plan
+2026-12-19T19:22:22.634Z  worker      more2-bounds-packages-agents-src-reporter-ts: step 2 of 7, worktree
+2026-12-19T19:22:40.615Z  worker      more2-bounds-packages-agents-src-reporter-ts: step 3 of 7, tirion
+2026-12-19T19:24:46.908Z  verifier    more2-bounds-packages-agents-src-reporter-ts: step 4 of 7, verify
+2026-12-19T19:25:14.096Z  verifier    more2-bounds-packages-agents-src-reporter-ts: step 5 of 7, commit
+2026-12-19T19:25:14.299Z  verifier    more2-bounds-packages-agents-src-reporter-ts: step 6 of 7, gate
+2026-12-19T19:25:14.306Z  reporter    more2-bounds-packages-agents-src-reporter-ts: step 7 of 7, record
+2026-12-19T19:25:20.332Z  reporter    more2-bounds-packages-agents-src-reporter-ts: done
+2026-12-19T19:25:21.817Z  planner     more2-bounds-packages-agents-src-sonar-ts: step 1 of 7, plan
+2026-12-19T19:25:21.943Z  worker      more2-bounds-packages-agents-src-sonar-ts: step 2 of 7, worktree
+2026-12-19T19:25:40.640Z  worker      more2-bounds-packages-agents-src-sonar-ts: step 3 of 7, tirion
+2026-12-19T19:27:45.810Z  verifier    more2-bounds-packages-agents-src-sonar-ts: step 4 of 7, verify
+2026-12-19T19:28:12.699Z  verifier    more2-bounds-packages-agents-src-sonar-ts: step 5 of 7, commit
+2026-12-19T19:28:12.911Z  verifier    more2-bounds-packages-agents-src-sonar-ts: step 6 of 7, gate
+2026-12-19T19:28:12.918Z  reporter    more2-bounds-packages-agents-src-sonar-ts: step 7 of 7, record
+2026-12-19T19:28:18.688Z  reporter    more2-bounds-packages-agents-src-sonar-ts: done
+2026-12-19T19:28:19.973Z  planner     more2-bounds-packages-agents-src-verifier-ts: step 1 of 7, plan
+2026-12-19T19:28:20.087Z  worker      more2-bounds-packages-agents-src-verifier-ts: step 2 of 7, worktree
+2026-12-19T19:28:37.881Z  worker      more2-bounds-packages-agents-src-verifier-ts: step 3 of 7, tirion
+2026-12-19T19:30:32.329Z  verifier    more2-bounds-packages-agents-src-verifier-ts: step 4 of 7, verify
+2026-12-19T19:30:51.138Z  verifier    more2-bounds-packages-agents-src-verifier-ts: step 5 of 7, commit
+2026-12-19T19:30:51.295Z  verifier    more2-bounds-packages-agents-src-verifier-ts: step 6 of 7, gate
+2026-12-19T19:30:51.301Z  reporter    more2-bounds-packages-agents-src-verifier-ts: step 7 of 7, record
+2026-12-19T19:30:55.859Z  reporter    more2-bounds-packages-agents-src-verifier-ts: done
+2026-12-19T19:30:56.849Z  planner     more2-bounds-packages-agents-src-worker-ts: step 1 of 7, plan
+2026-12-19T19:30:56.936Z  worker      more2-bounds-packages-agents-src-worker-ts: step 2 of 7, worktree
+2026-12-19T19:31:09.857Z  worker      more2-bounds-packages-agents-src-worker-ts: step 3 of 7, tirion
+2026-12-19T19:32:30.707Z  verifier    more2-bounds-packages-agents-src-worker-ts: step 4 of 7, verify
+2026-12-19T19:32:48.646Z  verifier    more2-bounds-packages-agents-src-worker-ts: step 5 of 7, commit
+2026-12-19T19:32:48.802Z  verifier    more2-bounds-packages-agents-src-worker-ts: step 6 of 7, gate
+2026-12-19T19:32:48.807Z  reporter    more2-bounds-packages-agents-src-worker-ts: step 7 of 7, record
+2026-12-19T19:32:53.590Z  reporter    more2-bounds-packages-agents-src-worker-ts: done
+2026-12-19T19:32:54.587Z  planner     more2-bounds-packages-api-src-index-ts: step 1 of 7, plan
+2026-12-19T19:32:54.698Z  worker      more2-bounds-packages-api-src-index-ts: step 2 of 7, worktree
+2026-12-19T19:33:09.678Z  worker      more2-bounds-packages-api-src-index-ts: step 3 of 7, tirion
+2026-12-19T19:33:31.024Z  verifier    more2-bounds-packages-api-src-index-ts: step 4 of 7, verify
+2026-12-19T19:33:31.471Z  verifier    more2-bounds-packages-api-src-index-ts: step 5 of 7, commit
+2026-12-19T19:33:31.479Z  verifier    more2-bounds-packages-api-src-index-ts: step 6 of 7, gate
+2026-12-19T19:33:31.486Z  reporter    more2-bounds-packages-api-src-index-ts: step 7 of 7, record
+2026-12-19T19:33:37.490Z  reporter    more2-bounds-packages-api-src-index-ts: needs_you
+2026-12-19T19:33:38.579Z  planner     more2-bounds-packages-api-src-pairing-ts: step 1 of 7, plan
+2026-12-19T19:33:38.683Z  worker      more2-bounds-packages-api-src-pairing-ts: step 2 of 7, worktree
+2026-12-19T19:33:54.228Z  worker      more2-bounds-packages-api-src-pairing-ts: step 3 of 7, tirion
+2026-12-19T19:36:08.633Z  verifier    more2-bounds-packages-api-src-pairing-ts: step 4 of 7, verify
+2026-12-19T19:36:41.453Z  verifier    more2-bounds-packages-api-src-pairing-ts: step 5 of 7, commit
+2026-12-19T19:36:41.738Z  verifier    more2-bounds-packages-api-src-pairing-ts: step 6 of 7, gate
+2026-12-19T19:36:41.749Z  reporter    more2-bounds-packages-api-src-pairing-ts: step 7 of 7, record
+2026-12-19T19:36:48.067Z  reporter    more2-bounds-packages-api-src-pairing-ts: done
+2026-12-19T19:36:49.346Z  planner     more2-bounds-packages-api-src-server-ts: step 1 of 7, plan
+2026-12-19T19:36:49.457Z  worker      more2-bounds-packages-api-src-server-ts: step 2 of 7, worktree
+2026-12-19T19:37:07.610Z  worker      more2-bounds-packages-api-src-server-ts: step 3 of 7, tirion
+2026-12-19T19:39:40.189Z  verifier    more2-bounds-packages-api-src-server-ts: step 4 of 7, verify
+2026-12-19T19:40:08.609Z  verifier    more2-bounds-packages-api-src-server-ts: step 5 of 7, commit
+2026-12-19T19:40:08.856Z  verifier    more2-bounds-packages-api-src-server-ts: step 6 of 7, gate
+2026-12-19T19:40:08.865Z  reporter    more2-bounds-packages-api-src-server-ts: step 7 of 7, record
+2026-12-19T19:40:14.795Z  reporter    more2-bounds-packages-api-src-server-ts: done
+2026-12-19T19:40:16.379Z  planner     more2-bounds-packages-awake-src-awake-ts: step 1 of 7, plan
+2026-12-19T19:40:16.510Z  worker      more2-bounds-packages-awake-src-awake-ts: step 2 of 7, worktree
+2026-12-19T19:40:35.510Z  worker      more2-bounds-packages-awake-src-awake-ts: step 3 of 7, tirion
+2026-12-19T19:41:47.950Z  verifier    more2-bounds-packages-awake-src-awake-ts: step 4 of 7, verify
+2026-12-19T19:42:18.028Z  verifier    more2-bounds-packages-awake-src-awake-ts: step 5 of 7, commit
+2026-12-19T19:42:18.279Z  verifier    more2-bounds-packages-awake-src-awake-ts: step 6 of 7, gate
+2026-12-19T19:42:18.287Z  reporter    more2-bounds-packages-awake-src-awake-ts: step 7 of 7, record
+2026-12-19T19:42:24.694Z  reporter    more2-bounds-packages-awake-src-awake-ts: done
+2026-12-19T19:42:26.016Z  planner     more2-bounds-packages-awake-src-index-ts: step 1 of 7, plan
+2026-12-19T19:42:26.144Z  worker      more2-bounds-packages-awake-src-index-ts: step 2 of 7, worktree
+2026-12-19T19:42:44.986Z  worker      more2-bounds-packages-awake-src-index-ts: step 3 of 7, tirion
+2026-12-19T19:43:58.928Z  verifier    more2-bounds-packages-awake-src-index-ts: step 4 of 7, verify
+2026-12-19T19:44:26.724Z  verifier    more2-bounds-packages-awake-src-index-ts: step 5 of 7, commit
+2026-12-19T19:44:26.985Z  verifier    more2-bounds-packages-awake-src-index-ts: step 6 of 7, gate
+2026-12-19T19:44:26.995Z  reporter    more2-bounds-packages-awake-src-index-ts: step 7 of 7, record
+2026-12-19T19:44:33.681Z  reporter    more2-bounds-packages-awake-src-index-ts: done
+2026-12-19T19:44:35.095Z  planner     more2-bounds-packages-awake-src-power-ts: step 1 of 7, plan
+2026-12-19T19:44:35.219Z  worker      more2-bounds-packages-awake-src-power-ts: step 2 of 7, worktree
+2026-12-19T19:44:55.196Z  worker      more2-bounds-packages-awake-src-power-ts: step 3 of 7, tirion
+2026-12-19T19:46:13.521Z  verifier    more2-bounds-packages-awake-src-power-ts: step 4 of 7, verify
+2026-12-19T19:46:44.169Z  verifier    more2-bounds-packages-awake-src-power-ts: step 5 of 7, commit
+2026-12-19T19:46:44.508Z  verifier    more2-bounds-packages-awake-src-power-ts: step 6 of 7, gate
+2026-12-19T19:46:44.523Z  reporter    more2-bounds-packages-awake-src-power-ts: step 7 of 7, record
+2026-12-19T19:46:52.699Z  reporter    more2-bounds-packages-awake-src-power-ts: done
+2026-12-19T19:46:54.241Z  planner     more2-bounds-packages-awake-src-runner-ts: step 1 of 7, plan
+2026-12-19T19:46:54.361Z  worker      more2-bounds-packages-awake-src-runner-ts: step 2 of 7, worktree
+2026-12-19T19:47:14.272Z  worker      more2-bounds-packages-awake-src-runner-ts: step 3 of 7, tirion
+2026-12-19T19:49:56.459Z  verifier    more2-bounds-packages-awake-src-runner-ts: step 4 of 7, verify
+2026-12-19T19:50:26.932Z  verifier    more2-bounds-packages-awake-src-runner-ts: step 5 of 7, commit
+2026-12-19T19:50:27.201Z  verifier    more2-bounds-packages-awake-src-runner-ts: step 6 of 7, gate
+2026-12-19T19:50:27.210Z  reporter    more2-bounds-packages-awake-src-runner-ts: step 7 of 7, record
+2026-12-19T19:50:33.220Z  reporter    more2-bounds-packages-awake-src-runner-ts: done
+2026-12-19T19:50:34.449Z  planner     more2-bounds-packages-budget-src-index-ts: step 1 of 7, plan
+2026-12-19T19:50:34.580Z  worker      more2-bounds-packages-budget-src-index-ts: step 2 of 7, worktree
+2026-12-19T19:50:52.502Z  worker      more2-bounds-packages-budget-src-index-ts: step 3 of 7, tirion
+2026-12-19T19:52:56.130Z  verifier    more2-bounds-packages-budget-src-index-ts: step 4 of 7, verify
+2026-12-19T19:53:25.913Z  verifier    more2-bounds-packages-budget-src-index-ts: step 5 of 7, commit
+2026-12-19T19:53:26.166Z  verifier    more2-bounds-packages-budget-src-index-ts: step 6 of 7, gate
+2026-12-19T19:53:26.176Z  reporter    more2-bounds-packages-budget-src-index-ts: step 7 of 7, record
+2026-12-19T19:53:32.709Z  reporter    more2-bounds-packages-budget-src-index-ts: done
+2026-12-19T19:53:34.162Z  planner     more2-bounds-packages-cli-src-index-ts: step 1 of 7, plan
+2026-12-19T19:53:34.288Z  worker      more2-bounds-packages-cli-src-index-ts: step 2 of 7, worktree
+2026-12-19T19:53:55.292Z  worker      more2-bounds-packages-cli-src-index-ts: step 3 of 7, tirion
+2026-12-19T19:54:34.667Z  verifier    more2-bounds-packages-cli-src-index-ts: step 4 of 7, verify
+2026-12-19T19:54:35.250Z  verifier    more2-bounds-packages-cli-src-index-ts: step 5 of 7, commit
+2026-12-19T19:54:35.258Z  verifier    more2-bounds-packages-cli-src-index-ts: step 6 of 7, gate
+2026-12-19T19:54:35.266Z  reporter    more2-bounds-packages-cli-src-index-ts: step 7 of 7, record
+2026-12-19T19:54:42.296Z  reporter    more2-bounds-packages-cli-src-index-ts: needs_you
+2026-12-19T19:54:43.861Z  planner     more2-bounds-packages-daemon-src-chaos-ts: step 1 of 7, plan
+2026-12-19T19:54:43.986Z  worker      more2-bounds-packages-daemon-src-chaos-ts: step 2 of 7, worktree
+2026-12-19T19:55:05.585Z  worker      more2-bounds-packages-daemon-src-chaos-ts: step 3 of 7, tirion
+2026-12-19T19:57:04.155Z  verifier    more2-bounds-packages-daemon-src-chaos-ts: step 4 of 7, verify
+2026-12-19T19:57:35.138Z  verifier    more2-bounds-packages-daemon-src-chaos-ts: step 5 of 7, commit
+2026-12-19T19:57:35.428Z  verifier    more2-bounds-packages-daemon-src-chaos-ts: step 6 of 7, gate
+2026-12-19T19:57:35.436Z  reporter    more2-bounds-packages-daemon-src-chaos-ts: step 7 of 7, record
+2026-12-19T19:57:42.276Z  reporter    more2-bounds-packages-daemon-src-chaos-ts: done
+2026-12-19T19:57:44.308Z  planner     more2-bounds-packages-daemon-src-inbox-ts: step 1 of 7, plan
+2026-12-19T19:57:44.449Z  worker      more2-bounds-packages-daemon-src-inbox-ts: step 2 of 7, worktree
+2026-12-19T19:58:03.419Z  worker      more2-bounds-packages-daemon-src-inbox-ts: step 3 of 7, tirion
+2026-12-19T20:05:14.717Z  verifier    more2-bounds-packages-daemon-src-inbox-ts: step 4 of 7, verify
+2026-12-19T20:05:44.011Z  verifier    more2-bounds-packages-daemon-src-inbox-ts: step 5 of 7, commit
+2026-12-19T20:05:44.268Z  verifier    more2-bounds-packages-daemon-src-inbox-ts: step 6 of 7, gate
+2026-12-19T20:05:44.277Z  reporter    more2-bounds-packages-daemon-src-inbox-ts: step 7 of 7, record
+2026-12-19T20:05:50.695Z  reporter    more2-bounds-packages-daemon-src-inbox-ts: done
+2026-12-19T20:05:52.152Z  planner     more2-bounds-packages-daemon-src-index-ts: step 1 of 7, plan
+2026-12-19T20:05:52.286Z  worker      more2-bounds-packages-daemon-src-index-ts: step 2 of 7, worktree
+2026-12-19T20:06:06.013Z  worker      more2-bounds-packages-daemon-src-index-ts: step 3 of 7, tirion
+2026-12-19T20:06:26.274Z  verifier    more2-bounds-packages-daemon-src-index-ts: step 4 of 7, verify
+2026-12-19T20:06:26.575Z  verifier    more2-bounds-packages-daemon-src-index-ts: step 5 of 7, commit
+2026-12-19T20:06:26.580Z  verifier    more2-bounds-packages-daemon-src-index-ts: step 6 of 7, gate
+2026-12-19T20:06:26.586Z  reporter    more2-bounds-packages-daemon-src-index-ts: step 7 of 7, record
+2026-12-19T20:06:31.189Z  reporter    more2-bounds-packages-daemon-src-index-ts: needs_you
+2026-12-19T20:06:31.752Z  planner     more2-bounds-packages-daemon-src-ledger-ts: step 1 of 7, plan
+2026-12-19T20:06:31.811Z  worker      more2-bounds-packages-daemon-src-ledger-ts: step 2 of 7, worktree
+2026-12-19T20:06:41.008Z  worker      more2-bounds-packages-daemon-src-ledger-ts: step 3 of 7, tirion
+2026-12-19T20:07:43.509Z  verifier    more2-bounds-packages-daemon-src-ledger-ts: step 4 of 7, verify
+2026-12-19T20:07:56.262Z  verifier    more2-bounds-packages-daemon-src-ledger-ts: step 5 of 7, commit
+2026-12-19T20:07:56.371Z  verifier    more2-bounds-packages-daemon-src-ledger-ts: step 6 of 7, gate
+2026-12-19T20:07:56.375Z  reporter    more2-bounds-packages-daemon-src-ledger-ts: step 7 of 7, record
+2026-12-19T20:08:00.057Z  reporter    more2-bounds-packages-daemon-src-ledger-ts: done
+2026-12-19T20:08:00.669Z  planner     more2-bounds-packages-daemon-src-lock-ts: step 1 of 7, plan
+2026-12-19T20:08:00.725Z  worker      more2-bounds-packages-daemon-src-lock-ts: step 2 of 7, worktree
+2026-12-19T20:08:10.561Z  worker      more2-bounds-packages-daemon-src-lock-ts: step 3 of 7, tirion
+2026-12-19T20:09:29.143Z  verifier    more2-bounds-packages-daemon-src-lock-ts: step 4 of 7, verify
+2026-12-19T20:09:41.780Z  verifier    more2-bounds-packages-daemon-src-lock-ts: step 5 of 7, commit
+2026-12-19T20:09:41.886Z  verifier    more2-bounds-packages-daemon-src-lock-ts: step 6 of 7, gate
+2026-12-19T20:09:41.891Z  reporter    more2-bounds-packages-daemon-src-lock-ts: step 7 of 7, record
+2026-12-19T20:09:45.558Z  reporter    more2-bounds-packages-daemon-src-lock-ts: done
+2026-12-19T20:09:46.170Z  planner     more2-bounds-packages-daemon-src-log-ts: step 1 of 7, plan
+2026-12-19T20:09:46.273Z  worker      more2-bounds-packages-daemon-src-log-ts: step 2 of 7, worktree
+2026-12-19T20:10:07.707Z  worker      more2-bounds-packages-daemon-src-log-ts: step 3 of 7, tirion
+2026-12-19T20:11:38.530Z  verifier    more2-bounds-packages-daemon-src-log-ts: step 4 of 7, verify
+2026-12-19T20:11:51.025Z  verifier    more2-bounds-packages-daemon-src-log-ts: step 5 of 7, commit
+2026-12-19T20:11:51.129Z  verifier    more2-bounds-packages-daemon-src-log-ts: step 6 of 7, gate
+2026-12-19T20:11:51.133Z  reporter    more2-bounds-packages-daemon-src-log-ts: step 7 of 7, record
+2026-12-19T20:11:54.782Z  reporter    more2-bounds-packages-daemon-src-log-ts: done
+2026-12-19T20:11:55.429Z  planner     more2-bounds-packages-daemon-src-night-ts: step 1 of 7, plan
+2026-12-19T20:11:55.491Z  worker      more2-bounds-packages-daemon-src-night-ts: step 2 of 7, worktree
+2026-12-19T20:12:11.327Z  worker      more2-bounds-packages-daemon-src-night-ts: step 3 of 7, tirion
+2026-12-19T20:13:28.324Z  verifier    more2-bounds-packages-daemon-src-night-ts: step 4 of 7, verify
+2026-12-19T20:13:39.714Z  verifier    more2-bounds-packages-daemon-src-night-ts: step 5 of 7, commit
+2026-12-19T20:13:39.809Z  verifier    more2-bounds-packages-daemon-src-night-ts: step 6 of 7, gate
+2026-12-19T20:13:39.812Z  reporter    more2-bounds-packages-daemon-src-night-ts: step 7 of 7, record
+2026-12-19T20:13:42.782Z  reporter    more2-bounds-packages-daemon-src-night-ts: done
+2026-12-19T20:13:43.262Z  planner     more2-bounds-packages-daemon-src-stop-ts: step 1 of 7, plan
+2026-12-19T20:13:43.306Z  worker      more2-bounds-packages-daemon-src-stop-ts: step 2 of 7, worktree
+2026-12-19T20:13:52.618Z  worker      more2-bounds-packages-daemon-src-stop-ts: step 3 of 7, tirion
+2026-12-19T20:17:03.078Z  verifier    more2-bounds-packages-daemon-src-stop-ts: step 4 of 7, verify
+2026-12-19T20:17:14.663Z  verifier    more2-bounds-packages-daemon-src-stop-ts: step 5 of 7, commit
+2026-12-19T20:17:14.756Z  verifier    more2-bounds-packages-daemon-src-stop-ts: step 6 of 7, gate
+2026-12-19T20:17:14.760Z  reporter    more2-bounds-packages-daemon-src-stop-ts: step 7 of 7, record
+2026-12-19T20:17:17.530Z  reporter    more2-bounds-packages-daemon-src-stop-ts: done
+2026-12-19T20:17:18.022Z  planner     more2-bounds-packages-daemon-src-task-ts: step 1 of 7, plan
+2026-12-19T20:17:18.068Z  worker      more2-bounds-packages-daemon-src-task-ts: step 2 of 7, worktree
+2026-12-19T20:17:26.718Z  worker      more2-bounds-packages-daemon-src-task-ts: step 3 of 7, tirion
+2026-12-19T20:18:44.039Z  verifier    more2-bounds-packages-daemon-src-task-ts: step 4 of 7, verify
+2026-12-19T20:18:55.205Z  verifier    more2-bounds-packages-daemon-src-task-ts: step 5 of 7, commit
+2026-12-19T20:18:55.294Z  verifier    more2-bounds-packages-daemon-src-task-ts: step 6 of 7, gate
+2026-12-19T20:18:55.298Z  reporter    more2-bounds-packages-daemon-src-task-ts: step 7 of 7, record
+2026-12-19T20:18:58.128Z  reporter    more2-bounds-packages-daemon-src-task-ts: done
+2026-12-19T20:18:58.637Z  planner     more2-bounds-packages-policy-src-index-ts: step 1 of 7, plan
+2026-12-19T20:18:58.689Z  worker      more2-bounds-packages-policy-src-index-ts: step 2 of 7, worktree
+2026-12-19T20:19:07.539Z  worker      more2-bounds-packages-policy-src-index-ts: step 3 of 7, tirion
+2026-12-19T20:20:20.297Z  verifier    more2-bounds-packages-policy-src-index-ts: step 4 of 7, verify
+2026-12-19T20:20:20.593Z  verifier    more2-bounds-packages-policy-src-index-ts: step 5 of 7, commit
+2026-12-19T20:20:20.596Z  verifier    more2-bounds-packages-policy-src-index-ts: step 6 of 7, gate
+2026-12-19T20:20:20.599Z  reporter    more2-bounds-packages-policy-src-index-ts: step 7 of 7, record
+2026-12-19T20:20:23.962Z  reporter    more2-bounds-packages-policy-src-index-ts: blocked
+2026-12-19T20:20:24.453Z  planner     more2-compat-packages-agents-src-config-ts: step 1 of 7, plan
+2026-12-19T20:20:24.500Z  worker      more2-compat-packages-agents-src-config-ts: step 2 of 7, worktree
+2026-12-19T20:20:33.150Z  worker      more2-compat-packages-agents-src-config-ts: step 3 of 7, tirion
+2026-12-19T20:21:39.405Z  verifier    more2-compat-packages-agents-src-config-ts: step 4 of 7, verify
+2026-12-19T20:21:50.618Z  verifier    more2-compat-packages-agents-src-config-ts: step 5 of 7, commit
+2026-12-19T20:21:50.707Z  verifier    more2-compat-packages-agents-src-config-ts: step 6 of 7, gate
+2026-12-19T20:21:50.710Z  reporter    more2-compat-packages-agents-src-config-ts: step 7 of 7, record
+2026-12-19T20:21:53.646Z  reporter    more2-compat-packages-agents-src-config-ts: done
+2026-12-19T20:21:54.163Z  planner     more2-compat-packages-agents-src-dispatcher-ts: step 1 of 7, plan
+2026-12-19T20:21:54.213Z  worker      more2-compat-packages-agents-src-dispatcher-ts: step 2 of 7, worktree
+2026-12-19T20:22:03.287Z  worker      more2-compat-packages-agents-src-dispatcher-ts: step 3 of 7, tirion
+2026-12-19T20:23:12.713Z  verifier    more2-compat-packages-agents-src-dispatcher-ts: step 4 of 7, verify
+2026-12-19T20:23:24.186Z  verifier    more2-compat-packages-agents-src-dispatcher-ts: step 5 of 7, commit
+2026-12-19T20:23:24.304Z  verifier    more2-compat-packages-agents-src-dispatcher-ts: step 6 of 7, gate
+2026-12-19T20:23:24.308Z  reporter    more2-compat-packages-agents-src-dispatcher-ts: step 7 of 7, record
+2026-12-19T20:23:28.159Z  reporter    more2-compat-packages-agents-src-dispatcher-ts: done
+2026-12-19T20:23:28.652Z  planner     more2-compat-packages-agents-src-exec-ts: step 1 of 7, plan
+2026-12-19T20:23:28.801Z  worker      more2-compat-packages-agents-src-exec-ts: step 2 of 7, worktree
+2026-12-19T20:23:52.434Z  worker      more2-compat-packages-agents-src-exec-ts: step 3 of 7, tirion
+2026-12-19T20:25:10.480Z  verifier    more2-compat-packages-agents-src-exec-ts: step 4 of 7, verify
+2026-12-19T20:25:21.609Z  verifier    more2-compat-packages-agents-src-exec-ts: step 5 of 7, commit
+2026-12-19T20:25:21.698Z  verifier    more2-compat-packages-agents-src-exec-ts: step 6 of 7, gate
+2026-12-19T20:25:21.702Z  reporter    more2-compat-packages-agents-src-exec-ts: step 7 of 7, record
+2026-12-19T20:25:24.633Z  reporter    more2-compat-packages-agents-src-exec-ts: done
+2026-12-19T20:25:25.187Z  planner     more2-compat-packages-agents-src-gate-ts: step 1 of 7, plan
+2026-12-19T20:25:25.241Z  worker      more2-compat-packages-agents-src-gate-ts: step 2 of 7, worktree
+2026-12-19T20:25:34.614Z  worker      more2-compat-packages-agents-src-gate-ts: step 3 of 7, tirion
+2026-12-19T20:26:36.763Z  verifier    more2-compat-packages-agents-src-gate-ts: step 4 of 7, verify
+2026-12-19T20:26:47.978Z  verifier    more2-compat-packages-agents-src-gate-ts: step 5 of 7, commit
+2026-12-19T20:26:48.074Z  verifier    more2-compat-packages-agents-src-gate-ts: step 6 of 7, gate
+2026-12-19T20:26:48.077Z  reporter    more2-compat-packages-agents-src-gate-ts: step 7 of 7, record
+2026-12-19T20:26:51.067Z  reporter    more2-compat-packages-agents-src-gate-ts: done
+2026-12-19T20:26:51.546Z  planner     more2-compat-packages-agents-src-git-ts: step 1 of 7, plan
+2026-12-19T20:26:51.598Z  worker      more2-compat-packages-agents-src-git-ts: step 2 of 7, worktree
+2026-12-19T20:27:00.967Z  worker      more2-compat-packages-agents-src-git-ts: step 3 of 7, tirion
+2026-12-19T20:28:16.423Z  verifier    more2-compat-packages-agents-src-git-ts: step 4 of 7, verify
+2026-12-19T20:28:28.888Z  verifier    more2-compat-packages-agents-src-git-ts: step 5 of 7, commit
+2026-12-19T20:28:28.984Z  verifier    more2-compat-packages-agents-src-git-ts: step 6 of 7, gate
+2026-12-19T20:28:28.988Z  reporter    more2-compat-packages-agents-src-git-ts: step 7 of 7, record
+2026-12-19T20:28:31.918Z  reporter    more2-compat-packages-agents-src-git-ts: done
+2026-12-19T20:28:32.415Z  planner     more2-compat-packages-agents-src-goals-ts: step 1 of 7, plan
+2026-12-19T20:28:32.462Z  worker      more2-compat-packages-agents-src-goals-ts: step 2 of 7, worktree
+2026-12-19T20:28:41.268Z  worker      more2-compat-packages-agents-src-goals-ts: step 3 of 7, tirion
+2026-12-19T20:30:02.569Z  verifier    more2-compat-packages-agents-src-goals-ts: step 4 of 7, verify
+2026-12-19T20:30:14.024Z  verifier    more2-compat-packages-agents-src-goals-ts: step 5 of 7, commit
+2026-12-19T20:30:14.114Z  verifier    more2-compat-packages-agents-src-goals-ts: step 6 of 7, gate
+2026-12-19T20:30:14.118Z  reporter    more2-compat-packages-agents-src-goals-ts: step 7 of 7, record
+2026-12-19T20:30:17.009Z  reporter    more2-compat-packages-agents-src-goals-ts: done
+2026-12-19T20:30:17.527Z  planner     more2-compat-packages-agents-src-index-ts: step 1 of 7, plan
+2026-12-19T20:30:17.579Z  worker      more2-compat-packages-agents-src-index-ts: step 2 of 7, worktree
+2026-12-19T20:30:26.763Z  worker      more2-compat-packages-agents-src-index-ts: step 3 of 7, tirion
+2026-12-19T20:31:35.013Z  verifier    more2-compat-packages-agents-src-index-ts: step 4 of 7, verify
+2026-12-19T20:31:45.877Z  verifier    more2-compat-packages-agents-src-index-ts: step 5 of 7, commit
+2026-12-19T20:31:45.967Z  verifier    more2-compat-packages-agents-src-index-ts: step 6 of 7, gate
+2026-12-19T20:31:45.970Z  reporter    more2-compat-packages-agents-src-index-ts: step 7 of 7, record
+2026-12-19T20:31:48.901Z  reporter    more2-compat-packages-agents-src-index-ts: done
+2026-12-19T20:31:49.441Z  planner     more2-compat-packages-agents-src-planner-ts: step 1 of 7, plan
+2026-12-19T20:31:49.488Z  worker      more2-compat-packages-agents-src-planner-ts: step 2 of 7, worktree
+2026-12-19T20:31:58.352Z  worker      more2-compat-packages-agents-src-planner-ts: step 3 of 7, tirion
+2026-12-19T20:33:10.197Z  verifier    more2-compat-packages-agents-src-planner-ts: step 4 of 7, verify
+2026-12-19T20:33:21.200Z  verifier    more2-compat-packages-agents-src-planner-ts: step 5 of 7, commit
+2026-12-19T20:33:21.289Z  verifier    more2-compat-packages-agents-src-planner-ts: step 6 of 7, gate
+2026-12-19T20:33:21.292Z  reporter    more2-compat-packages-agents-src-planner-ts: step 7 of 7, record
+2026-12-19T20:33:24.216Z  reporter    more2-compat-packages-agents-src-planner-ts: done
+2026-12-19T20:33:24.711Z  planner     more2-compat-packages-agents-src-reporter-ts: step 1 of 7, plan
+2026-12-19T20:33:24.758Z  worker      more2-compat-packages-agents-src-reporter-ts: step 2 of 7, worktree
+2026-12-19T20:33:33.515Z  worker      more2-compat-packages-agents-src-reporter-ts: step 3 of 7, tirion
+2026-12-19T20:34:42.580Z  verifier    more2-compat-packages-agents-src-reporter-ts: step 4 of 7, verify
+2026-12-19T20:34:55.165Z  verifier    more2-compat-packages-agents-src-reporter-ts: step 5 of 7, commit
+2026-12-19T20:34:55.267Z  verifier    more2-compat-packages-agents-src-reporter-ts: step 6 of 7, gate
+2026-12-19T20:34:55.271Z  reporter    more2-compat-packages-agents-src-reporter-ts: step 7 of 7, record
+2026-12-19T20:34:58.782Z  reporter    more2-compat-packages-agents-src-reporter-ts: done
+2026-12-19T20:34:59.382Z  planner     more2-compat-packages-agents-src-sonar-ts: step 1 of 7, plan
+2026-12-19T20:34:59.437Z  worker      more2-compat-packages-agents-src-sonar-ts: step 2 of 7, worktree
+2026-12-19T20:35:08.664Z  worker      more2-compat-packages-agents-src-sonar-ts: step 3 of 7, tirion
+2026-12-19T20:36:17.676Z  verifier    more2-compat-packages-agents-src-sonar-ts: step 4 of 7, verify
+2026-12-19T20:36:30.518Z  verifier    more2-compat-packages-agents-src-sonar-ts: step 5 of 7, commit
+2026-12-19T20:36:30.623Z  verifier    more2-compat-packages-agents-src-sonar-ts: step 6 of 7, gate
+2026-12-19T20:36:30.627Z  reporter    more2-compat-packages-agents-src-sonar-ts: step 7 of 7, record
+2026-12-19T20:36:34.225Z  reporter    more2-compat-packages-agents-src-sonar-ts: done
+2026-12-19T20:36:34.803Z  planner     more2-compat-packages-agents-src-verifier-ts: step 1 of 7, plan
+2026-12-19T20:36:34.860Z  worker      more2-compat-packages-agents-src-verifier-ts: step 2 of 7, worktree
+2026-12-19T20:36:44.191Z  worker      more2-compat-packages-agents-src-verifier-ts: step 3 of 7, tirion
+2026-12-19T20:38:08.195Z  verifier    more2-compat-packages-agents-src-verifier-ts: step 4 of 7, verify
+2026-12-19T20:38:08.606Z  verifier    more2-compat-packages-agents-src-verifier-ts: step 5 of 7, commit
+2026-12-19T20:38:08.610Z  verifier    more2-compat-packages-agents-src-verifier-ts: step 6 of 7, gate
+2026-12-19T20:38:08.619Z  reporter    more2-compat-packages-agents-src-verifier-ts: step 7 of 7, record
+2026-12-19T20:38:13.573Z  reporter    more2-compat-packages-agents-src-verifier-ts: blocked
+2026-12-19T20:38:14.156Z  planner     more2-compat-packages-agents-src-worker-ts: step 1 of 7, plan
+2026-12-19T20:38:14.261Z  worker      more2-compat-packages-agents-src-worker-ts: step 2 of 7, worktree
+2026-12-19T20:38:40.130Z  worker      more2-compat-packages-agents-src-worker-ts: step 3 of 7, tirion
+2026-12-19T20:39:57.522Z  verifier    more2-compat-packages-agents-src-worker-ts: step 4 of 7, verify
+2026-12-19T20:40:10.345Z  verifier    more2-compat-packages-agents-src-worker-ts: step 5 of 7, commit
+2026-12-19T20:40:10.454Z  verifier    more2-compat-packages-agents-src-worker-ts: step 6 of 7, gate
+2026-12-19T20:40:10.458Z  reporter    more2-compat-packages-agents-src-worker-ts: step 7 of 7, record
+2026-12-19T20:40:14.225Z  reporter    more2-compat-packages-agents-src-worker-ts: done
+2026-12-19T20:40:14.853Z  planner     more2-compat-packages-api-src-index-ts: step 1 of 7, plan
+2026-12-19T20:40:14.913Z  worker      more2-compat-packages-api-src-index-ts: step 2 of 7, worktree
+2026-12-19T20:40:25.083Z  worker      more2-compat-packages-api-src-index-ts: step 3 of 7, tirion
+2026-12-19T20:42:01.930Z  verifier    more2-compat-packages-api-src-index-ts: step 4 of 7, verify
+2026-12-19T20:42:15.043Z  verifier    more2-compat-packages-api-src-index-ts: step 5 of 7, commit
+2026-12-19T20:42:15.150Z  verifier    more2-compat-packages-api-src-index-ts: step 6 of 7, gate
+2026-12-19T20:42:15.154Z  reporter    more2-compat-packages-api-src-index-ts: step 7 of 7, record
+2026-12-19T20:42:18.751Z  reporter    more2-compat-packages-api-src-index-ts: done
+2026-12-19T20:42:19.385Z  planner     more2-compat-packages-api-src-pairing-ts: step 1 of 7, plan
+2026-12-19T20:42:19.445Z  worker      more2-compat-packages-api-src-pairing-ts: step 2 of 7, worktree
+2026-12-19T20:42:29.952Z  worker      more2-compat-packages-api-src-pairing-ts: step 3 of 7, tirion
+2026-12-19T20:43:43.464Z  verifier    more2-compat-packages-api-src-pairing-ts: step 4 of 7, verify
+2026-12-19T20:43:56.899Z  verifier    more2-compat-packages-api-src-pairing-ts: step 5 of 7, commit
+2026-12-19T20:43:57.080Z  verifier    more2-compat-packages-api-src-pairing-ts: step 6 of 7, gate
+2026-12-19T20:43:57.087Z  reporter    more2-compat-packages-api-src-pairing-ts: step 7 of 7, record
+2026-12-19T20:44:00.808Z  reporter    more2-compat-packages-api-src-pairing-ts: done
+2026-12-19T20:44:01.440Z  planner     more2-compat-packages-api-src-server-ts: step 1 of 7, plan
+2026-12-19T20:44:01.506Z  worker      more2-compat-packages-api-src-server-ts: step 2 of 7, worktree
+2026-12-19T20:44:12.995Z  worker      more2-compat-packages-api-src-server-ts: step 3 of 7, tirion
+2026-12-19T20:45:46.496Z  verifier    more2-compat-packages-api-src-server-ts: step 4 of 7, verify
+2026-12-19T20:45:59.014Z  verifier    more2-compat-packages-api-src-server-ts: step 5 of 7, commit
+2026-12-19T20:45:59.122Z  verifier    more2-compat-packages-api-src-server-ts: step 6 of 7, gate
+2026-12-19T20:45:59.127Z  reporter    more2-compat-packages-api-src-server-ts: step 7 of 7, record
+2026-12-19T20:46:02.626Z  reporter    more2-compat-packages-api-src-server-ts: done
+2026-12-19T20:46:03.235Z  planner     more2-compat-packages-awake-src-awake-ts: step 1 of 7, plan
+2026-12-19T20:46:03.289Z  worker      more2-compat-packages-awake-src-awake-ts: step 2 of 7, worktree
+2026-12-19T20:46:12.598Z  worker      more2-compat-packages-awake-src-awake-ts: step 3 of 7, tirion
+2026-12-19T20:47:36.169Z  verifier    more2-compat-packages-awake-src-awake-ts: step 4 of 7, verify
+2026-12-19T20:47:48.468Z  verifier    more2-compat-packages-awake-src-awake-ts: step 5 of 7, commit
+2026-12-19T20:47:48.573Z  verifier    more2-compat-packages-awake-src-awake-ts: step 6 of 7, gate
+2026-12-19T20:47:48.577Z  reporter    more2-compat-packages-awake-src-awake-ts: step 7 of 7, record
+2026-12-19T20:47:52.073Z  reporter    more2-compat-packages-awake-src-awake-ts: done
+2026-12-19T20:47:52.657Z  planner     more2-compat-packages-awake-src-index-ts: step 1 of 7, plan
+2026-12-19T20:47:52.714Z  worker      more2-compat-packages-awake-src-index-ts: step 2 of 7, worktree
+2026-12-19T20:48:02.702Z  worker      more2-compat-packages-awake-src-index-ts: step 3 of 7, tirion
+2026-12-19T20:48:16.743Z  verifier    more2-compat-packages-awake-src-index-ts: step 4 of 7, verify
+2026-12-19T20:48:16.959Z  verifier    more2-compat-packages-awake-src-index-ts: step 5 of 7, commit
+2026-12-19T20:48:16.964Z  verifier    more2-compat-packages-awake-src-index-ts: step 6 of 7, gate
+2026-12-19T20:48:16.968Z  reporter    more2-compat-packages-awake-src-index-ts: step 7 of 7, record
+2026-12-19T20:48:20.015Z  reporter    more2-compat-packages-awake-src-index-ts: needs_you
+2026-12-19T20:48:20.556Z  planner     more2-compat-packages-awake-src-power-ts: step 1 of 7, plan
+2026-12-19T20:48:20.602Z  worker      more2-compat-packages-awake-src-power-ts: step 2 of 7, worktree
+2026-12-19T20:48:29.814Z  worker      more2-compat-packages-awake-src-power-ts: step 3 of 7, tirion
+2026-12-19T20:49:32.346Z  verifier    more2-compat-packages-awake-src-power-ts: step 4 of 7, verify
+2026-12-19T20:49:47.240Z  verifier    more2-compat-packages-awake-src-power-ts: step 5 of 7, commit
+2026-12-19T20:49:47.385Z  verifier    more2-compat-packages-awake-src-power-ts: step 6 of 7, gate
+2026-12-19T20:49:47.391Z  reporter    more2-compat-packages-awake-src-power-ts: step 7 of 7, record
+2026-12-19T20:49:51.942Z  reporter    more2-compat-packages-awake-src-power-ts: done
+2026-12-19T20:49:52.677Z  planner     more2-compat-packages-awake-src-runner-ts: step 1 of 7, plan
+2026-12-19T20:49:52.747Z  worker      more2-compat-packages-awake-src-runner-ts: step 2 of 7, worktree
+2026-12-19T20:50:04.619Z  worker      more2-compat-packages-awake-src-runner-ts: step 3 of 7, tirion
+2026-12-19T20:51:19.656Z  verifier    more2-compat-packages-awake-src-runner-ts: step 4 of 7, verify
+2026-12-19T20:51:32.237Z  verifier    more2-compat-packages-awake-src-runner-ts: step 5 of 7, commit
+2026-12-19T20:51:32.355Z  verifier    more2-compat-packages-awake-src-runner-ts: step 6 of 7, gate
+2026-12-19T20:51:32.368Z  reporter    more2-compat-packages-awake-src-runner-ts: step 7 of 7, record
+2026-12-19T20:51:37.410Z  reporter    more2-compat-packages-awake-src-runner-ts: done
+2026-12-19T20:51:37.938Z  planner     more2-compat-packages-budget-src-index-ts: step 1 of 7, plan
+2026-12-19T20:51:38.049Z  worker      more2-compat-packages-budget-src-index-ts: step 2 of 7, worktree
+2026-12-19T20:51:55.915Z  worker      more2-compat-packages-budget-src-index-ts: step 3 of 7, tirion
+2026-12-19T20:52:46.053Z  verifier    more2-compat-packages-budget-src-index-ts: step 4 of 7, verify
+2026-12-19T20:52:59.706Z  verifier    more2-compat-packages-budget-src-index-ts: step 5 of 7, commit
+2026-12-19T20:52:59.820Z  verifier    more2-compat-packages-budget-src-index-ts: step 6 of 7, gate
+2026-12-19T20:52:59.826Z  reporter    more2-compat-packages-budget-src-index-ts: step 7 of 7, record
+2026-12-19T20:53:03.588Z  reporter    more2-compat-packages-budget-src-index-ts: done
+2026-12-19T20:53:04.367Z  planner     more2-compat-packages-cli-src-index-ts: step 1 of 7, plan
+2026-12-19T20:53:04.461Z  worker      more2-compat-packages-cli-src-index-ts: step 2 of 7, worktree
+2026-12-19T20:53:14.889Z  worker      more2-compat-packages-cli-src-index-ts: step 3 of 7, tirion
+2026-12-19T20:53:39.835Z  verifier    more2-compat-packages-cli-src-index-ts: step 4 of 7, verify
+2026-12-19T20:53:40.107Z  verifier    more2-compat-packages-cli-src-index-ts: step 5 of 7, commit
+2026-12-19T20:53:40.111Z  verifier    more2-compat-packages-cli-src-index-ts: step 6 of 7, gate
+2026-12-19T20:53:40.116Z  reporter    more2-compat-packages-cli-src-index-ts: step 7 of 7, record
+2026-12-19T20:53:44.015Z  reporter    more2-compat-packages-cli-src-index-ts: needs_you
+2026-12-19T20:53:44.591Z  planner     more2-compat-packages-daemon-src-chaos-ts: step 1 of 7, plan
+2026-12-19T20:53:44.645Z  worker      more2-compat-packages-daemon-src-chaos-ts: step 2 of 7, worktree
+2026-12-19T20:53:54.280Z  worker      more2-compat-packages-daemon-src-chaos-ts: step 3 of 7, tirion
+2026-12-19T20:55:21.660Z  verifier    more2-compat-packages-daemon-src-chaos-ts: step 4 of 7, verify
+2026-12-19T20:55:34.506Z  verifier    more2-compat-packages-daemon-src-chaos-ts: step 5 of 7, commit
+2026-12-19T20:55:34.628Z  verifier    more2-compat-packages-daemon-src-chaos-ts: step 6 of 7, gate
+2026-12-19T20:55:34.634Z  reporter    more2-compat-packages-daemon-src-chaos-ts: step 7 of 7, record
+2026-12-19T20:55:38.726Z  reporter    more2-compat-packages-daemon-src-chaos-ts: done
+2026-12-19T20:55:39.426Z  planner     more2-compat-packages-daemon-src-inbox-ts: step 1 of 7, plan
+2026-12-19T20:55:39.495Z  worker      more2-compat-packages-daemon-src-inbox-ts: step 2 of 7, worktree
+2026-12-19T20:55:50.594Z  worker      more2-compat-packages-daemon-src-inbox-ts: step 3 of 7, tirion
+2026-12-19T20:56:57.179Z  verifier    more2-compat-packages-daemon-src-inbox-ts: step 4 of 7, verify
+2026-12-19T20:57:10.629Z  verifier    more2-compat-packages-daemon-src-inbox-ts: step 5 of 7, commit
+2026-12-19T20:57:10.737Z  verifier    more2-compat-packages-daemon-src-inbox-ts: step 6 of 7, gate
+2026-12-19T20:57:10.741Z  reporter    more2-compat-packages-daemon-src-inbox-ts: step 7 of 7, record
+2026-12-19T20:57:14.019Z  reporter    more2-compat-packages-daemon-src-inbox-ts: done
+2026-12-19T20:57:14.537Z  planner     more2-compat-packages-daemon-src-index-ts: step 1 of 7, plan
+2026-12-19T20:57:14.585Z  worker      more2-compat-packages-daemon-src-index-ts: step 2 of 7, worktree
+2026-12-19T20:57:24.838Z  worker      more2-compat-packages-daemon-src-index-ts: step 3 of 7, tirion
+2026-12-19T20:57:39.262Z  verifier    more2-compat-packages-daemon-src-index-ts: step 4 of 7, verify
+2026-12-19T20:57:39.526Z  verifier    more2-compat-packages-daemon-src-index-ts: step 5 of 7, commit
+2026-12-19T20:57:39.531Z  verifier    more2-compat-packages-daemon-src-index-ts: step 6 of 7, gate
+2026-12-19T20:57:39.536Z  reporter    more2-compat-packages-daemon-src-index-ts: step 7 of 7, record
+2026-12-19T20:57:43.417Z  reporter    more2-compat-packages-daemon-src-index-ts: needs_you
+2026-12-19T20:57:44.184Z  planner     more2-compat-packages-daemon-src-ledger-ts: step 1 of 7, plan
+2026-12-19T20:57:44.241Z  worker      more2-compat-packages-daemon-src-ledger-ts: step 2 of 7, worktree
+2026-12-19T20:57:54.167Z  worker      more2-compat-packages-daemon-src-ledger-ts: step 3 of 7, tirion
+2026-12-19T20:59:00.254Z  verifier    more2-compat-packages-daemon-src-ledger-ts: step 4 of 7, verify
+2026-12-19T20:59:12.368Z  verifier    more2-compat-packages-daemon-src-ledger-ts: step 5 of 7, commit
+2026-12-19T20:59:12.472Z  verifier    more2-compat-packages-daemon-src-ledger-ts: step 6 of 7, gate
+2026-12-19T20:59:12.476Z  reporter    more2-compat-packages-daemon-src-ledger-ts: step 7 of 7, record
+2026-12-19T20:59:16.077Z  reporter    more2-compat-packages-daemon-src-ledger-ts: done
+2026-12-19T20:59:16.666Z  planner     more2-compat-packages-daemon-src-lock-ts: step 1 of 7, plan
+2026-12-19T20:59:16.724Z  worker      more2-compat-packages-daemon-src-lock-ts: step 2 of 7, worktree
+2026-12-19T20:59:25.981Z  worker      more2-compat-packages-daemon-src-lock-ts: step 3 of 7, tirion
+2026-12-19T21:01:53.987Z  verifier    more2-compat-packages-daemon-src-lock-ts: step 4 of 7, verify
+2026-12-19T21:02:06.008Z  verifier    more2-compat-packages-daemon-src-lock-ts: step 5 of 7, commit
+2026-12-19T21:02:06.112Z  verifier    more2-compat-packages-daemon-src-lock-ts: step 6 of 7, gate
+2026-12-19T21:02:06.116Z  reporter    more2-compat-packages-daemon-src-lock-ts: step 7 of 7, record
+2026-12-19T21:02:09.696Z  reporter    more2-compat-packages-daemon-src-lock-ts: done
+2026-12-19T21:02:10.251Z  planner     more2-compat-packages-daemon-src-log-ts: step 1 of 7, plan
+2026-12-19T21:02:10.309Z  worker      more2-compat-packages-daemon-src-log-ts: step 2 of 7, worktree
+2026-12-19T21:02:19.351Z  worker      more2-compat-packages-daemon-src-log-ts: step 3 of 7, tirion
+2026-12-19T21:03:32.523Z  verifier    more2-compat-packages-daemon-src-log-ts: step 4 of 7, verify
+2026-12-19T21:03:44.768Z  verifier    more2-compat-packages-daemon-src-log-ts: step 5 of 7, commit
+2026-12-19T21:03:44.878Z  verifier    more2-compat-packages-daemon-src-log-ts: step 6 of 7, gate
+2026-12-19T21:03:44.882Z  reporter    more2-compat-packages-daemon-src-log-ts: step 7 of 7, record
+2026-12-19T21:03:48.397Z  reporter    more2-compat-packages-daemon-src-log-ts: done
+2026-12-19T21:03:48.973Z  planner     more2-compat-packages-daemon-src-night-ts: step 1 of 7, plan
+2026-12-19T21:03:49.029Z  worker      more2-compat-packages-daemon-src-night-ts: step 2 of 7, worktree
+2026-12-19T21:03:58.158Z  worker      more2-compat-packages-daemon-src-night-ts: step 3 of 7, tirion
+2026-12-19T21:05:24.727Z  verifier    more2-compat-packages-daemon-src-night-ts: step 4 of 7, verify
+2026-12-19T21:05:36.842Z  verifier    more2-compat-packages-daemon-src-night-ts: step 5 of 7, commit
+2026-12-19T21:05:36.955Z  verifier    more2-compat-packages-daemon-src-night-ts: step 6 of 7, gate
+2026-12-19T21:05:36.959Z  reporter    more2-compat-packages-daemon-src-night-ts: step 7 of 7, record
+2026-12-19T21:05:40.482Z  reporter    more2-compat-packages-daemon-src-night-ts: done
+2026-12-19T21:05:41.055Z  planner     more2-compat-packages-daemon-src-stop-ts: step 1 of 7, plan
+2026-12-19T21:05:41.111Z  worker      more2-compat-packages-daemon-src-stop-ts: step 2 of 7, worktree
+2026-12-19T21:05:50.002Z  worker      more2-compat-packages-daemon-src-stop-ts: step 3 of 7, tirion
+2026-12-19T21:06:44.557Z  verifier    more2-compat-packages-daemon-src-stop-ts: step 4 of 7, verify
+2026-12-19T21:06:56.621Z  verifier    more2-compat-packages-daemon-src-stop-ts: step 5 of 7, commit
+2026-12-19T21:06:56.729Z  verifier    more2-compat-packages-daemon-src-stop-ts: step 6 of 7, gate
+2026-12-19T21:06:56.734Z  reporter    more2-compat-packages-daemon-src-stop-ts: step 7 of 7, record
+2026-12-19T21:07:01.206Z  reporter    more2-compat-packages-daemon-src-stop-ts: done
+2026-12-19T21:07:01.833Z  planner     more2-compat-packages-daemon-src-task-ts: step 1 of 7, plan
+2026-12-19T21:07:01.927Z  worker      more2-compat-packages-daemon-src-task-ts: step 2 of 7, worktree
+2026-12-19T21:07:25.674Z  worker      more2-compat-packages-daemon-src-task-ts: step 3 of 7, tirion
+2026-12-19T21:08:51.575Z  verifier    more2-compat-packages-daemon-src-task-ts: step 4 of 7, verify
+2026-12-19T21:09:03.555Z  verifier    more2-compat-packages-daemon-src-task-ts: step 5 of 7, commit
+2026-12-19T21:09:03.656Z  verifier    more2-compat-packages-daemon-src-task-ts: step 6 of 7, gate
+2026-12-19T21:09:03.659Z  reporter    more2-compat-packages-daemon-src-task-ts: step 7 of 7, record
+2026-12-19T21:09:07.101Z  reporter    more2-compat-packages-daemon-src-task-ts: done
+2026-12-19T21:09:07.676Z  planner     more2-compat-packages-policy-src-index-ts: step 1 of 7, plan
+2026-12-19T21:09:07.738Z  worker      more2-compat-packages-policy-src-index-ts: step 2 of 7, worktree
+2026-12-19T21:09:16.483Z  worker      more2-compat-packages-policy-src-index-ts: step 3 of 7, tirion
+2026-12-19T21:10:27.714Z  verifier    more2-compat-packages-policy-src-index-ts: step 4 of 7, verify
+2026-12-19T21:10:39.740Z  verifier    more2-compat-packages-policy-src-index-ts: step 5 of 7, commit
+2026-12-19T21:10:39.848Z  verifier    more2-compat-packages-policy-src-index-ts: step 6 of 7, gate
+2026-12-19T21:10:39.851Z  reporter    more2-compat-packages-policy-src-index-ts: step 7 of 7, record
+2026-12-19T21:10:43.354Z  reporter    more2-compat-packages-policy-src-index-ts: done
+2026-12-19T21:10:43.935Z  planner     more2-docs-packages-agents-src-config-ts: step 1 of 7, plan
+2026-12-19T21:10:43.994Z  worker      more2-docs-packages-agents-src-config-ts: step 2 of 7, worktree
+2026-12-19T21:10:52.916Z  worker      more2-docs-packages-agents-src-config-ts: step 3 of 7, tirion
+2026-12-19T21:11:56.774Z  verifier    more2-docs-packages-agents-src-config-ts: step 4 of 7, verify
+2026-12-19T21:12:08.891Z  verifier    more2-docs-packages-agents-src-config-ts: step 5 of 7, commit
+2026-12-19T21:12:09.001Z  verifier    more2-docs-packages-agents-src-config-ts: step 6 of 7, gate
+2026-12-19T21:12:09.005Z  reporter    more2-docs-packages-agents-src-config-ts: step 7 of 7, record
+2026-12-19T21:12:12.539Z  reporter    more2-docs-packages-agents-src-config-ts: done
+2026-12-19T21:12:13.123Z  planner     more2-docs-packages-agents-src-dispatcher-ts: step 1 of 7, plan
+2026-12-19T21:12:13.191Z  worker      more2-docs-packages-agents-src-dispatcher-ts: step 2 of 7, worktree
+2026-12-19T21:12:22.226Z  worker      more2-docs-packages-agents-src-dispatcher-ts: step 3 of 7, tirion
+2026-12-19T21:13:30.723Z  verifier    more2-docs-packages-agents-src-dispatcher-ts: step 4 of 7, verify
+2026-12-19T21:13:42.763Z  verifier    more2-docs-packages-agents-src-dispatcher-ts: step 5 of 7, commit
+2026-12-19T21:13:42.858Z  verifier    more2-docs-packages-agents-src-dispatcher-ts: step 6 of 7, gate
+2026-12-19T21:13:42.861Z  reporter    more2-docs-packages-agents-src-dispatcher-ts: step 7 of 7, record
+2026-12-19T21:13:46.298Z  reporter    more2-docs-packages-agents-src-dispatcher-ts: done
+2026-12-19T21:13:46.858Z  planner     more2-docs-packages-agents-src-exec-ts: step 1 of 7, plan
+2026-12-19T21:13:46.910Z  worker      more2-docs-packages-agents-src-exec-ts: step 2 of 7, worktree
+2026-12-19T21:13:55.988Z  worker      more2-docs-packages-agents-src-exec-ts: step 3 of 7, tirion
+2026-12-19T21:15:18.370Z  verifier    more2-docs-packages-agents-src-exec-ts: step 4 of 7, verify
+2026-12-19T21:15:30.545Z  verifier    more2-docs-packages-agents-src-exec-ts: step 5 of 7, commit
+2026-12-19T21:15:30.649Z  verifier    more2-docs-packages-agents-src-exec-ts: step 6 of 7, gate
+2026-12-19T21:15:30.653Z  reporter    more2-docs-packages-agents-src-exec-ts: step 7 of 7, record
+2026-12-19T21:15:34.116Z  reporter    more2-docs-packages-agents-src-exec-ts: done
+2026-12-19T21:15:34.697Z  planner     more2-docs-packages-agents-src-gate-ts: step 1 of 7, plan
+2026-12-19T21:15:34.754Z  worker      more2-docs-packages-agents-src-gate-ts: step 2 of 7, worktree
+2026-12-19T21:15:43.726Z  worker      more2-docs-packages-agents-src-gate-ts: step 3 of 7, tirion
+2026-12-19T21:16:49.343Z  verifier    more2-docs-packages-agents-src-gate-ts: step 4 of 7, verify
+2026-12-19T21:17:01.476Z  verifier    more2-docs-packages-agents-src-gate-ts: step 5 of 7, commit
+2026-12-19T21:17:01.573Z  verifier    more2-docs-packages-agents-src-gate-ts: step 6 of 7, gate
+2026-12-19T21:17:01.577Z  reporter    more2-docs-packages-agents-src-gate-ts: step 7 of 7, record
+2026-12-19T21:17:05.059Z  reporter    more2-docs-packages-agents-src-gate-ts: done
+2026-12-19T21:17:05.625Z  planner     more2-docs-packages-agents-src-git-ts: step 1 of 7, plan
+2026-12-19T21:17:05.682Z  worker      more2-docs-packages-agents-src-git-ts: step 2 of 7, worktree
+2026-12-19T21:17:14.635Z  worker      more2-docs-packages-agents-src-git-ts: step 3 of 7, tirion
+2026-12-19T21:18:58.170Z  verifier    more2-docs-packages-agents-src-git-ts: step 4 of 7, verify
+2026-12-19T21:19:11.211Z  verifier    more2-docs-packages-agents-src-git-ts: step 5 of 7, commit
+2026-12-19T21:19:11.316Z  verifier    more2-docs-packages-agents-src-git-ts: step 6 of 7, gate
+2026-12-19T21:19:11.320Z  reporter    more2-docs-packages-agents-src-git-ts: step 7 of 7, record
+2026-12-19T21:19:14.929Z  reporter    more2-docs-packages-agents-src-git-ts: done
+2026-12-19T21:19:15.483Z  planner     more2-docs-packages-agents-src-goals-ts: step 1 of 7, plan
+2026-12-19T21:19:15.549Z  worker      more2-docs-packages-agents-src-goals-ts: step 2 of 7, worktree
+2026-12-19T21:19:24.476Z  worker      more2-docs-packages-agents-src-goals-ts: step 3 of 7, tirion
+2026-12-19T21:20:36.148Z  verifier    more2-docs-packages-agents-src-goals-ts: step 4 of 7, verify
+2026-12-19T21:20:48.151Z  verifier    more2-docs-packages-agents-src-goals-ts: step 5 of 7, commit
+2026-12-19T21:20:48.260Z  verifier    more2-docs-packages-agents-src-goals-ts: step 6 of 7, gate
+2026-12-19T21:20:48.264Z  reporter    more2-docs-packages-agents-src-goals-ts: step 7 of 7, record
+2026-12-19T21:20:51.855Z  reporter    more2-docs-packages-agents-src-goals-ts: done
+2026-12-19T21:20:52.430Z  planner     more2-docs-packages-agents-src-index-ts: step 1 of 7, plan
+2026-12-19T21:20:52.496Z  worker      more2-docs-packages-agents-src-index-ts: step 2 of 7, worktree
+2026-12-19T21:21:01.626Z  worker      more2-docs-packages-agents-src-index-ts: step 3 of 7, tirion
+2026-12-19T21:21:22.471Z  verifier    more2-docs-packages-agents-src-index-ts: step 4 of 7, verify
+2026-12-19T21:21:22.707Z  verifier    more2-docs-packages-agents-src-index-ts: step 5 of 7, commit
+2026-12-19T21:21:22.711Z  verifier    more2-docs-packages-agents-src-index-ts: step 6 of 7, gate
+2026-12-19T21:21:22.715Z  reporter    more2-docs-packages-agents-src-index-ts: step 7 of 7, record
+2026-12-19T21:21:26.487Z  reporter    more2-docs-packages-agents-src-index-ts: needs_you
+2026-12-19T21:21:27.052Z  planner     more2-docs-packages-agents-src-planner-ts: step 1 of 7, plan
+2026-12-19T21:21:27.107Z  worker      more2-docs-packages-agents-src-planner-ts: step 2 of 7, worktree
+2026-12-19T21:21:36.221Z  worker      more2-docs-packages-agents-src-planner-ts: step 3 of 7, tirion
+2026-12-19T21:23:06.165Z  verifier    more2-docs-packages-agents-src-planner-ts: step 4 of 7, verify
+2026-12-19T21:23:18.406Z  verifier    more2-docs-packages-agents-src-planner-ts: step 5 of 7, commit
+2026-12-19T21:23:18.508Z  verifier    more2-docs-packages-agents-src-planner-ts: step 6 of 7, gate
+2026-12-19T21:23:18.513Z  reporter    more2-docs-packages-agents-src-planner-ts: step 7 of 7, record
+2026-12-19T21:23:21.947Z  reporter    more2-docs-packages-agents-src-planner-ts: done
+2026-12-19T21:23:22.530Z  planner     more2-docs-packages-agents-src-reporter-ts: step 1 of 7, plan
+2026-12-19T21:23:22.585Z  worker      more2-docs-packages-agents-src-reporter-ts: step 2 of 7, worktree
+2026-12-19T21:23:42.679Z  worker      more2-docs-packages-agents-src-reporter-ts: step 3 of 7, tirion
+2026-12-19T21:25:04.330Z  verifier    more2-docs-packages-agents-src-reporter-ts: step 4 of 7, verify
+2026-12-19T21:25:16.336Z  verifier    more2-docs-packages-agents-src-reporter-ts: step 5 of 7, commit
+2026-12-19T21:25:16.438Z  verifier    more2-docs-packages-agents-src-reporter-ts: step 6 of 7, gate
+2026-12-19T21:25:16.442Z  reporter    more2-docs-packages-agents-src-reporter-ts: step 7 of 7, record
+2026-12-19T21:25:19.918Z  reporter    more2-docs-packages-agents-src-reporter-ts: done
+2026-12-19T21:25:20.487Z  planner     more2-docs-packages-agents-src-sonar-ts: step 1 of 7, plan
+2026-12-19T21:25:20.541Z  worker      more2-docs-packages-agents-src-sonar-ts: step 2 of 7, worktree
+2026-12-19T21:25:29.548Z  worker      more2-docs-packages-agents-src-sonar-ts: step 3 of 7, tirion
+2026-12-19T21:26:34.063Z  verifier    more2-docs-packages-agents-src-sonar-ts: step 4 of 7, verify
+2026-12-19T21:26:46.168Z  verifier    more2-docs-packages-agents-src-sonar-ts: step 5 of 7, commit
+2026-12-19T21:26:46.276Z  verifier    more2-docs-packages-agents-src-sonar-ts: step 6 of 7, gate
+2026-12-19T21:26:46.281Z  reporter    more2-docs-packages-agents-src-sonar-ts: step 7 of 7, record
+2026-12-19T21:26:49.802Z  reporter    more2-docs-packages-agents-src-sonar-ts: done
+2026-12-19T21:26:50.364Z  planner     more2-docs-packages-agents-src-verifier-ts: step 1 of 7, plan
+2026-12-19T21:26:50.422Z  worker      more2-docs-packages-agents-src-verifier-ts: step 2 of 7, worktree
+2026-12-19T21:26:59.445Z  worker      more2-docs-packages-agents-src-verifier-ts: step 3 of 7, tirion
+2026-12-19T21:28:15.842Z  verifier    more2-docs-packages-agents-src-verifier-ts: step 4 of 7, verify
+2026-12-19T21:28:28.371Z  verifier    more2-docs-packages-agents-src-verifier-ts: step 5 of 7, commit
+2026-12-19T21:28:28.487Z  verifier    more2-docs-packages-agents-src-verifier-ts: step 6 of 7, gate
+2026-12-19T21:28:28.492Z  reporter    more2-docs-packages-agents-src-verifier-ts: step 7 of 7, record
+2026-12-19T21:28:32.041Z  reporter    more2-docs-packages-agents-src-verifier-ts: done
+2026-12-19T21:28:32.622Z  planner     more2-docs-packages-agents-src-worker-ts: step 1 of 7, plan
+2026-12-19T21:28:32.678Z  worker      more2-docs-packages-agents-src-worker-ts: step 2 of 7, worktree
+2026-12-19T21:28:41.725Z  worker      more2-docs-packages-agents-src-worker-ts: step 3 of 7, tirion
+2026-12-19T21:29:51.299Z  verifier    more2-docs-packages-agents-src-worker-ts: step 4 of 7, verify
+2026-12-19T21:30:03.412Z  verifier    more2-docs-packages-agents-src-worker-ts: step 5 of 7, commit
+2026-12-19T21:30:03.512Z  verifier    more2-docs-packages-agents-src-worker-ts: step 6 of 7, gate
+2026-12-19T21:30:03.516Z  reporter    more2-docs-packages-agents-src-worker-ts: step 7 of 7, record
+2026-12-19T21:30:06.943Z  reporter    more2-docs-packages-agents-src-worker-ts: done
+2026-12-19T21:30:07.536Z  planner     more2-docs-packages-api-src-index-ts: step 1 of 7, plan
+2026-12-19T21:30:07.596Z  worker      more2-docs-packages-api-src-index-ts: step 2 of 7, worktree
+2026-12-19T21:30:17.193Z  worker      more2-docs-packages-api-src-index-ts: step 3 of 7, tirion
+2026-12-19T21:30:31.395Z  verifier    more2-docs-packages-api-src-index-ts: step 4 of 7, verify
+2026-12-19T21:30:31.642Z  verifier    more2-docs-packages-api-src-index-ts: step 5 of 7, commit
+2026-12-19T21:30:31.646Z  verifier    more2-docs-packages-api-src-index-ts: step 6 of 7, gate
+2026-12-19T21:30:31.650Z  reporter    more2-docs-packages-api-src-index-ts: step 7 of 7, record
+2026-12-19T21:30:35.470Z  reporter    more2-docs-packages-api-src-index-ts: needs_you
+2026-12-19T21:30:36.063Z  planner     more2-docs-packages-api-src-pairing-ts: step 1 of 7, plan
+2026-12-19T21:30:36.120Z  worker      more2-docs-packages-api-src-pairing-ts: step 2 of 7, worktree
+2026-12-19T21:30:45.409Z  worker      more2-docs-packages-api-src-pairing-ts: step 3 of 7, tirion
+2026-12-19T21:31:38.094Z  verifier    more2-docs-packages-api-src-pairing-ts: step 4 of 7, verify
+2026-12-19T21:31:50.179Z  verifier    more2-docs-packages-api-src-pairing-ts: step 5 of 7, commit
+2026-12-19T21:31:50.287Z  verifier    more2-docs-packages-api-src-pairing-ts: step 6 of 7, gate
+2026-12-19T21:31:50.292Z  reporter    more2-docs-packages-api-src-pairing-ts: step 7 of 7, record
+2026-12-19T21:31:53.885Z  reporter    more2-docs-packages-api-src-pairing-ts: done
+2026-12-19T21:31:54.464Z  planner     more2-docs-packages-api-src-server-ts: step 1 of 7, plan
+2026-12-19T21:31:54.523Z  worker      more2-docs-packages-api-src-server-ts: step 2 of 7, worktree
+2026-12-19T21:32:03.621Z  worker      more2-docs-packages-api-src-server-ts: step 3 of 7, tirion
+2026-12-19T21:33:12.613Z  verifier    more2-docs-packages-api-src-server-ts: step 4 of 7, verify
+2026-12-19T21:33:24.867Z  verifier    more2-docs-packages-api-src-server-ts: step 5 of 7, commit
+2026-12-19T21:33:24.969Z  verifier    more2-docs-packages-api-src-server-ts: step 6 of 7, gate
+2026-12-19T21:33:24.973Z  reporter    more2-docs-packages-api-src-server-ts: step 7 of 7, record
+2026-12-19T21:33:28.302Z  reporter    more2-docs-packages-api-src-server-ts: done
+2026-12-19T21:33:28.880Z  planner     more2-docs-packages-awake-src-awake-ts: step 1 of 7, plan
+2026-12-19T21:33:28.935Z  worker      more2-docs-packages-awake-src-awake-ts: step 2 of 7, worktree
+2026-12-19T21:33:37.737Z  worker      more2-docs-packages-awake-src-awake-ts: step 3 of 7, tirion
+2026-12-19T21:34:49.095Z  verifier    more2-docs-packages-awake-src-awake-ts: step 4 of 7, verify
+2026-12-19T21:35:01.257Z  verifier    more2-docs-packages-awake-src-awake-ts: step 5 of 7, commit
+2026-12-19T21:35:01.355Z  verifier    more2-docs-packages-awake-src-awake-ts: step 6 of 7, gate
+2026-12-19T21:35:01.359Z  reporter    more2-docs-packages-awake-src-awake-ts: step 7 of 7, record
+2026-12-19T21:35:04.815Z  reporter    more2-docs-packages-awake-src-awake-ts: done
+2026-12-19T21:35:05.380Z  planner     more2-docs-packages-awake-src-index-ts: step 1 of 7, plan
+2026-12-19T21:35:05.438Z  worker      more2-docs-packages-awake-src-index-ts: step 2 of 7, worktree
+2026-12-19T21:35:14.279Z  worker      more2-docs-packages-awake-src-index-ts: step 3 of 7, tirion
+2026-12-19T21:36:00.384Z  verifier    more2-docs-packages-awake-src-index-ts: step 4 of 7, verify
+2026-12-19T21:36:12.517Z  verifier    more2-docs-packages-awake-src-index-ts: step 5 of 7, commit
+2026-12-19T21:36:12.625Z  verifier    more2-docs-packages-awake-src-index-ts: step 6 of 7, gate
+2026-12-19T21:36:12.629Z  reporter    more2-docs-packages-awake-src-index-ts: step 7 of 7, record
+2026-12-19T21:36:16.126Z  reporter    more2-docs-packages-awake-src-index-ts: done
+2026-12-19T21:36:16.722Z  planner     more2-docs-packages-awake-src-power-ts: step 1 of 7, plan
+2026-12-19T21:36:16.777Z  worker      more2-docs-packages-awake-src-power-ts: step 2 of 7, worktree
+2026-12-19T21:36:26.212Z  worker      more2-docs-packages-awake-src-power-ts: step 3 of 7, tirion
+2026-12-19T21:37:27.064Z  verifier    more2-docs-packages-awake-src-power-ts: step 4 of 7, verify
+2026-12-19T21:37:39.122Z  verifier    more2-docs-packages-awake-src-power-ts: step 5 of 7, commit
+2026-12-19T21:37:39.224Z  verifier    more2-docs-packages-awake-src-power-ts: step 6 of 7, gate
+2026-12-19T21:37:39.228Z  reporter    more2-docs-packages-awake-src-power-ts: step 7 of 7, record
+2026-12-19T21:37:42.769Z  reporter    more2-docs-packages-awake-src-power-ts: done
+2026-12-19T21:37:43.338Z  planner     more2-docs-packages-awake-src-runner-ts: step 1 of 7, plan
+2026-12-19T21:37:43.401Z  worker      more2-docs-packages-awake-src-runner-ts: step 2 of 7, worktree
+2026-12-19T21:37:52.225Z  worker      more2-docs-packages-awake-src-runner-ts: step 3 of 7, tirion
+2026-12-19T21:38:58.559Z  verifier    more2-docs-packages-awake-src-runner-ts: step 4 of 7, verify
+2026-12-19T21:39:10.999Z  verifier    more2-docs-packages-awake-src-runner-ts: step 5 of 7, commit
+2026-12-19T21:39:11.113Z  verifier    more2-docs-packages-awake-src-runner-ts: step 6 of 7, gate
+2026-12-19T21:39:11.118Z  reporter    more2-docs-packages-awake-src-runner-ts: step 7 of 7, record
+2026-12-19T21:39:15.370Z  reporter    more2-docs-packages-awake-src-runner-ts: done
+2026-12-19T21:39:15.950Z  planner     more2-docs-packages-budget-src-index-ts: step 1 of 7, plan
+2026-12-19T21:39:16.007Z  worker      more2-docs-packages-budget-src-index-ts: step 2 of 7, worktree
+2026-12-19T21:39:25.221Z  worker      more2-docs-packages-budget-src-index-ts: step 3 of 7, tirion
+2026-12-19T21:40:06.584Z  verifier    more2-docs-packages-budget-src-index-ts: step 4 of 7, verify
+2026-12-19T21:40:19.497Z  verifier    more2-docs-packages-budget-src-index-ts: step 5 of 7, commit
+2026-12-19T21:40:19.601Z  verifier    more2-docs-packages-budget-src-index-ts: step 6 of 7, gate
+2026-12-19T21:40:19.605Z  reporter    more2-docs-packages-budget-src-index-ts: step 7 of 7, record
+2026-12-19T21:40:23.050Z  reporter    more2-docs-packages-budget-src-index-ts: done
+2026-12-19T21:40:23.651Z  planner     more2-docs-packages-cli-src-index-ts: step 1 of 7, plan
+2026-12-19T21:40:23.706Z  worker      more2-docs-packages-cli-src-index-ts: step 2 of 7, worktree
+2026-12-19T21:40:32.959Z  worker      more2-docs-packages-cli-src-index-ts: step 3 of 7, tirion
+2026-12-19T21:43:05.498Z  verifier    more2-docs-packages-cli-src-index-ts: step 4 of 7, verify
+2026-12-19T21:43:17.563Z  verifier    more2-docs-packages-cli-src-index-ts: step 5 of 7, commit
+2026-12-19T21:43:17.679Z  verifier    more2-docs-packages-cli-src-index-ts: step 6 of 7, gate
+2026-12-19T21:43:17.683Z  reporter    more2-docs-packages-cli-src-index-ts: step 7 of 7, record
+2026-12-19T21:43:21.140Z  reporter    more2-docs-packages-cli-src-index-ts: done
+2026-12-19T21:43:21.726Z  planner     more2-docs-packages-daemon-src-chaos-ts: step 1 of 7, plan
+2026-12-19T21:43:21.781Z  worker      more2-docs-packages-daemon-src-chaos-ts: step 2 of 7, worktree
+2026-12-19T21:43:31.297Z  worker      more2-docs-packages-daemon-src-chaos-ts: step 3 of 7, tirion
+2026-12-19T21:44:48.009Z  verifier    more2-docs-packages-daemon-src-chaos-ts: step 4 of 7, verify
+2026-12-19T21:45:00.380Z  verifier    more2-docs-packages-daemon-src-chaos-ts: step 5 of 7, commit
+2026-12-19T21:45:00.489Z  verifier    more2-docs-packages-daemon-src-chaos-ts: step 6 of 7, gate
+2026-12-19T21:45:00.493Z  reporter    more2-docs-packages-daemon-src-chaos-ts: step 7 of 7, record
+2026-12-19T21:45:04.199Z  reporter    more2-docs-packages-daemon-src-chaos-ts: done
+2026-12-19T21:45:04.816Z  planner     more2-docs-packages-daemon-src-inbox-ts: step 1 of 7, plan
+2026-12-19T21:45:04.871Z  worker      more2-docs-packages-daemon-src-inbox-ts: step 2 of 7, worktree
+2026-12-19T21:45:14.173Z  worker      more2-docs-packages-daemon-src-inbox-ts: step 3 of 7, tirion
+2026-12-19T21:46:21.555Z  verifier    more2-docs-packages-daemon-src-inbox-ts: step 4 of 7, verify
+2026-12-19T21:46:33.851Z  verifier    more2-docs-packages-daemon-src-inbox-ts: step 5 of 7, commit
+2026-12-19T21:46:33.950Z  verifier    more2-docs-packages-daemon-src-inbox-ts: step 6 of 7, gate
+2026-12-19T21:46:33.954Z  reporter    more2-docs-packages-daemon-src-inbox-ts: step 7 of 7, record
+2026-12-19T21:46:37.438Z  reporter    more2-docs-packages-daemon-src-inbox-ts: done
+2026-12-19T21:46:38.002Z  planner     more2-docs-packages-daemon-src-index-ts: step 1 of 7, plan
+2026-12-19T21:46:38.059Z  worker      more2-docs-packages-daemon-src-index-ts: step 2 of 7, worktree
+2026-12-19T21:46:46.989Z  worker      more2-docs-packages-daemon-src-index-ts: step 3 of 7, tirion
+2026-12-19T21:50:03.641Z  verifier    more2-docs-packages-daemon-src-index-ts: step 4 of 7, verify
+2026-12-19T21:50:15.802Z  verifier    more2-docs-packages-daemon-src-index-ts: step 5 of 7, commit
+2026-12-19T21:50:15.897Z  verifier    more2-docs-packages-daemon-src-index-ts: step 6 of 7, gate
+2026-12-19T21:50:15.900Z  reporter    more2-docs-packages-daemon-src-index-ts: step 7 of 7, record
+2026-12-19T21:50:19.406Z  reporter    more2-docs-packages-daemon-src-index-ts: done
+2026-12-19T21:50:20.016Z  planner     more2-docs-packages-daemon-src-ledger-ts: step 1 of 7, plan
+2026-12-19T21:50:20.076Z  worker      more2-docs-packages-daemon-src-ledger-ts: step 2 of 7, worktree
+2026-12-19T21:50:28.994Z  worker      more2-docs-packages-daemon-src-ledger-ts: step 3 of 7, tirion
+2026-12-19T21:51:32.614Z  verifier    more2-docs-packages-daemon-src-ledger-ts: step 4 of 7, verify
+2026-12-19T21:51:44.348Z  verifier    more2-docs-packages-daemon-src-ledger-ts: step 5 of 7, commit
+2026-12-19T21:51:44.459Z  verifier    more2-docs-packages-daemon-src-ledger-ts: step 6 of 7, gate
+2026-12-19T21:51:44.463Z  reporter    more2-docs-packages-daemon-src-ledger-ts: step 7 of 7, record
+2026-12-19T21:51:48.066Z  reporter    more2-docs-packages-daemon-src-ledger-ts: done
+2026-12-19T21:51:48.640Z  planner     more2-docs-packages-daemon-src-lock-ts: step 1 of 7, plan
+2026-12-19T21:51:48.695Z  worker      more2-docs-packages-daemon-src-lock-ts: step 2 of 7, worktree
+2026-12-19T21:51:57.655Z  worker      more2-docs-packages-daemon-src-lock-ts: step 3 of 7, tirion
+2026-12-19T21:53:10.326Z  verifier    more2-docs-packages-daemon-src-lock-ts: step 4 of 7, verify
+2026-12-19T21:53:22.477Z  verifier    more2-docs-packages-daemon-src-lock-ts: step 5 of 7, commit
+2026-12-19T21:53:22.585Z  verifier    more2-docs-packages-daemon-src-lock-ts: step 6 of 7, gate
+2026-12-19T21:53:22.591Z  reporter    more2-docs-packages-daemon-src-lock-ts: step 7 of 7, record
+2026-12-19T21:53:26.152Z  reporter    more2-docs-packages-daemon-src-lock-ts: done
+2026-12-19T21:53:26.721Z  planner     more2-docs-packages-daemon-src-log-ts: step 1 of 7, plan
+2026-12-19T21:53:26.776Z  worker      more2-docs-packages-daemon-src-log-ts: step 2 of 7, worktree
+2026-12-19T21:53:35.890Z  worker      more2-docs-packages-daemon-src-log-ts: step 3 of 7, tirion
+2026-12-19T21:54:39.248Z  verifier    more2-docs-packages-daemon-src-log-ts: step 4 of 7, verify
+2026-12-19T21:54:51.443Z  verifier    more2-docs-packages-daemon-src-log-ts: step 5 of 7, commit
+2026-12-19T21:54:51.548Z  verifier    more2-docs-packages-daemon-src-log-ts: step 6 of 7, gate
+2026-12-19T21:54:51.552Z  reporter    more2-docs-packages-daemon-src-log-ts: step 7 of 7, record
+2026-12-19T21:54:55.094Z  reporter    more2-docs-packages-daemon-src-log-ts: done
+2026-12-19T21:54:55.679Z  planner     more2-docs-packages-daemon-src-night-ts: step 1 of 7, plan
+2026-12-19T21:54:55.737Z  worker      more2-docs-packages-daemon-src-night-ts: step 2 of 7, worktree
+2026-12-19T21:55:04.749Z  worker      more2-docs-packages-daemon-src-night-ts: step 3 of 7, tirion
+2026-12-19T21:56:44.747Z  verifier    more2-docs-packages-daemon-src-night-ts: step 4 of 7, verify
+2026-12-19T21:56:56.949Z  verifier    more2-docs-packages-daemon-src-night-ts: step 5 of 7, commit
+2026-12-19T21:56:57.048Z  verifier    more2-docs-packages-daemon-src-night-ts: step 6 of 7, gate
+2026-12-19T21:56:57.052Z  reporter    more2-docs-packages-daemon-src-night-ts: step 7 of 7, record
+2026-12-19T21:57:00.567Z  reporter    more2-docs-packages-daemon-src-night-ts: done
+2026-12-19T21:57:01.146Z  planner     more2-docs-packages-daemon-src-stop-ts: step 1 of 7, plan
+2026-12-19T21:57:01.203Z  worker      more2-docs-packages-daemon-src-stop-ts: step 2 of 7, worktree
+2026-12-19T21:57:09.988Z  worker      more2-docs-packages-daemon-src-stop-ts: step 3 of 7, tirion
+2026-12-19T21:58:16.935Z  verifier    more2-docs-packages-daemon-src-stop-ts: step 4 of 7, verify
+2026-12-19T21:58:28.964Z  verifier    more2-docs-packages-daemon-src-stop-ts: step 5 of 7, commit
+2026-12-19T21:58:29.059Z  verifier    more2-docs-packages-daemon-src-stop-ts: step 6 of 7, gate
+2026-12-19T21:58:29.062Z  reporter    more2-docs-packages-daemon-src-stop-ts: step 7 of 7, record
+2026-12-19T21:58:32.702Z  reporter    more2-docs-packages-daemon-src-stop-ts: done
+2026-12-19T21:58:33.466Z  planner     more2-docs-packages-daemon-src-task-ts: step 1 of 7, plan
+2026-12-19T21:58:33.524Z  worker      more2-docs-packages-daemon-src-task-ts: step 2 of 7, worktree
+2026-12-19T21:58:42.386Z  worker      more2-docs-packages-daemon-src-task-ts: step 3 of 7, tirion
+2026-12-19T22:00:48.060Z  verifier    more2-docs-packages-daemon-src-task-ts: step 4 of 7, verify
+2026-12-19T22:01:00.074Z  verifier    more2-docs-packages-daemon-src-task-ts: step 5 of 7, commit
+2026-12-19T22:01:00.185Z  verifier    more2-docs-packages-daemon-src-task-ts: step 6 of 7, gate
+2026-12-19T22:01:00.190Z  reporter    more2-docs-packages-daemon-src-task-ts: step 7 of 7, record
+2026-12-19T22:01:03.886Z  reporter    more2-docs-packages-daemon-src-task-ts: done
+2026-12-19T22:01:04.493Z  planner     more2-docs-packages-policy-src-index-ts: step 1 of 7, plan
+2026-12-19T22:01:04.548Z  worker      more2-docs-packages-policy-src-index-ts: step 2 of 7, worktree
+2026-12-19T22:01:13.512Z  worker      more2-docs-packages-policy-src-index-ts: step 3 of 7, tirion
+2026-12-19T22:01:58.784Z  verifier    more2-docs-packages-policy-src-index-ts: step 4 of 7, verify
+2026-12-19T22:01:59.164Z  verifier    more2-docs-packages-policy-src-index-ts: step 5 of 7, commit
+2026-12-19T22:01:59.168Z  verifier    more2-docs-packages-policy-src-index-ts: step 6 of 7, gate
+2026-12-19T22:01:59.173Z  reporter    more2-docs-packages-policy-src-index-ts: step 7 of 7, record
+2026-12-19T22:02:02.833Z  reporter    more2-docs-packages-policy-src-index-ts: blocked
+2026-12-19T22:02:03.417Z  planner     more2-errors-packages-agents-src-config-ts: step 1 of 7, plan
+2026-12-19T22:02:03.476Z  worker      more2-errors-packages-agents-src-config-ts: step 2 of 7, worktree
+2026-12-19T22:02:12.482Z  worker      more2-errors-packages-agents-src-config-ts: step 3 of 7, tirion
+2026-12-19T22:03:04.288Z  verifier    more2-errors-packages-agents-src-config-ts: step 4 of 7, verify
+2026-12-19T22:03:16.392Z  verifier    more2-errors-packages-agents-src-config-ts: step 5 of 7, commit
+2026-12-19T22:03:16.510Z  verifier    more2-errors-packages-agents-src-config-ts: step 6 of 7, gate
+2026-12-19T22:03:16.515Z  reporter    more2-errors-packages-agents-src-config-ts: step 7 of 7, record
+2026-12-19T22:03:20.016Z  reporter    more2-errors-packages-agents-src-config-ts: done
+2026-12-19T22:03:20.610Z  planner     more2-errors-packages-agents-src-dispatcher-ts: step 1 of 7, plan
+2026-12-19T22:03:20.666Z  worker      more2-errors-packages-agents-src-dispatcher-ts: step 2 of 7, worktree
+2026-12-19T22:03:29.820Z  worker      more2-errors-packages-agents-src-dispatcher-ts: step 3 of 7, tirion
+2026-12-19T22:04:47.404Z  verifier    more2-errors-packages-agents-src-dispatcher-ts: step 4 of 7, verify
+2026-12-19T22:04:59.558Z  verifier    more2-errors-packages-agents-src-dispatcher-ts: step 5 of 7, commit
+2026-12-19T22:04:59.673Z  verifier    more2-errors-packages-agents-src-dispatcher-ts: step 6 of 7, gate
+2026-12-19T22:04:59.676Z  reporter    more2-errors-packages-agents-src-dispatcher-ts: step 7 of 7, record
+2026-12-19T22:05:03.890Z  reporter    more2-errors-packages-agents-src-dispatcher-ts: done
+2026-12-19T22:05:04.464Z  planner     more2-errors-packages-agents-src-exec-ts: step 1 of 7, plan
+2026-12-19T22:05:04.546Z  worker      more2-errors-packages-agents-src-exec-ts: step 2 of 7, worktree
+2026-12-19T22:05:30.090Z  worker      more2-errors-packages-agents-src-exec-ts: step 3 of 7, tirion
+2026-12-19T22:06:38.143Z  verifier    more2-errors-packages-agents-src-exec-ts: step 4 of 7, verify
+2026-12-19T22:06:51.370Z  verifier    more2-errors-packages-agents-src-exec-ts: step 5 of 7, commit
+2026-12-19T22:06:51.471Z  verifier    more2-errors-packages-agents-src-exec-ts: step 6 of 7, gate
+2026-12-19T22:06:51.476Z  reporter    more2-errors-packages-agents-src-exec-ts: step 7 of 7, record
+2026-12-19T22:06:55.007Z  reporter    more2-errors-packages-agents-src-exec-ts: done
+2026-12-19T22:06:55.590Z  planner     more2-errors-packages-agents-src-gate-ts: step 1 of 7, plan
+2026-12-19T22:06:55.654Z  worker      more2-errors-packages-agents-src-gate-ts: step 2 of 7, worktree
+2026-12-19T22:07:04.576Z  worker      more2-errors-packages-agents-src-gate-ts: step 3 of 7, tirion
+2026-12-19T22:08:06.378Z  verifier    more2-errors-packages-agents-src-gate-ts: step 4 of 7, verify
+2026-12-19T22:08:18.727Z  verifier    more2-errors-packages-agents-src-gate-ts: step 5 of 7, commit
+2026-12-19T22:08:18.834Z  verifier    more2-errors-packages-agents-src-gate-ts: step 6 of 7, gate
+2026-12-19T22:08:18.838Z  reporter    more2-errors-packages-agents-src-gate-ts: step 7 of 7, record
+2026-12-19T22:08:22.559Z  reporter    more2-errors-packages-agents-src-gate-ts: done
+2026-12-19T22:08:23.155Z  planner     more2-errors-packages-agents-src-git-ts: step 1 of 7, plan
+2026-12-19T22:08:23.212Z  worker      more2-errors-packages-agents-src-git-ts: step 2 of 7, worktree
+2026-12-19T22:08:32.478Z  worker      more2-errors-packages-agents-src-git-ts: step 3 of 7, tirion
+2026-12-19T22:09:41.106Z  verifier    more2-errors-packages-agents-src-git-ts: step 4 of 7, verify
+2026-12-19T22:09:53.260Z  verifier    more2-errors-packages-agents-src-git-ts: step 5 of 7, commit
+2026-12-19T22:09:53.370Z  verifier    more2-errors-packages-agents-src-git-ts: step 6 of 7, gate
+2026-12-19T22:09:53.375Z  reporter    more2-errors-packages-agents-src-git-ts: step 7 of 7, record
+2026-12-19T22:09:56.899Z  reporter    more2-errors-packages-agents-src-git-ts: done
+2026-12-19T22:09:57.478Z  planner     more2-errors-packages-agents-src-goals-ts: step 1 of 7, plan
+2026-12-19T22:09:57.533Z  worker      more2-errors-packages-agents-src-goals-ts: step 2 of 7, worktree
+2026-12-19T22:10:06.546Z  worker      more2-errors-packages-agents-src-goals-ts: step 3 of 7, tirion
+2026-12-19T22:11:23.129Z  verifier    more2-errors-packages-agents-src-goals-ts: step 4 of 7, verify
+2026-12-19T22:11:35.467Z  verifier    more2-errors-packages-agents-src-goals-ts: step 5 of 7, commit
+2026-12-19T22:11:35.569Z  verifier    more2-errors-packages-agents-src-goals-ts: step 6 of 7, gate
+2026-12-19T22:11:35.572Z  reporter    more2-errors-packages-agents-src-goals-ts: step 7 of 7, record
+2026-12-19T22:11:39.085Z  reporter    more2-errors-packages-agents-src-goals-ts: done
+2026-12-19T22:11:39.667Z  planner     more2-errors-packages-agents-src-index-ts: step 1 of 7, plan
+2026-12-19T22:11:39.723Z  worker      more2-errors-packages-agents-src-index-ts: step 2 of 7, worktree
+2026-12-19T22:11:48.535Z  worker      more2-errors-packages-agents-src-index-ts: step 3 of 7, tirion
+2026-12-19T22:12:53.697Z  verifier    more2-errors-packages-agents-src-index-ts: step 4 of 7, verify
+2026-12-19T22:13:05.989Z  verifier    more2-errors-packages-agents-src-index-ts: step 5 of 7, commit
+2026-12-19T22:13:06.087Z  verifier    more2-errors-packages-agents-src-index-ts: step 6 of 7, gate
+2026-12-19T22:13:06.091Z  reporter    more2-errors-packages-agents-src-index-ts: step 7 of 7, record
+2026-12-19T22:13:09.563Z  reporter    more2-errors-packages-agents-src-index-ts: done
+2026-12-19T22:13:10.150Z  planner     more2-errors-packages-agents-src-planner-ts: step 1 of 7, plan
+2026-12-19T22:13:10.208Z  worker      more2-errors-packages-agents-src-planner-ts: step 2 of 7, worktree
+2026-12-19T22:13:19.223Z  worker      more2-errors-packages-agents-src-planner-ts: step 3 of 7, tirion
+2026-12-19T22:14:42.035Z  verifier    more2-errors-packages-agents-src-planner-ts: step 4 of 7, verify
+2026-12-19T22:14:54.586Z  verifier    more2-errors-packages-agents-src-planner-ts: step 5 of 7, commit
+2026-12-19T22:14:54.692Z  verifier    more2-errors-packages-agents-src-planner-ts: step 6 of 7, gate
+2026-12-19T22:14:54.696Z  reporter    more2-errors-packages-agents-src-planner-ts: step 7 of 7, record
+2026-12-19T22:14:58.189Z  reporter    more2-errors-packages-agents-src-planner-ts: done
+2026-12-19T22:14:58.788Z  planner     more2-errors-packages-agents-src-reporter-ts: step 1 of 7, plan
+2026-12-19T22:14:58.847Z  worker      more2-errors-packages-agents-src-reporter-ts: step 2 of 7, worktree
+2026-12-19T22:15:07.980Z  worker      more2-errors-packages-agents-src-reporter-ts: step 3 of 7, tirion
+2026-12-19T22:16:30.637Z  verifier    more2-errors-packages-agents-src-reporter-ts: step 4 of 7, verify
+2026-12-19T22:16:42.713Z  verifier    more2-errors-packages-agents-src-reporter-ts: step 5 of 7, commit
+2026-12-19T22:16:42.821Z  verifier    more2-errors-packages-agents-src-reporter-ts: step 6 of 7, gate
+2026-12-19T22:16:42.826Z  reporter    more2-errors-packages-agents-src-reporter-ts: step 7 of 7, record
+2026-12-19T22:16:46.387Z  reporter    more2-errors-packages-agents-src-reporter-ts: done
+2026-12-19T22:16:46.981Z  planner     more2-errors-packages-agents-src-sonar-ts: step 1 of 7, plan
+2026-12-19T22:16:47.411Z  worker      more2-errors-packages-agents-src-sonar-ts: step 2 of 7, worktree
+2026-12-19T22:16:56.630Z  worker      more2-errors-packages-agents-src-sonar-ts: step 3 of 7, tirion
+2026-12-19T22:18:24.800Z  verifier    more2-errors-packages-agents-src-sonar-ts: step 4 of 7, verify
+2026-12-19T22:18:36.912Z  verifier    more2-errors-packages-agents-src-sonar-ts: step 5 of 7, commit
+2026-12-19T22:18:37.012Z  verifier    more2-errors-packages-agents-src-sonar-ts: step 6 of 7, gate
+2026-12-19T22:18:37.015Z  reporter    more2-errors-packages-agents-src-sonar-ts: step 7 of 7, record
+2026-12-19T22:18:40.611Z  reporter    more2-errors-packages-agents-src-sonar-ts: done
+2026-12-19T22:18:41.180Z  planner     more2-errors-packages-agents-src-verifier-ts: step 1 of 7, plan
+2026-12-19T22:18:41.232Z  worker      more2-errors-packages-agents-src-verifier-ts: step 2 of 7, worktree
+2026-12-19T22:18:50.213Z  worker      more2-errors-packages-agents-src-verifier-ts: step 3 of 7, tirion
+2026-12-19T22:20:15.708Z  verifier    more2-errors-packages-agents-src-verifier-ts: step 4 of 7, verify
+2026-12-19T22:20:30.584Z  verifier    more2-errors-packages-agents-src-verifier-ts: step 5 of 7, commit
+2026-12-19T22:20:30.685Z  verifier    more2-errors-packages-agents-src-verifier-ts: step 6 of 7, gate
+2026-12-19T22:20:30.690Z  reporter    more2-errors-packages-agents-src-verifier-ts: step 7 of 7, record
+2026-12-19T22:20:34.333Z  reporter    more2-errors-packages-agents-src-verifier-ts: done
+2026-12-19T22:20:34.905Z  planner     more2-errors-packages-agents-src-worker-ts: step 1 of 7, plan
+2026-12-19T22:20:34.960Z  worker      more2-errors-packages-agents-src-worker-ts: step 2 of 7, worktree
+2026-12-19T22:20:51.946Z  worker      more2-errors-packages-agents-src-worker-ts: step 3 of 7, tirion
+2026-12-19T22:22:09.847Z  verifier    more2-errors-packages-agents-src-worker-ts: step 4 of 7, verify
+2026-12-19T22:22:21.864Z  verifier    more2-errors-packages-agents-src-worker-ts: step 5 of 7, commit
+2026-12-19T22:22:21.973Z  verifier    more2-errors-packages-agents-src-worker-ts: step 6 of 7, gate
+2026-12-19T22:22:21.977Z  reporter    more2-errors-packages-agents-src-worker-ts: step 7 of 7, record
+2026-12-19T22:22:25.574Z  reporter    more2-errors-packages-agents-src-worker-ts: done
+2026-12-19T22:22:26.177Z  planner     more2-errors-packages-api-src-index-ts: step 1 of 7, plan
+2026-12-19T22:22:26.235Z  worker      more2-errors-packages-api-src-index-ts: step 2 of 7, worktree
+2026-12-19T22:22:35.312Z  worker      more2-errors-packages-api-src-index-ts: step 3 of 7, tirion
+2026-12-19T22:24:20.495Z  verifier    more2-errors-packages-api-src-index-ts: step 4 of 7, verify
+2026-12-19T22:24:32.924Z  verifier    more2-errors-packages-api-src-index-ts: step 5 of 7, commit
+2026-12-19T22:24:33.027Z  verifier    more2-errors-packages-api-src-index-ts: step 6 of 7, gate
+2026-12-19T22:24:33.030Z  reporter    more2-errors-packages-api-src-index-ts: step 7 of 7, record
+2026-12-19T22:24:36.449Z  reporter    more2-errors-packages-api-src-index-ts: done
+2026-12-19T22:24:37.028Z  planner     more2-errors-packages-api-src-pairing-ts: step 1 of 7, plan
+2026-12-19T22:24:37.082Z  worker      more2-errors-packages-api-src-pairing-ts: step 2 of 7, worktree
+2026-12-19T22:24:45.763Z  worker      more2-errors-packages-api-src-pairing-ts: step 3 of 7, tirion
+2026-12-19T22:25:49.322Z  verifier    more2-errors-packages-api-src-pairing-ts: step 4 of 7, verify
+2026-12-19T22:26:01.499Z  verifier    more2-errors-packages-api-src-pairing-ts: step 5 of 7, commit
+2026-12-19T22:26:01.599Z  verifier    more2-errors-packages-api-src-pairing-ts: step 6 of 7, gate
+2026-12-19T22:26:01.604Z  reporter    more2-errors-packages-api-src-pairing-ts: step 7 of 7, record
+2026-12-19T22:26:05.150Z  reporter    more2-errors-packages-api-src-pairing-ts: done
+2026-12-19T22:26:05.717Z  planner     more2-errors-packages-api-src-server-ts: step 1 of 7, plan
+2026-12-19T22:26:05.775Z  worker      more2-errors-packages-api-src-server-ts: step 2 of 7, worktree
+2026-12-19T22:26:14.756Z  worker      more2-errors-packages-api-src-server-ts: step 3 of 7, tirion
+2026-12-19T22:27:39.134Z  verifier    more2-errors-packages-api-src-server-ts: step 4 of 7, verify
+2026-12-19T22:27:51.190Z  verifier    more2-errors-packages-api-src-server-ts: step 5 of 7, commit
+2026-12-19T22:27:51.289Z  verifier    more2-errors-packages-api-src-server-ts: step 6 of 7, gate
+2026-12-19T22:27:51.293Z  reporter    more2-errors-packages-api-src-server-ts: step 7 of 7, record
+2026-12-19T22:27:54.762Z  reporter    more2-errors-packages-api-src-server-ts: done
+2026-12-19T22:27:55.356Z  planner     more2-errors-packages-awake-src-awake-ts: step 1 of 7, plan
+2026-12-19T22:27:55.411Z  worker      more2-errors-packages-awake-src-awake-ts: step 2 of 7, worktree
+2026-12-19T22:28:04.204Z  worker      more2-errors-packages-awake-src-awake-ts: step 3 of 7, tirion
+2026-12-19T22:28:57.007Z  verifier    more2-errors-packages-awake-src-awake-ts: step 4 of 7, verify
+2026-12-19T22:29:09.085Z  verifier    more2-errors-packages-awake-src-awake-ts: step 5 of 7, commit
+2026-12-19T22:29:09.192Z  verifier    more2-errors-packages-awake-src-awake-ts: step 6 of 7, gate
+2026-12-19T22:29:09.196Z  reporter    more2-errors-packages-awake-src-awake-ts: step 7 of 7, record
+2026-12-19T22:29:12.715Z  reporter    more2-errors-packages-awake-src-awake-ts: done
+2026-12-19T22:29:13.297Z  planner     more2-errors-packages-awake-src-index-ts: step 1 of 7, plan
+2026-12-19T22:29:13.356Z  worker      more2-errors-packages-awake-src-index-ts: step 2 of 7, worktree
+2026-12-19T22:29:22.279Z  worker      more2-errors-packages-awake-src-index-ts: step 3 of 7, tirion
+2026-12-19T22:30:26.188Z  verifier    more2-errors-packages-awake-src-index-ts: step 4 of 7, verify
+2026-12-19T22:30:38.342Z  verifier    more2-errors-packages-awake-src-index-ts: step 5 of 7, commit
+2026-12-19T22:30:38.453Z  verifier    more2-errors-packages-awake-src-index-ts: step 6 of 7, gate
+2026-12-19T22:30:38.457Z  reporter    more2-errors-packages-awake-src-index-ts: step 7 of 7, record
+2026-12-19T22:30:42.002Z  reporter    more2-errors-packages-awake-src-index-ts: done
+2026-12-19T22:30:42.585Z  planner     more2-errors-packages-awake-src-power-ts: step 1 of 7, plan
+2026-12-19T22:30:42.641Z  worker      more2-errors-packages-awake-src-power-ts: step 2 of 7, worktree
+2026-12-19T22:30:51.657Z  worker      more2-errors-packages-awake-src-power-ts: step 3 of 7, tirion
+2026-12-19T22:31:51.595Z  verifier    more2-errors-packages-awake-src-power-ts: step 4 of 7, verify
+2026-12-19T22:32:03.844Z  verifier    more2-errors-packages-awake-src-power-ts: step 5 of 7, commit
+2026-12-19T22:32:03.951Z  verifier    more2-errors-packages-awake-src-power-ts: step 6 of 7, gate
+2026-12-19T22:32:03.955Z  reporter    more2-errors-packages-awake-src-power-ts: step 7 of 7, record
+2026-12-19T22:32:07.706Z  reporter    more2-errors-packages-awake-src-power-ts: done
+2026-12-19T22:32:08.318Z  planner     more2-errors-packages-awake-src-runner-ts: step 1 of 7, plan
+2026-12-19T22:32:08.378Z  worker      more2-errors-packages-awake-src-runner-ts: step 2 of 7, worktree
+2026-12-19T22:32:17.545Z  worker      more2-errors-packages-awake-src-runner-ts: step 3 of 7, tirion
+2026-12-19T22:33:19.224Z  verifier    more2-errors-packages-awake-src-runner-ts: step 4 of 7, verify
+2026-12-19T22:33:31.489Z  verifier    more2-errors-packages-awake-src-runner-ts: step 5 of 7, commit
+2026-12-19T22:33:31.599Z  verifier    more2-errors-packages-awake-src-runner-ts: step 6 of 7, gate
+2026-12-19T22:33:31.603Z  reporter    more2-errors-packages-awake-src-runner-ts: step 7 of 7, record
+2026-12-19T22:33:35.113Z  reporter    more2-errors-packages-awake-src-runner-ts: done
+2026-12-19T22:33:35.675Z  planner     more2-errors-packages-budget-src-index-ts: step 1 of 7, plan
+2026-12-19T22:33:35.739Z  worker      more2-errors-packages-budget-src-index-ts: step 2 of 7, worktree
+2026-12-19T22:33:44.583Z  worker      more2-errors-packages-budget-src-index-ts: step 3 of 7, tirion
+2026-12-19T22:35:10.038Z  verifier    more2-errors-packages-budget-src-index-ts: step 4 of 7, verify
+2026-12-19T22:35:22.291Z  verifier    more2-errors-packages-budget-src-index-ts: step 5 of 7, commit
+2026-12-19T22:35:22.393Z  verifier    more2-errors-packages-budget-src-index-ts: step 6 of 7, gate
+2026-12-19T22:35:22.397Z  reporter    more2-errors-packages-budget-src-index-ts: step 7 of 7, record
+2026-12-19T22:35:26.014Z  reporter    more2-errors-packages-budget-src-index-ts: done
+2026-12-19T22:35:26.614Z  planner     more2-errors-packages-cli-src-index-ts: step 1 of 7, plan
+2026-12-19T22:35:26.727Z  worker      more2-errors-packages-cli-src-index-ts: step 2 of 7, worktree
+2026-12-19T22:35:44.735Z  worker      more2-errors-packages-cli-src-index-ts: step 3 of 7, tirion
+2026-12-19T22:38:01.812Z  verifier    more2-errors-packages-cli-src-index-ts: step 4 of 7, verify
+2026-12-19T22:38:13.967Z  verifier    more2-errors-packages-cli-src-index-ts: step 5 of 7, commit
+2026-12-19T22:38:14.077Z  verifier    more2-errors-packages-cli-src-index-ts: step 6 of 7, gate
+2026-12-19T22:38:14.082Z  reporter    more2-errors-packages-cli-src-index-ts: step 7 of 7, record
+2026-12-19T22:38:17.541Z  reporter    more2-errors-packages-cli-src-index-ts: done
+2026-12-19T22:38:18.130Z  planner     more2-errors-packages-daemon-src-chaos-ts: step 1 of 7, plan
+2026-12-19T22:38:18.189Z  worker      more2-errors-packages-daemon-src-chaos-ts: step 2 of 7, worktree
+2026-12-19T22:38:27.441Z  worker      more2-errors-packages-daemon-src-chaos-ts: step 3 of 7, tirion
+2026-12-19T22:39:34.843Z  verifier    more2-errors-packages-daemon-src-chaos-ts: step 4 of 7, verify
+2026-12-19T22:39:46.862Z  verifier    more2-errors-packages-daemon-src-chaos-ts: step 5 of 7, commit
+2026-12-19T22:39:46.965Z  verifier    more2-errors-packages-daemon-src-chaos-ts: step 6 of 7, gate
+2026-12-19T22:39:46.970Z  reporter    more2-errors-packages-daemon-src-chaos-ts: step 7 of 7, record
+2026-12-19T22:39:50.394Z  reporter    more2-errors-packages-daemon-src-chaos-ts: done
+2026-12-19T22:39:50.979Z  planner     more2-errors-packages-daemon-src-inbox-ts: step 1 of 7, plan
+2026-12-19T22:39:51.035Z  worker      more2-errors-packages-daemon-src-inbox-ts: step 2 of 7, worktree
+2026-12-19T22:40:00.055Z  worker      more2-errors-packages-daemon-src-inbox-ts: step 3 of 7, tirion
+2026-12-19T22:41:02.825Z  verifier    more2-errors-packages-daemon-src-inbox-ts: step 4 of 7, verify
+2026-12-19T22:41:15.122Z  verifier    more2-errors-packages-daemon-src-inbox-ts: step 5 of 7, commit
+2026-12-19T22:41:15.240Z  verifier    more2-errors-packages-daemon-src-inbox-ts: step 6 of 7, gate
+2026-12-19T22:41:15.245Z  reporter    more2-errors-packages-daemon-src-inbox-ts: step 7 of 7, record
+2026-12-19T22:41:18.785Z  reporter    more2-errors-packages-daemon-src-inbox-ts: done
+2026-12-19T22:41:19.376Z  planner     more2-errors-packages-daemon-src-index-ts: step 1 of 7, plan
+2026-12-19T22:41:19.440Z  worker      more2-errors-packages-daemon-src-index-ts: step 2 of 7, worktree
+2026-12-19T22:41:28.585Z  worker      more2-errors-packages-daemon-src-index-ts: step 3 of 7, tirion
+2026-12-19T22:41:42.002Z  verifier    more2-errors-packages-daemon-src-index-ts: step 4 of 7, verify
+2026-12-19T22:41:42.275Z  verifier    more2-errors-packages-daemon-src-index-ts: step 5 of 7, commit
+2026-12-19T22:41:42.280Z  verifier    more2-errors-packages-daemon-src-index-ts: step 6 of 7, gate
+2026-12-19T22:41:42.284Z  reporter    more2-errors-packages-daemon-src-index-ts: step 7 of 7, record
+2026-12-19T22:41:45.990Z  reporter    more2-errors-packages-daemon-src-index-ts: needs_you
+2026-12-19T22:41:46.597Z  planner     more2-errors-packages-daemon-src-ledger-ts: step 1 of 7, plan
+2026-12-19T22:41:46.657Z  worker      more2-errors-packages-daemon-src-ledger-ts: step 2 of 7, worktree
+2026-12-19T22:41:55.871Z  worker      more2-errors-packages-daemon-src-ledger-ts: step 3 of 7, tirion
+2026-12-19T22:42:47.264Z  verifier    more2-errors-packages-daemon-src-ledger-ts: step 4 of 7, verify
+2026-12-19T22:42:47.634Z  verifier    more2-errors-packages-daemon-src-ledger-ts: step 5 of 7, commit
+2026-12-19T22:42:47.639Z  verifier    more2-errors-packages-daemon-src-ledger-ts: step 6 of 7, gate
+2026-12-19T22:42:47.644Z  reporter    more2-errors-packages-daemon-src-ledger-ts: step 7 of 7, record
+2026-12-19T22:42:51.305Z  reporter    more2-errors-packages-daemon-src-ledger-ts: blocked
+2026-12-19T22:42:51.890Z  planner     more2-errors-packages-daemon-src-lock-ts: step 1 of 7, plan
+2026-12-19T22:42:51.951Z  worker      more2-errors-packages-daemon-src-lock-ts: step 2 of 7, worktree
+2026-12-19T22:43:01.074Z  worker      more2-errors-packages-daemon-src-lock-ts: step 3 of 7, tirion
+2026-12-19T22:44:30.268Z  verifier    more2-errors-packages-daemon-src-lock-ts: step 4 of 7, verify
+2026-12-19T22:44:42.180Z  verifier    more2-errors-packages-daemon-src-lock-ts: step 5 of 7, commit
+2026-12-19T22:44:42.290Z  verifier    more2-errors-packages-daemon-src-lock-ts: step 6 of 7, gate
+2026-12-19T22:44:42.295Z  reporter    more2-errors-packages-daemon-src-lock-ts: step 7 of 7, record
+2026-12-19T22:44:45.915Z  reporter    more2-errors-packages-daemon-src-lock-ts: done
+2026-12-19T22:44:46.749Z  planner     more2-errors-packages-daemon-src-log-ts: step 1 of 7, plan
+2026-12-19T22:44:46.807Z  worker      more2-errors-packages-daemon-src-log-ts: step 2 of 7, worktree
+2026-12-19T22:44:56.071Z  worker      more2-errors-packages-daemon-src-log-ts: step 3 of 7, tirion
+2026-12-19T22:47:50.697Z  verifier    more2-errors-packages-daemon-src-log-ts: step 4 of 7, verify
+2026-12-19T22:48:03.087Z  verifier    more2-errors-packages-daemon-src-log-ts: step 5 of 7, commit
+2026-12-19T22:48:03.186Z  verifier    more2-errors-packages-daemon-src-log-ts: step 6 of 7, gate
+2026-12-19T22:48:03.189Z  reporter    more2-errors-packages-daemon-src-log-ts: step 7 of 7, record
+2026-12-19T22:48:06.809Z  reporter    more2-errors-packages-daemon-src-log-ts: done
+2026-12-19T22:48:07.447Z  planner     more2-errors-packages-daemon-src-night-ts: step 1 of 7, plan
+2026-12-19T22:48:07.507Z  worker      more2-errors-packages-daemon-src-night-ts: step 2 of 7, worktree
+2026-12-19T22:48:16.516Z  worker      more2-errors-packages-daemon-src-night-ts: step 3 of 7, tirion
+2026-12-19T22:51:29.430Z  verifier    more2-errors-packages-daemon-src-night-ts: step 4 of 7, verify
+2026-12-19T22:51:41.608Z  verifier    more2-errors-packages-daemon-src-night-ts: step 5 of 7, commit
+2026-12-19T22:51:41.710Z  verifier    more2-errors-packages-daemon-src-night-ts: step 6 of 7, gate
+2026-12-19T22:51:41.714Z  reporter    more2-errors-packages-daemon-src-night-ts: step 7 of 7, record
+2026-12-19T22:51:45.021Z  reporter    more2-errors-packages-daemon-src-night-ts: done
+2026-12-19T22:51:45.626Z  planner     more2-errors-packages-daemon-src-stop-ts: step 1 of 7, plan
+2026-12-19T22:51:45.681Z  worker      more2-errors-packages-daemon-src-stop-ts: step 2 of 7, worktree
+2026-12-19T22:51:54.792Z  worker      more2-errors-packages-daemon-src-stop-ts: step 3 of 7, tirion
+2026-12-19T22:52:43.076Z  verifier    more2-errors-packages-daemon-src-stop-ts: step 4 of 7, verify
+2026-12-19T22:52:55.179Z  verifier    more2-errors-packages-daemon-src-stop-ts: step 5 of 7, commit
+2026-12-19T22:52:55.285Z  verifier    more2-errors-packages-daemon-src-stop-ts: step 6 of 7, gate
+2026-12-19T22:52:55.288Z  reporter    more2-errors-packages-daemon-src-stop-ts: step 7 of 7, record
+2026-12-19T22:52:58.835Z  reporter    more2-errors-packages-daemon-src-stop-ts: done
+2026-12-19T22:52:59.442Z  planner     more2-errors-packages-daemon-src-task-ts: step 1 of 7, plan
+2026-12-19T22:52:59.501Z  worker      more2-errors-packages-daemon-src-task-ts: step 2 of 7, worktree
+2026-12-19T22:53:08.821Z  worker      more2-errors-packages-daemon-src-task-ts: step 3 of 7, tirion
+2026-12-19T22:55:06.936Z  verifier    more2-errors-packages-daemon-src-task-ts: step 4 of 7, verify
+2026-12-19T22:55:18.914Z  verifier    more2-errors-packages-daemon-src-task-ts: step 5 of 7, commit
+2026-12-19T22:55:19.017Z  verifier    more2-errors-packages-daemon-src-task-ts: step 6 of 7, gate
+2026-12-19T22:55:19.021Z  reporter    more2-errors-packages-daemon-src-task-ts: step 7 of 7, record
+2026-12-19T22:55:22.448Z  reporter    more2-errors-packages-daemon-src-task-ts: done
+2026-12-19T22:55:23.027Z  planner     more2-errors-packages-policy-src-index-ts: step 1 of 7, plan
+2026-12-19T22:55:23.081Z  worker      more2-errors-packages-policy-src-index-ts: step 2 of 7, worktree
+2026-12-19T22:55:32.144Z  worker      more2-errors-packages-policy-src-index-ts: step 3 of 7, tirion
+2026-12-19T22:56:37.129Z  verifier    more2-errors-packages-policy-src-index-ts: step 4 of 7, verify
+2026-12-19T22:56:49.220Z  verifier    more2-errors-packages-policy-src-index-ts: step 5 of 7, commit
+2026-12-19T22:56:49.320Z  verifier    more2-errors-packages-policy-src-index-ts: step 6 of 7, gate
+2026-12-19T22:56:49.324Z  reporter    more2-errors-packages-policy-src-index-ts: step 7 of 7, record
+2026-12-19T22:56:52.841Z  reporter    more2-errors-packages-policy-src-index-ts: done
+2026-12-19T22:56:53.434Z  planner     more2-flow-packages-agents-src-config-ts: step 1 of 7, plan
+2026-12-19T22:56:53.491Z  worker      more2-flow-packages-agents-src-config-ts: step 2 of 7, worktree
+2026-12-19T22:57:02.685Z  worker      more2-flow-packages-agents-src-config-ts: step 3 of 7, tirion
+2026-12-19T22:58:08.513Z  verifier    more2-flow-packages-agents-src-config-ts: step 4 of 7, verify
+2026-12-19T22:58:20.461Z  verifier    more2-flow-packages-agents-src-config-ts: step 5 of 7, commit
+2026-12-19T22:58:20.577Z  verifier    more2-flow-packages-agents-src-config-ts: step 6 of 7, gate
+2026-12-19T22:58:20.584Z  reporter    more2-flow-packages-agents-src-config-ts: step 7 of 7, record
+2026-12-19T22:58:24.979Z  reporter    more2-flow-packages-agents-src-config-ts: done
+2026-12-19T22:58:25.551Z  planner     more2-flow-packages-agents-src-dispatcher-ts: step 1 of 7, plan
+2026-12-19T22:58:25.614Z  worker      more2-flow-packages-agents-src-dispatcher-ts: step 2 of 7, worktree
+2026-12-19T22:58:51.566Z  worker      more2-flow-packages-agents-src-dispatcher-ts: step 3 of 7, tirion
+2026-12-19T23:00:04.873Z  verifier    more2-flow-packages-agents-src-dispatcher-ts: step 4 of 7, verify
+2026-12-19T23:01:02.756Z  verifier    more2-flow-packages-agents-src-dispatcher-ts: step 5 of 7, commit
+2026-12-19T23:01:02.872Z  verifier    more2-flow-packages-agents-src-dispatcher-ts: step 6 of 7, gate
+2026-12-19T23:01:02.876Z  reporter    more2-flow-packages-agents-src-dispatcher-ts: step 7 of 7, record
+2026-12-19T23:01:06.641Z  reporter    more2-flow-packages-agents-src-dispatcher-ts: done
+2026-12-19T23:01:07.235Z  planner     more2-flow-packages-agents-src-exec-ts: step 1 of 7, plan
+2026-12-19T23:01:07.291Z  worker      more2-flow-packages-agents-src-exec-ts: step 2 of 7, worktree
+2026-12-19T23:01:16.141Z  worker      more2-flow-packages-agents-src-exec-ts: step 3 of 7, tirion
+2026-12-19T23:02:46.760Z  verifier    more2-flow-packages-agents-src-exec-ts: step 4 of 7, verify
+2026-12-19T23:02:59.344Z  verifier    more2-flow-packages-agents-src-exec-ts: step 5 of 7, commit
+2026-12-19T23:02:59.447Z  verifier    more2-flow-packages-agents-src-exec-ts: step 6 of 7, gate
+2026-12-19T23:02:59.450Z  reporter    more2-flow-packages-agents-src-exec-ts: step 7 of 7, record
+2026-12-19T23:03:02.948Z  reporter    more2-flow-packages-agents-src-exec-ts: done
+2026-12-19T23:03:03.536Z  planner     more2-flow-packages-agents-src-gate-ts: step 1 of 7, plan
+2026-12-19T23:03:03.595Z  worker      more2-flow-packages-agents-src-gate-ts: step 2 of 7, worktree
+2026-12-19T23:03:12.556Z  worker      more2-flow-packages-agents-src-gate-ts: step 3 of 7, tirion
+2026-12-19T23:04:32.158Z  verifier    more2-flow-packages-agents-src-gate-ts: step 4 of 7, verify
+2026-12-19T23:04:44.119Z  verifier    more2-flow-packages-agents-src-gate-ts: step 5 of 7, commit
+2026-12-19T23:04:44.220Z  verifier    more2-flow-packages-agents-src-gate-ts: step 6 of 7, gate
+2026-12-19T23:04:44.225Z  reporter    more2-flow-packages-agents-src-gate-ts: step 7 of 7, record
+2026-12-19T23:04:47.682Z  reporter    more2-flow-packages-agents-src-gate-ts: done
+2026-12-19T23:04:48.274Z  planner     more2-flow-packages-agents-src-git-ts: step 1 of 7, plan
+2026-12-19T23:04:48.334Z  worker      more2-flow-packages-agents-src-git-ts: step 2 of 7, worktree
+2026-12-19T23:04:57.555Z  worker      more2-flow-packages-agents-src-git-ts: step 3 of 7, tirion
+2026-12-19T23:06:40.415Z  verifier    more2-flow-packages-agents-src-git-ts: step 4 of 7, verify
+2026-12-19T23:06:53.093Z  verifier    more2-flow-packages-agents-src-git-ts: step 5 of 7, commit
+2026-12-19T23:06:53.196Z  verifier    more2-flow-packages-agents-src-git-ts: step 6 of 7, gate
+2026-12-19T23:06:53.202Z  reporter    more2-flow-packages-agents-src-git-ts: step 7 of 7, record
+2026-12-19T23:06:56.689Z  reporter    more2-flow-packages-agents-src-git-ts: done
+2026-12-19T23:06:57.276Z  planner     more2-flow-packages-agents-src-goals-ts: step 1 of 7, plan
+2026-12-19T23:06:57.329Z  worker      more2-flow-packages-agents-src-goals-ts: step 2 of 7, worktree
+2026-12-19T23:07:06.250Z  worker      more2-flow-packages-agents-src-goals-ts: step 3 of 7, tirion
+2026-12-19T23:08:11.841Z  verifier    more2-flow-packages-agents-src-goals-ts: step 4 of 7, verify
+2026-12-19T23:08:23.969Z  verifier    more2-flow-packages-agents-src-goals-ts: step 5 of 7, commit
+2026-12-19T23:08:24.078Z  verifier    more2-flow-packages-agents-src-goals-ts: step 6 of 7, gate
+2026-12-19T23:08:24.082Z  reporter    more2-flow-packages-agents-src-goals-ts: step 7 of 7, record
+2026-12-19T23:08:27.560Z  reporter    more2-flow-packages-agents-src-goals-ts: done
+2026-12-19T23:08:28.149Z  planner     more2-flow-packages-agents-src-index-ts: step 1 of 7, plan
+2026-12-19T23:08:28.201Z  worker      more2-flow-packages-agents-src-index-ts: step 2 of 7, worktree
+2026-12-19T23:08:37.126Z  worker      more2-flow-packages-agents-src-index-ts: step 3 of 7, tirion
+2026-12-19T23:09:50.757Z  verifier    more2-flow-packages-agents-src-index-ts: step 4 of 7, verify
+2026-12-19T23:10:03.058Z  verifier    more2-flow-packages-agents-src-index-ts: step 5 of 7, commit
+2026-12-19T23:10:03.160Z  verifier    more2-flow-packages-agents-src-index-ts: step 6 of 7, gate
+2026-12-19T23:10:03.163Z  reporter    more2-flow-packages-agents-src-index-ts: step 7 of 7, record
+2026-12-19T23:10:06.610Z  reporter    more2-flow-packages-agents-src-index-ts: done
+2026-12-19T23:10:07.173Z  planner     more2-flow-packages-agents-src-planner-ts: step 1 of 7, plan
+2026-12-19T23:10:07.228Z  worker      more2-flow-packages-agents-src-planner-ts: step 2 of 7, worktree
+2026-12-19T23:10:16.191Z  worker      more2-flow-packages-agents-src-planner-ts: step 3 of 7, tirion
+2026-12-19T23:12:24.467Z  verifier    more2-flow-packages-agents-src-planner-ts: step 4 of 7, verify
+2026-12-19T23:12:36.773Z  verifier    more2-flow-packages-agents-src-planner-ts: step 5 of 7, commit
+2026-12-19T23:12:36.874Z  verifier    more2-flow-packages-agents-src-planner-ts: step 6 of 7, gate
+2026-12-19T23:12:36.878Z  reporter    more2-flow-packages-agents-src-planner-ts: step 7 of 7, record
+2026-12-19T23:12:40.514Z  reporter    more2-flow-packages-agents-src-planner-ts: done
+2026-12-19T23:12:41.151Z  planner     more2-flow-packages-agents-src-reporter-ts: step 1 of 7, plan
+2026-12-19T23:12:41.209Z  worker      more2-flow-packages-agents-src-reporter-ts: step 2 of 7, worktree
+2026-12-19T23:12:50.429Z  worker      more2-flow-packages-agents-src-reporter-ts: step 3 of 7, tirion
+2026-12-19T23:14:02.386Z  verifier    more2-flow-packages-agents-src-reporter-ts: step 4 of 7, verify
+2026-12-19T23:14:14.858Z  verifier    more2-flow-packages-agents-src-reporter-ts: step 5 of 7, commit
+2026-12-19T23:14:14.964Z  verifier    more2-flow-packages-agents-src-reporter-ts: step 6 of 7, gate
+2026-12-19T23:14:14.969Z  reporter    more2-flow-packages-agents-src-reporter-ts: step 7 of 7, record
+2026-12-19T23:14:19.069Z  reporter    more2-flow-packages-agents-src-reporter-ts: done
+2026-12-19T23:14:19.679Z  planner     more2-flow-packages-agents-src-sonar-ts: step 1 of 7, plan
+2026-12-19T23:14:19.733Z  worker      more2-flow-packages-agents-src-sonar-ts: step 2 of 7, worktree
+2026-12-19T23:14:28.902Z  worker      more2-flow-packages-agents-src-sonar-ts: step 3 of 7, tirion
+2026-12-19T23:15:59.207Z  verifier    more2-flow-packages-agents-src-sonar-ts: step 4 of 7, verify
+2026-12-19T23:16:58.734Z  verifier    more2-flow-packages-agents-src-sonar-ts: step 5 of 7, commit
+2026-12-19T23:16:58.837Z  verifier    more2-flow-packages-agents-src-sonar-ts: step 6 of 7, gate
+2026-12-19T23:16:58.841Z  reporter    more2-flow-packages-agents-src-sonar-ts: step 7 of 7, record
+2026-12-19T23:17:02.412Z  reporter    more2-flow-packages-agents-src-sonar-ts: done
+2026-12-19T23:17:02.999Z  planner     more2-flow-packages-agents-src-verifier-ts: step 1 of 7, plan
+2026-12-19T23:17:03.053Z  worker      more2-flow-packages-agents-src-verifier-ts: step 2 of 7, worktree
+2026-12-19T23:17:12.203Z  worker      more2-flow-packages-agents-src-verifier-ts: step 3 of 7, tirion
+2026-12-19T23:18:44.530Z  verifier    more2-flow-packages-agents-src-verifier-ts: step 4 of 7, verify
+2026-12-19T23:18:56.590Z  verifier    more2-flow-packages-agents-src-verifier-ts: step 5 of 7, commit
+2026-12-19T23:18:56.686Z  verifier    more2-flow-packages-agents-src-verifier-ts: step 6 of 7, gate
+2026-12-19T23:18:56.690Z  reporter    more2-flow-packages-agents-src-verifier-ts: step 7 of 7, record
+2026-12-19T23:19:00.150Z  reporter    more2-flow-packages-agents-src-verifier-ts: done
+2026-12-19T23:19:00.722Z  planner     more2-flow-packages-agents-src-worker-ts: step 1 of 7, plan
+2026-12-19T23:19:00.777Z  worker      more2-flow-packages-agents-src-worker-ts: step 2 of 7, worktree
+2026-12-19T23:19:09.829Z  worker      more2-flow-packages-agents-src-worker-ts: step 3 of 7, tirion
+2026-12-19T23:20:21.148Z  verifier    more2-flow-packages-agents-src-worker-ts: step 4 of 7, verify
+2026-12-19T23:20:33.370Z  verifier    more2-flow-packages-agents-src-worker-ts: step 5 of 7, commit
+2026-12-19T23:20:33.471Z  verifier    more2-flow-packages-agents-src-worker-ts: step 6 of 7, gate
+2026-12-19T23:20:33.474Z  reporter    more2-flow-packages-agents-src-worker-ts: step 7 of 7, record
+2026-12-19T23:20:37.010Z  reporter    more2-flow-packages-agents-src-worker-ts: done
+2026-12-19T23:20:37.579Z  planner     more2-flow-packages-api-src-index-ts: step 1 of 7, plan
+2026-12-19T23:20:37.634Z  worker      more2-flow-packages-api-src-index-ts: step 2 of 7, worktree
+2026-12-19T23:20:46.391Z  worker      more2-flow-packages-api-src-index-ts: step 3 of 7, tirion
+2026-12-19T23:21:57.307Z  verifier    more2-flow-packages-api-src-index-ts: step 4 of 7, verify
+2026-12-19T23:22:09.305Z  verifier    more2-flow-packages-api-src-index-ts: step 5 of 7, commit
+2026-12-19T23:22:09.402Z  verifier    more2-flow-packages-api-src-index-ts: step 6 of 7, gate
+2026-12-19T23:22:09.406Z  reporter    more2-flow-packages-api-src-index-ts: step 7 of 7, record
+2026-12-19T23:22:12.856Z  reporter    more2-flow-packages-api-src-index-ts: done
+2026-12-19T23:22:13.449Z  planner     more2-flow-packages-api-src-pairing-ts: step 1 of 7, plan
+2026-12-19T23:22:13.504Z  worker      more2-flow-packages-api-src-pairing-ts: step 2 of 7, worktree
+2026-12-19T23:22:22.314Z  worker      more2-flow-packages-api-src-pairing-ts: step 3 of 7, tirion
+2026-12-19T23:23:37.418Z  verifier    more2-flow-packages-api-src-pairing-ts: step 4 of 7, verify
+2026-12-19T23:23:49.543Z  verifier    more2-flow-packages-api-src-pairing-ts: step 5 of 7, commit
+2026-12-19T23:23:49.657Z  verifier    more2-flow-packages-api-src-pairing-ts: step 6 of 7, gate
+2026-12-19T23:23:49.661Z  reporter    more2-flow-packages-api-src-pairing-ts: step 7 of 7, record
+2026-12-19T23:23:53.134Z  reporter    more2-flow-packages-api-src-pairing-ts: done
+2026-12-19T23:23:53.713Z  planner     more2-flow-packages-api-src-server-ts: step 1 of 7, plan
+2026-12-19T23:23:53.768Z  worker      more2-flow-packages-api-src-server-ts: step 2 of 7, worktree
+2026-12-19T23:24:02.966Z  worker      more2-flow-packages-api-src-server-ts: step 3 of 7, tirion
+2026-12-19T23:25:40.517Z  verifier    more2-flow-packages-api-src-server-ts: step 4 of 7, verify
+2026-12-19T23:25:52.416Z  verifier    more2-flow-packages-api-src-server-ts: step 5 of 7, commit
+2026-12-19T23:25:52.516Z  verifier    more2-flow-packages-api-src-server-ts: step 6 of 7, gate
+2026-12-19T23:25:52.520Z  reporter    more2-flow-packages-api-src-server-ts: step 7 of 7, record
+2026-12-19T23:25:55.997Z  reporter    more2-flow-packages-api-src-server-ts: done
+2026-12-19T23:25:56.595Z  planner     more2-flow-packages-awake-src-awake-ts: step 1 of 7, plan
+2026-12-19T23:25:56.647Z  worker      more2-flow-packages-awake-src-awake-ts: step 2 of 7, worktree
+2026-12-19T23:26:05.616Z  worker      more2-flow-packages-awake-src-awake-ts: step 3 of 7, tirion
+2026-12-19T23:27:25.194Z  verifier    more2-flow-packages-awake-src-awake-ts: step 4 of 7, verify
+2026-12-19T23:27:37.815Z  verifier    more2-flow-packages-awake-src-awake-ts: step 5 of 7, commit
+2026-12-19T23:27:37.918Z  verifier    more2-flow-packages-awake-src-awake-ts: step 6 of 7, gate
+2026-12-19T23:27:37.922Z  reporter    more2-flow-packages-awake-src-awake-ts: step 7 of 7, record
+2026-12-19T23:27:41.974Z  reporter    more2-flow-packages-awake-src-awake-ts: done
+2026-12-19T23:27:42.574Z  planner     more2-flow-packages-awake-src-index-ts: step 1 of 7, plan
+2026-12-19T23:27:42.636Z  worker      more2-flow-packages-awake-src-index-ts: step 2 of 7, worktree
+2026-12-19T23:27:51.475Z  worker      more2-flow-packages-awake-src-index-ts: step 3 of 7, tirion
+2026-12-19T23:29:10.188Z  verifier    more2-flow-packages-awake-src-index-ts: step 4 of 7, verify
+2026-12-19T23:29:22.465Z  verifier    more2-flow-packages-awake-src-index-ts: step 5 of 7, commit
+2026-12-19T23:29:22.570Z  verifier    more2-flow-packages-awake-src-index-ts: step 6 of 7, gate
+2026-12-19T23:29:22.576Z  reporter    more2-flow-packages-awake-src-index-ts: step 7 of 7, record
+2026-12-19T23:29:26.388Z  reporter    more2-flow-packages-awake-src-index-ts: done
+2026-12-19T23:29:27.021Z  planner     more2-flow-packages-awake-src-power-ts: step 1 of 7, plan
+2026-12-19T23:29:27.082Z  worker      more2-flow-packages-awake-src-power-ts: step 2 of 7, worktree
+2026-12-19T23:29:36.327Z  worker      more2-flow-packages-awake-src-power-ts: step 3 of 7, tirion
+2026-12-19T23:30:46.432Z  verifier    more2-flow-packages-awake-src-power-ts: step 4 of 7, verify
+2026-12-19T23:30:58.475Z  verifier    more2-flow-packages-awake-src-power-ts: step 5 of 7, commit
+2026-12-19T23:30:58.579Z  verifier    more2-flow-packages-awake-src-power-ts: step 6 of 7, gate
+2026-12-19T23:30:58.584Z  reporter    more2-flow-packages-awake-src-power-ts: step 7 of 7, record
+2026-12-19T23:31:02.126Z  reporter    more2-flow-packages-awake-src-power-ts: done
+2026-12-19T23:31:02.691Z  planner     more2-flow-packages-awake-src-runner-ts: step 1 of 7, plan
+2026-12-19T23:31:02.753Z  worker      more2-flow-packages-awake-src-runner-ts: step 2 of 7, worktree
+2026-12-19T23:31:11.676Z  worker      more2-flow-packages-awake-src-runner-ts: step 3 of 7, tirion
+2026-12-19T23:32:11.551Z  verifier    more2-flow-packages-awake-src-runner-ts: step 4 of 7, verify
+2026-12-19T23:32:23.543Z  verifier    more2-flow-packages-awake-src-runner-ts: step 5 of 7, commit
+2026-12-19T23:32:23.656Z  verifier    more2-flow-packages-awake-src-runner-ts: step 6 of 7, gate
+2026-12-19T23:32:23.660Z  reporter    more2-flow-packages-awake-src-runner-ts: step 7 of 7, record
+2026-12-19T23:32:27.154Z  reporter    more2-flow-packages-awake-src-runner-ts: done
+2026-12-19T23:32:27.719Z  planner     more2-flow-packages-budget-src-index-ts: step 1 of 7, plan
+2026-12-19T23:32:27.775Z  worker      more2-flow-packages-budget-src-index-ts: step 2 of 7, worktree
+2026-12-19T23:32:36.804Z  worker      more2-flow-packages-budget-src-index-ts: step 3 of 7, tirion
+2026-12-19T23:33:40.031Z  verifier    more2-flow-packages-budget-src-index-ts: step 4 of 7, verify
+2026-12-19T23:33:52.395Z  verifier    more2-flow-packages-budget-src-index-ts: step 5 of 7, commit
+2026-12-19T23:33:52.506Z  verifier    more2-flow-packages-budget-src-index-ts: step 6 of 7, gate
+2026-12-19T23:33:52.511Z  reporter    more2-flow-packages-budget-src-index-ts: step 7 of 7, record
+2026-12-19T23:33:56.039Z  reporter    more2-flow-packages-budget-src-index-ts: done
+2026-12-19T23:33:56.628Z  planner     more2-flow-packages-cli-src-index-ts: step 1 of 7, plan
+2026-12-19T23:33:56.682Z  worker      more2-flow-packages-cli-src-index-ts: step 2 of 7, worktree
+2026-12-19T23:34:05.722Z  worker      more2-flow-packages-cli-src-index-ts: step 3 of 7, tirion
+2026-12-19T23:35:46.297Z  verifier    more2-flow-packages-cli-src-index-ts: step 4 of 7, verify
+2026-12-19T23:35:58.417Z  verifier    more2-flow-packages-cli-src-index-ts: step 5 of 7, commit
+2026-12-19T23:35:58.522Z  verifier    more2-flow-packages-cli-src-index-ts: step 6 of 7, gate
+2026-12-19T23:35:58.526Z  reporter    more2-flow-packages-cli-src-index-ts: step 7 of 7, record
+2026-12-19T23:36:02.098Z  reporter    more2-flow-packages-cli-src-index-ts: done
+2026-12-19T23:36:02.669Z  planner     more2-flow-packages-daemon-src-chaos-ts: step 1 of 7, plan
+2026-12-19T23:36:02.730Z  worker      more2-flow-packages-daemon-src-chaos-ts: step 2 of 7, worktree
+2026-12-19T23:36:11.760Z  worker      more2-flow-packages-daemon-src-chaos-ts: step 3 of 7, tirion
+2026-12-19T23:37:13.481Z  verifier    more2-flow-packages-daemon-src-chaos-ts: step 4 of 7, verify
+2026-12-19T23:37:25.648Z  verifier    more2-flow-packages-daemon-src-chaos-ts: step 5 of 7, commit
+2026-12-19T23:37:25.755Z  verifier    more2-flow-packages-daemon-src-chaos-ts: step 6 of 7, gate
+2026-12-19T23:37:25.759Z  reporter    more2-flow-packages-daemon-src-chaos-ts: step 7 of 7, record
+2026-12-19T23:37:29.279Z  reporter    more2-flow-packages-daemon-src-chaos-ts: done
+2026-12-19T23:37:29.865Z  planner     more2-flow-packages-daemon-src-inbox-ts: step 1 of 7, plan
+2026-12-19T23:37:29.919Z  worker      more2-flow-packages-daemon-src-inbox-ts: step 2 of 7, worktree
+2026-12-19T23:37:38.909Z  worker      more2-flow-packages-daemon-src-inbox-ts: step 3 of 7, tirion
+2026-12-19T23:38:47.672Z  verifier    more2-flow-packages-daemon-src-inbox-ts: step 4 of 7, verify
+2026-12-19T23:38:59.932Z  verifier    more2-flow-packages-daemon-src-inbox-ts: step 5 of 7, commit
+2026-12-19T23:39:00.036Z  verifier    more2-flow-packages-daemon-src-inbox-ts: step 6 of 7, gate
+2026-12-19T23:39:00.040Z  reporter    more2-flow-packages-daemon-src-inbox-ts: step 7 of 7, record
+2026-12-19T23:39:03.489Z  reporter    more2-flow-packages-daemon-src-inbox-ts: done
+2026-12-19T23:39:04.063Z  planner     more2-flow-packages-daemon-src-index-ts: step 1 of 7, plan
+2026-12-19T23:39:04.118Z  worker      more2-flow-packages-daemon-src-index-ts: step 2 of 7, worktree
+2026-12-19T23:39:13.160Z  worker      more2-flow-packages-daemon-src-index-ts: step 3 of 7, tirion
+2026-12-19T23:39:27.849Z  verifier    more2-flow-packages-daemon-src-index-ts: step 4 of 7, verify
+2026-12-19T23:39:28.094Z  verifier    more2-flow-packages-daemon-src-index-ts: step 5 of 7, commit
+2026-12-19T23:39:28.097Z  verifier    more2-flow-packages-daemon-src-index-ts: step 6 of 7, gate
+2026-12-19T23:39:28.101Z  reporter    more2-flow-packages-daemon-src-index-ts: step 7 of 7, record
+2026-12-19T23:39:31.862Z  reporter    more2-flow-packages-daemon-src-index-ts: needs_you
+2026-12-19T23:39:32.449Z  planner     more2-flow-packages-daemon-src-ledger-ts: step 1 of 7, plan
+2026-12-19T23:39:32.504Z  worker      more2-flow-packages-daemon-src-ledger-ts: step 2 of 7, worktree
+2026-12-19T23:39:41.792Z  worker      more2-flow-packages-daemon-src-ledger-ts: step 3 of 7, tirion
+2026-12-19T23:40:38.665Z  verifier    more2-flow-packages-daemon-src-ledger-ts: step 4 of 7, verify
+2026-12-19T23:40:50.447Z  verifier    more2-flow-packages-daemon-src-ledger-ts: step 5 of 7, commit
+2026-12-19T23:40:50.550Z  verifier    more2-flow-packages-daemon-src-ledger-ts: step 6 of 7, gate
+2026-12-19T23:40:50.554Z  reporter    more2-flow-packages-daemon-src-ledger-ts: step 7 of 7, record
+2026-12-19T23:40:54.074Z  reporter    more2-flow-packages-daemon-src-ledger-ts: done
+2026-12-19T23:40:54.657Z  planner     more2-flow-packages-daemon-src-lock-ts: step 1 of 7, plan
+2026-12-19T23:40:54.715Z  worker      more2-flow-packages-daemon-src-lock-ts: step 2 of 7, worktree
+2026-12-19T23:41:03.919Z  worker      more2-flow-packages-daemon-src-lock-ts: step 3 of 7, tirion
+2026-12-19T23:42:05.528Z  verifier    more2-flow-packages-daemon-src-lock-ts: step 4 of 7, verify
+2026-12-19T23:42:17.411Z  verifier    more2-flow-packages-daemon-src-lock-ts: step 5 of 7, commit
+2026-12-19T23:42:17.515Z  verifier    more2-flow-packages-daemon-src-lock-ts: step 6 of 7, gate
+2026-12-19T23:42:17.518Z  reporter    more2-flow-packages-daemon-src-lock-ts: step 7 of 7, record
+2026-12-19T23:42:21.011Z  reporter    more2-flow-packages-daemon-src-lock-ts: done
+2026-12-19T23:42:21.870Z  planner     more2-flow-packages-daemon-src-log-ts: step 1 of 7, plan
+2026-12-19T23:42:21.931Z  worker      more2-flow-packages-daemon-src-log-ts: step 2 of 7, worktree
+2026-12-19T23:42:30.866Z  worker      more2-flow-packages-daemon-src-log-ts: step 3 of 7, tirion
+2026-12-19T23:45:26.182Z  verifier    more2-flow-packages-daemon-src-log-ts: step 4 of 7, verify
+2026-12-19T23:45:38.319Z  verifier    more2-flow-packages-daemon-src-log-ts: step 5 of 7, commit
+2026-12-19T23:45:38.449Z  verifier    more2-flow-packages-daemon-src-log-ts: step 6 of 7, gate
+2026-12-19T23:45:38.480Z  reporter    more2-flow-packages-daemon-src-log-ts: step 7 of 7, record
+2026-12-19T23:45:43.862Z  reporter    more2-flow-packages-daemon-src-log-ts: done
+2026-12-19T23:45:44.756Z  planner     more2-flow-packages-daemon-src-night-ts: step 1 of 7, plan
+2026-12-19T23:45:44.959Z  worker      more2-flow-packages-daemon-src-night-ts: step 2 of 7, worktree
+2026-12-19T23:45:54.209Z  worker      more2-flow-packages-daemon-src-night-ts: step 3 of 7, tirion
+2026-12-19T23:47:34.218Z  verifier    more2-flow-packages-daemon-src-night-ts: step 4 of 7, verify
+2026-12-19T23:47:46.353Z  verifier    more2-flow-packages-daemon-src-night-ts: step 5 of 7, commit
+2026-12-19T23:47:46.455Z  verifier    more2-flow-packages-daemon-src-night-ts: step 6 of 7, gate
+2026-12-19T23:47:46.459Z  reporter    more2-flow-packages-daemon-src-night-ts: step 7 of 7, record
+2026-12-19T23:47:49.953Z  reporter    more2-flow-packages-daemon-src-night-ts: done
+2026-12-19T23:47:50.737Z  planner     more2-flow-packages-daemon-src-stop-ts: step 1 of 7, plan
+2026-12-19T23:47:50.802Z  worker      more2-flow-packages-daemon-src-stop-ts: step 2 of 7, worktree
+2026-12-19T23:47:59.688Z  worker      more2-flow-packages-daemon-src-stop-ts: step 3 of 7, tirion
+2026-12-19T23:49:04.538Z  verifier    more2-flow-packages-daemon-src-stop-ts: step 4 of 7, verify
+2026-12-19T23:49:16.609Z  verifier    more2-flow-packages-daemon-src-stop-ts: step 5 of 7, commit
+2026-12-19T23:49:16.725Z  verifier    more2-flow-packages-daemon-src-stop-ts: step 6 of 7, gate
+2026-12-19T23:49:16.730Z  reporter    more2-flow-packages-daemon-src-stop-ts: step 7 of 7, record
+2026-12-19T23:49:20.260Z  reporter    more2-flow-packages-daemon-src-stop-ts: done
+2026-12-19T23:49:20.843Z  planner     more2-flow-packages-daemon-src-task-ts: step 1 of 7, plan
+2026-12-19T23:49:20.898Z  worker      more2-flow-packages-daemon-src-task-ts: step 2 of 7, worktree
+2026-12-19T23:49:29.919Z  worker      more2-flow-packages-daemon-src-task-ts: step 3 of 7, tirion
+2026-12-19T23:51:18.676Z  verifier    more2-flow-packages-daemon-src-task-ts: step 4 of 7, verify
+2026-12-19T23:51:30.934Z  verifier    more2-flow-packages-daemon-src-task-ts: step 5 of 7, commit
+2026-12-19T23:51:31.047Z  verifier    more2-flow-packages-daemon-src-task-ts: step 6 of 7, gate
+2026-12-19T23:51:31.051Z  reporter    more2-flow-packages-daemon-src-task-ts: step 7 of 7, record
+2026-12-19T23:51:34.591Z  reporter    more2-flow-packages-daemon-src-task-ts: done
+2026-12-19T23:51:35.171Z  planner     more2-flow-packages-policy-src-index-ts: step 1 of 7, plan
+2026-12-19T23:51:35.227Z  worker      more2-flow-packages-policy-src-index-ts: step 2 of 7, worktree
+2026-12-19T23:51:44.084Z  worker      more2-flow-packages-policy-src-index-ts: step 3 of 7, tirion
+2026-12-19T23:52:55.953Z  verifier    more2-flow-packages-policy-src-index-ts: step 4 of 7, verify
+2026-12-19T23:52:56.293Z  verifier    more2-flow-packages-policy-src-index-ts: step 5 of 7, commit
+2026-12-19T23:52:56.297Z  verifier    more2-flow-packages-policy-src-index-ts: step 6 of 7, gate
+2026-12-19T23:52:56.302Z  reporter    more2-flow-packages-policy-src-index-ts: step 7 of 7, record
+2026-12-19T23:53:00.032Z  reporter    more2-flow-packages-policy-src-index-ts: blocked
+2026-12-19T23:53:00.660Z  planner     more2-options-packages-agents-src-config-ts: step 1 of 7, plan
+2026-12-19T23:53:00.716Z  worker      more2-options-packages-agents-src-config-ts: step 2 of 7, worktree
+2026-12-19T23:53:09.942Z  worker      more2-options-packages-agents-src-config-ts: step 3 of 7, tirion
+2026-12-19T23:53:47.701Z  verifier    more2-options-packages-agents-src-config-ts: step 4 of 7, verify
+2026-12-19T23:54:00.163Z  verifier    more2-options-packages-agents-src-config-ts: step 5 of 7, commit
+2026-12-19T23:54:00.270Z  verifier    more2-options-packages-agents-src-config-ts: step 6 of 7, gate
+2026-12-19T23:54:00.274Z  reporter    more2-options-packages-agents-src-config-ts: step 7 of 7, record
+2026-12-19T23:54:03.810Z  reporter    more2-options-packages-agents-src-config-ts: done
+2026-12-19T23:54:04.383Z  planner     more2-options-packages-agents-src-dispatcher-ts: step 1 of 7, plan
+2026-12-19T23:54:04.440Z  worker      more2-options-packages-agents-src-dispatcher-ts: step 2 of 7, worktree
+2026-12-19T23:54:13.414Z  worker      more2-options-packages-agents-src-dispatcher-ts: step 3 of 7, tirion
+2026-12-19T23:55:21.855Z  verifier    more2-options-packages-agents-src-dispatcher-ts: step 4 of 7, verify
+2026-12-19T23:55:34.073Z  verifier    more2-options-packages-agents-src-dispatcher-ts: step 5 of 7, commit
+2026-12-19T23:55:34.174Z  verifier    more2-options-packages-agents-src-dispatcher-ts: step 6 of 7, gate
+2026-12-19T23:55:34.179Z  reporter    more2-options-packages-agents-src-dispatcher-ts: step 7 of 7, record
+2026-12-19T23:55:37.613Z  reporter    more2-options-packages-agents-src-dispatcher-ts: done
+2026-12-19T23:55:38.184Z  planner     more2-options-packages-agents-src-exec-ts: step 1 of 7, plan
+2026-12-19T23:55:38.241Z  worker      more2-options-packages-agents-src-exec-ts: step 2 of 7, worktree
+2026-12-19T23:55:47.380Z  worker      more2-options-packages-agents-src-exec-ts: step 3 of 7, tirion
+2026-12-19T23:56:54.894Z  verifier    more2-options-packages-agents-src-exec-ts: step 4 of 7, verify
+2026-12-19T23:57:08.723Z  verifier    more2-options-packages-agents-src-exec-ts: step 5 of 7, commit
+2026-12-19T23:57:08.821Z  verifier    more2-options-packages-agents-src-exec-ts: step 6 of 7, gate
+2026-12-19T23:57:08.825Z  reporter    more2-options-packages-agents-src-exec-ts: step 7 of 7, record
+2026-12-19T23:57:12.334Z  reporter    more2-options-packages-agents-src-exec-ts: done
+2026-12-19T23:57:12.931Z  planner     more2-options-packages-agents-src-gate-ts: step 1 of 7, plan
+2026-12-19T23:57:12.988Z  worker      more2-options-packages-agents-src-gate-ts: step 2 of 7, worktree
+2026-12-19T23:57:21.895Z  worker      more2-options-packages-agents-src-gate-ts: step 3 of 7, tirion
+2026-12-19T23:58:26.548Z  verifier    more2-options-packages-agents-src-gate-ts: step 4 of 7, verify
+2026-12-19T23:58:38.574Z  verifier    more2-options-packages-agents-src-gate-ts: step 5 of 7, commit
+2026-12-19T23:58:38.676Z  verifier    more2-options-packages-agents-src-gate-ts: step 6 of 7, gate
+2026-12-19T23:58:38.680Z  reporter    more2-options-packages-agents-src-gate-ts: step 7 of 7, record
+2026-12-19T23:58:42.123Z  reporter    more2-options-packages-agents-src-gate-ts: done
+2026-12-19T23:58:42.712Z  planner     more2-options-packages-agents-src-git-ts: step 1 of 7, plan
+2026-12-19T23:58:42.770Z  worker      more2-options-packages-agents-src-git-ts: step 2 of 7, worktree
+2026-12-19T23:58:51.789Z  worker      more2-options-packages-agents-src-git-ts: step 3 of 7, tirion
+2026-12-20T00:00:39.113Z  verifier    more2-options-packages-agents-src-git-ts: step 4 of 7, verify
+2026-12-20T00:00:52.870Z  verifier    more2-options-packages-agents-src-git-ts: step 5 of 7, commit
+2026-12-20T00:00:52.978Z  verifier    more2-options-packages-agents-src-git-ts: step 6 of 7, gate
+2026-12-20T00:00:52.982Z  reporter    more2-options-packages-agents-src-git-ts: step 7 of 7, record
+2026-12-20T00:00:56.781Z  reporter    more2-options-packages-agents-src-git-ts: done
+2026-12-20T00:00:57.351Z  planner     more2-options-packages-agents-src-goals-ts: step 1 of 7, plan
+2026-12-20T00:00:57.410Z  worker      more2-options-packages-agents-src-goals-ts: step 2 of 7, worktree
+2026-12-20T00:01:06.303Z  worker      more2-options-packages-agents-src-goals-ts: step 3 of 7, tirion
+2026-12-20T00:02:36.402Z  verifier    more2-options-packages-agents-src-goals-ts: step 4 of 7, verify
+2026-12-20T00:02:48.446Z  verifier    more2-options-packages-agents-src-goals-ts: step 5 of 7, commit
+2026-12-20T00:02:48.547Z  verifier    more2-options-packages-agents-src-goals-ts: step 6 of 7, gate
+2026-12-20T00:02:48.552Z  reporter    more2-options-packages-agents-src-goals-ts: step 7 of 7, record
+2026-12-20T00:02:52.207Z  reporter    more2-options-packages-agents-src-goals-ts: done
+2026-12-20T00:02:52.788Z  planner     more2-options-packages-agents-src-index-ts: step 1 of 7, plan
+2026-12-20T00:02:52.846Z  worker      more2-options-packages-agents-src-index-ts: step 2 of 7, worktree
+2026-12-20T00:03:01.930Z  worker      more2-options-packages-agents-src-index-ts: step 3 of 7, tirion
+2026-12-20T00:04:10.645Z  verifier    more2-options-packages-agents-src-index-ts: step 4 of 7, verify
+2026-12-20T00:04:22.471Z  verifier    more2-options-packages-agents-src-index-ts: step 5 of 7, commit
+2026-12-20T00:04:22.572Z  verifier    more2-options-packages-agents-src-index-ts: step 6 of 7, gate
+2026-12-20T00:04:22.575Z  reporter    more2-options-packages-agents-src-index-ts: step 7 of 7, record
+2026-12-20T00:04:26.162Z  reporter    more2-options-packages-agents-src-index-ts: done
+2026-12-20T00:04:26.734Z  planner     more2-options-packages-agents-src-planner-ts: step 1 of 7, plan
+2026-12-20T00:04:26.792Z  worker      more2-options-packages-agents-src-planner-ts: step 2 of 7, worktree
+2026-12-20T00:04:35.816Z  worker      more2-options-packages-agents-src-planner-ts: step 3 of 7, tirion
+2026-12-20T00:06:08.108Z  verifier    more2-options-packages-agents-src-planner-ts: step 4 of 7, verify
+2026-12-20T00:06:20.186Z  verifier    more2-options-packages-agents-src-planner-ts: step 5 of 7, commit
+2026-12-20T00:06:20.284Z  verifier    more2-options-packages-agents-src-planner-ts: step 6 of 7, gate
+2026-12-20T00:06:20.288Z  reporter    more2-options-packages-agents-src-planner-ts: step 7 of 7, record
+2026-12-20T00:06:23.774Z  reporter    more2-options-packages-agents-src-planner-ts: done
+2026-12-20T00:06:24.371Z  planner     more2-options-packages-agents-src-reporter-ts: step 1 of 7, plan
+2026-12-20T00:06:24.428Z  worker      more2-options-packages-agents-src-reporter-ts: step 2 of 7, worktree
+2026-12-20T00:06:33.573Z  worker      more2-options-packages-agents-src-reporter-ts: step 3 of 7, tirion
+2026-12-20T00:07:46.387Z  verifier    more2-options-packages-agents-src-reporter-ts: step 4 of 7, verify
+2026-12-20T00:07:58.700Z  verifier    more2-options-packages-agents-src-reporter-ts: step 5 of 7, commit
+2026-12-20T00:07:58.800Z  verifier    more2-options-packages-agents-src-reporter-ts: step 6 of 7, gate
+2026-12-20T00:07:58.804Z  reporter    more2-options-packages-agents-src-reporter-ts: step 7 of 7, record
+2026-12-20T00:08:03.033Z  reporter    more2-options-packages-agents-src-reporter-ts: done
+2026-12-20T00:08:03.597Z  planner     more2-options-packages-agents-src-sonar-ts: step 1 of 7, plan
+2026-12-20T00:08:03.662Z  worker      more2-options-packages-agents-src-sonar-ts: step 2 of 7, worktree
+2026-12-20T00:08:12.581Z  worker      more2-options-packages-agents-src-sonar-ts: step 3 of 7, tirion
+2026-12-20T00:09:38.101Z  verifier    more2-options-packages-agents-src-sonar-ts: step 4 of 7, verify
+2026-12-20T00:09:49.947Z  verifier    more2-options-packages-agents-src-sonar-ts: step 5 of 7, commit
+2026-12-20T00:09:50.046Z  verifier    more2-options-packages-agents-src-sonar-ts: step 6 of 7, gate
+2026-12-20T00:09:50.050Z  reporter    more2-options-packages-agents-src-sonar-ts: step 7 of 7, record
+2026-12-20T00:09:53.556Z  reporter    more2-options-packages-agents-src-sonar-ts: done
+2026-12-20T00:09:54.146Z  planner     more2-options-packages-agents-src-verifier-ts: step 1 of 7, plan
+2026-12-20T00:09:54.204Z  worker      more2-options-packages-agents-src-verifier-ts: step 2 of 7, worktree
+2026-12-20T00:10:03.069Z  worker      more2-options-packages-agents-src-verifier-ts: step 3 of 7, tirion
+2026-12-20T00:11:40.057Z  verifier    more2-options-packages-agents-src-verifier-ts: step 4 of 7, verify
+2026-12-20T00:11:55.638Z  verifier    more2-options-packages-agents-src-verifier-ts: step 5 of 7, commit
+2026-12-20T00:11:55.744Z  verifier    more2-options-packages-agents-src-verifier-ts: step 6 of 7, gate
+2026-12-20T00:11:55.748Z  reporter    more2-options-packages-agents-src-verifier-ts: step 7 of 7, record
+2026-12-20T00:11:59.494Z  reporter    more2-options-packages-agents-src-verifier-ts: done
+2026-12-20T00:12:00.090Z  planner     more2-options-packages-agents-src-worker-ts: step 1 of 7, plan
+2026-12-20T00:12:00.145Z  worker      more2-options-packages-agents-src-worker-ts: step 2 of 7, worktree
+2026-12-20T00:12:09.497Z  worker      more2-options-packages-agents-src-worker-ts: step 3 of 7, tirion
+2026-12-20T00:13:16.097Z  verifier    more2-options-packages-agents-src-worker-ts: step 4 of 7, verify
+2026-12-20T00:13:28.443Z  verifier    more2-options-packages-agents-src-worker-ts: step 5 of 7, commit
+2026-12-20T00:13:28.547Z  verifier    more2-options-packages-agents-src-worker-ts: step 6 of 7, gate
+2026-12-20T00:13:28.551Z  reporter    more2-options-packages-agents-src-worker-ts: step 7 of 7, record
+2026-12-20T00:13:32.110Z  reporter    more2-options-packages-agents-src-worker-ts: done
+2026-12-20T00:13:32.744Z  planner     more2-options-packages-api-src-index-ts: step 1 of 7, plan
+2026-12-20T00:13:32.801Z  worker      more2-options-packages-api-src-index-ts: step 2 of 7, worktree
+2026-12-20T00:13:41.965Z  worker      more2-options-packages-api-src-index-ts: step 3 of 7, tirion
+2026-12-20T00:15:23.035Z  verifier    more2-options-packages-api-src-index-ts: step 4 of 7, verify
+2026-12-20T00:15:35.086Z  verifier    more2-options-packages-api-src-index-ts: step 5 of 7, commit
+2026-12-20T00:15:35.194Z  verifier    more2-options-packages-api-src-index-ts: step 6 of 7, gate
+2026-12-20T00:15:35.198Z  reporter    more2-options-packages-api-src-index-ts: step 7 of 7, record
+2026-12-20T00:15:38.556Z  reporter    more2-options-packages-api-src-index-ts: done
+2026-12-20T00:15:39.158Z  planner     more2-options-packages-api-src-pairing-ts: step 1 of 7, plan
+2026-12-20T00:15:39.211Z  worker      more2-options-packages-api-src-pairing-ts: step 2 of 7, worktree
+2026-12-20T00:15:47.946Z  worker      more2-options-packages-api-src-pairing-ts: step 3 of 7, tirion
+2026-12-20T00:17:21.945Z  verifier    more2-options-packages-api-src-pairing-ts: step 4 of 7, verify
+2026-12-20T00:17:34.246Z  verifier    more2-options-packages-api-src-pairing-ts: step 5 of 7, commit
+2026-12-20T00:17:34.346Z  verifier    more2-options-packages-api-src-pairing-ts: step 6 of 7, gate
+2026-12-20T00:17:34.350Z  reporter    more2-options-packages-api-src-pairing-ts: step 7 of 7, record
+2026-12-20T00:17:37.802Z  reporter    more2-options-packages-api-src-pairing-ts: done
+2026-12-20T00:17:38.395Z  planner     more2-options-packages-api-src-server-ts: step 1 of 7, plan
+2026-12-20T00:17:38.449Z  worker      more2-options-packages-api-src-server-ts: step 2 of 7, worktree
+2026-12-20T00:17:47.880Z  worker      more2-options-packages-api-src-server-ts: step 3 of 7, tirion
+2026-12-20T00:19:19.314Z  verifier    more2-options-packages-api-src-server-ts: step 4 of 7, verify
+2026-12-20T00:19:31.485Z  verifier    more2-options-packages-api-src-server-ts: step 5 of 7, commit
+2026-12-20T00:19:31.592Z  verifier    more2-options-packages-api-src-server-ts: step 6 of 7, gate
+2026-12-20T00:19:31.597Z  reporter    more2-options-packages-api-src-server-ts: step 7 of 7, record
+2026-12-20T00:19:35.048Z  reporter    more2-options-packages-api-src-server-ts: done
+2026-12-20T00:19:35.658Z  planner     more2-options-packages-awake-src-awake-ts: step 1 of 7, plan
+2026-12-20T00:19:35.714Z  worker      more2-options-packages-awake-src-awake-ts: step 2 of 7, worktree
+2026-12-20T00:19:44.613Z  worker      more2-options-packages-awake-src-awake-ts: step 3 of 7, tirion
+2026-12-20T00:20:59.456Z  verifier    more2-options-packages-awake-src-awake-ts: step 4 of 7, verify
+2026-12-20T00:21:11.633Z  verifier    more2-options-packages-awake-src-awake-ts: step 5 of 7, commit
+2026-12-20T00:21:11.742Z  verifier    more2-options-packages-awake-src-awake-ts: step 6 of 7, gate
+2026-12-20T00:21:11.746Z  reporter    more2-options-packages-awake-src-awake-ts: step 7 of 7, record
+2026-12-20T00:21:15.186Z  reporter    more2-options-packages-awake-src-awake-ts: done
+2026-12-20T00:21:15.762Z  planner     more2-options-packages-awake-src-index-ts: step 1 of 7, plan
+2026-12-20T00:21:15.814Z  worker      more2-options-packages-awake-src-index-ts: step 2 of 7, worktree
+2026-12-20T00:21:24.741Z  worker      more2-options-packages-awake-src-index-ts: step 3 of 7, tirion
+2026-12-20T00:22:30.649Z  verifier    more2-options-packages-awake-src-index-ts: step 4 of 7, verify
+2026-12-20T00:22:42.592Z  verifier    more2-options-packages-awake-src-index-ts: step 5 of 7, commit
+2026-12-20T00:22:42.690Z  verifier    more2-options-packages-awake-src-index-ts: step 6 of 7, gate
+2026-12-20T00:22:42.695Z  reporter    more2-options-packages-awake-src-index-ts: step 7 of 7, record
+2026-12-20T00:22:46.281Z  reporter    more2-options-packages-awake-src-index-ts: done
+2026-12-20T00:22:46.865Z  planner     more2-options-packages-awake-src-power-ts: step 1 of 7, plan
+2026-12-20T00:22:46.924Z  worker      more2-options-packages-awake-src-power-ts: step 2 of 7, worktree
+2026-12-20T00:22:55.836Z  worker      more2-options-packages-awake-src-power-ts: step 3 of 7, tirion
+2026-12-20T00:24:03.961Z  verifier    more2-options-packages-awake-src-power-ts: step 4 of 7, verify
+2026-12-20T00:24:16.029Z  verifier    more2-options-packages-awake-src-power-ts: step 5 of 7, commit
+2026-12-20T00:24:16.132Z  verifier    more2-options-packages-awake-src-power-ts: step 6 of 7, gate
+2026-12-20T00:24:16.135Z  reporter    more2-options-packages-awake-src-power-ts: step 7 of 7, record
+2026-12-20T00:24:19.613Z  reporter    more2-options-packages-awake-src-power-ts: done
+2026-12-20T00:24:20.194Z  planner     more2-options-packages-awake-src-runner-ts: step 1 of 7, plan
+2026-12-20T00:24:20.252Z  worker      more2-options-packages-awake-src-runner-ts: step 2 of 7, worktree
+2026-12-20T00:24:29.523Z  worker      more2-options-packages-awake-src-runner-ts: step 3 of 7, tirion
+2026-12-20T00:25:33.433Z  verifier    more2-options-packages-awake-src-runner-ts: step 4 of 7, verify
+2026-12-20T00:25:45.302Z  verifier    more2-options-packages-awake-src-runner-ts: step 5 of 7, commit
+2026-12-20T00:25:45.399Z  verifier    more2-options-packages-awake-src-runner-ts: step 6 of 7, gate
+2026-12-20T00:25:45.403Z  reporter    more2-options-packages-awake-src-runner-ts: step 7 of 7, record
+2026-12-20T00:25:48.912Z  reporter    more2-options-packages-awake-src-runner-ts: done
+2026-12-20T00:25:49.485Z  planner     more2-options-packages-budget-src-index-ts: step 1 of 7, plan
+2026-12-20T00:25:49.540Z  worker      more2-options-packages-budget-src-index-ts: step 2 of 7, worktree
+2026-12-20T00:25:58.573Z  worker      more2-options-packages-budget-src-index-ts: step 3 of 7, tirion
+2026-12-20T00:26:59.640Z  verifier    more2-options-packages-budget-src-index-ts: step 4 of 7, verify
+2026-12-20T00:27:11.693Z  verifier    more2-options-packages-budget-src-index-ts: step 5 of 7, commit
+2026-12-20T00:27:11.791Z  verifier    more2-options-packages-budget-src-index-ts: step 6 of 7, gate
+2026-12-20T00:27:11.795Z  reporter    more2-options-packages-budget-src-index-ts: step 7 of 7, record
+2026-12-20T00:27:15.351Z  reporter    more2-options-packages-budget-src-index-ts: done
+2026-12-20T00:27:15.935Z  planner     more2-options-packages-cli-src-index-ts: step 1 of 7, plan
+2026-12-20T00:27:15.991Z  worker      more2-options-packages-cli-src-index-ts: step 2 of 7, worktree
+2026-12-20T00:27:24.955Z  worker      more2-options-packages-cli-src-index-ts: step 3 of 7, tirion
+2026-12-20T00:31:34.763Z  verifier    more2-options-packages-cli-src-index-ts: step 4 of 7, verify
+2026-12-20T00:31:46.838Z  verifier    more2-options-packages-cli-src-index-ts: step 5 of 7, commit
+2026-12-20T00:31:46.945Z  verifier    more2-options-packages-cli-src-index-ts: step 6 of 7, gate
+2026-12-20T00:31:46.949Z  reporter    more2-options-packages-cli-src-index-ts: step 7 of 7, record
+2026-12-20T00:31:50.483Z  reporter    more2-options-packages-cli-src-index-ts: done
+2026-12-20T00:31:51.079Z  planner     more2-options-packages-daemon-src-chaos-ts: step 1 of 7, plan
+2026-12-20T00:31:51.134Z  worker      more2-options-packages-daemon-src-chaos-ts: step 2 of 7, worktree
+2026-12-20T00:32:00.241Z  worker      more2-options-packages-daemon-src-chaos-ts: step 3 of 7, tirion
+2026-12-20T00:33:16.577Z  verifier    more2-options-packages-daemon-src-chaos-ts: step 4 of 7, verify
+2026-12-20T00:33:28.928Z  verifier    more2-options-packages-daemon-src-chaos-ts: step 5 of 7, commit
+2026-12-20T00:33:29.036Z  verifier    more2-options-packages-daemon-src-chaos-ts: step 6 of 7, gate
+2026-12-20T00:33:29.041Z  reporter    more2-options-packages-daemon-src-chaos-ts: step 7 of 7, record
+2026-12-20T00:33:32.598Z  reporter    more2-options-packages-daemon-src-chaos-ts: done
+2026-12-20T00:33:33.192Z  planner     more2-options-packages-daemon-src-inbox-ts: step 1 of 7, plan
+2026-12-20T00:33:33.246Z  worker      more2-options-packages-daemon-src-inbox-ts: step 2 of 7, worktree
+2026-12-20T00:33:42.303Z  worker      more2-options-packages-daemon-src-inbox-ts: step 3 of 7, tirion
+2026-12-20T00:34:40.474Z  verifier    more2-options-packages-daemon-src-inbox-ts: step 4 of 7, verify
+2026-12-20T00:34:52.496Z  verifier    more2-options-packages-daemon-src-inbox-ts: step 5 of 7, commit
+2026-12-20T00:34:52.604Z  verifier    more2-options-packages-daemon-src-inbox-ts: step 6 of 7, gate
+2026-12-20T00:34:52.609Z  reporter    more2-options-packages-daemon-src-inbox-ts: step 7 of 7, record
+2026-12-20T00:34:56.118Z  reporter    more2-options-packages-daemon-src-inbox-ts: done
+2026-12-20T00:34:56.705Z  planner     more2-options-packages-daemon-src-index-ts: step 1 of 7, plan
+2026-12-20T00:34:56.771Z  worker      more2-options-packages-daemon-src-index-ts: step 2 of 7, worktree
+2026-12-20T00:35:05.805Z  worker      more2-options-packages-daemon-src-index-ts: step 3 of 7, tirion
+2026-12-20T00:35:20.889Z  verifier    more2-options-packages-daemon-src-index-ts: step 4 of 7, verify
+2026-12-20T00:35:21.140Z  verifier    more2-options-packages-daemon-src-index-ts: step 5 of 7, commit
+2026-12-20T00:35:21.144Z  verifier    more2-options-packages-daemon-src-index-ts: step 6 of 7, gate
+2026-12-20T00:35:21.148Z  reporter    more2-options-packages-daemon-src-index-ts: step 7 of 7, record
+2026-12-20T00:35:24.951Z  reporter    more2-options-packages-daemon-src-index-ts: needs_you
+2026-12-20T00:35:25.547Z  planner     more2-options-packages-daemon-src-ledger-ts: step 1 of 7, plan
+2026-12-20T00:35:25.603Z  worker      more2-options-packages-daemon-src-ledger-ts: step 2 of 7, worktree
+2026-12-20T00:35:34.897Z  worker      more2-options-packages-daemon-src-ledger-ts: step 3 of 7, tirion
+2026-12-20T00:36:43.343Z  verifier    more2-options-packages-daemon-src-ledger-ts: step 4 of 7, verify
+2026-12-20T00:36:55.600Z  verifier    more2-options-packages-daemon-src-ledger-ts: step 5 of 7, commit
+2026-12-20T00:36:55.731Z  verifier    more2-options-packages-daemon-src-ledger-ts: step 6 of 7, gate
+2026-12-20T00:36:55.741Z  reporter    more2-options-packages-daemon-src-ledger-ts: step 7 of 7, record
+2026-12-20T00:37:00.235Z  reporter    more2-options-packages-daemon-src-ledger-ts: done
+2026-12-20T00:37:00.823Z  planner     more2-options-packages-daemon-src-lock-ts: step 1 of 7, plan
+2026-12-20T00:37:00.909Z  worker      more2-options-packages-daemon-src-lock-ts: step 2 of 7, worktree
+2026-12-20T00:37:25.822Z  worker      more2-options-packages-daemon-src-lock-ts: step 3 of 7, tirion
+2026-12-20T00:38:22.161Z  verifier    more2-options-packages-daemon-src-lock-ts: step 4 of 7, verify
+2026-12-20T00:38:34.554Z  verifier    more2-options-packages-daemon-src-lock-ts: step 5 of 7, commit
+2026-12-20T00:38:34.657Z  verifier    more2-options-packages-daemon-src-lock-ts: step 6 of 7, gate
+2026-12-20T00:38:34.661Z  reporter    more2-options-packages-daemon-src-lock-ts: step 7 of 7, record
+2026-12-20T00:38:38.176Z  reporter    more2-options-packages-daemon-src-lock-ts: done
+2026-12-20T00:38:38.774Z  planner     more2-options-packages-daemon-src-log-ts: step 1 of 7, plan
+2026-12-20T00:38:38.838Z  worker      more2-options-packages-daemon-src-log-ts: step 2 of 7, worktree
+2026-12-20T00:38:47.794Z  worker      more2-options-packages-daemon-src-log-ts: step 3 of 7, tirion
+2026-12-20T00:39:04.185Z  verifier    more2-options-packages-daemon-src-log-ts: step 4 of 7, verify
+2026-12-20T00:39:04.462Z  verifier    more2-options-packages-daemon-src-log-ts: step 5 of 7, commit
+2026-12-20T00:39:04.466Z  verifier    more2-options-packages-daemon-src-log-ts: step 6 of 7, gate
+2026-12-20T00:39:04.470Z  reporter    more2-options-packages-daemon-src-log-ts: step 7 of 7, record
+2026-12-20T00:39:08.598Z  reporter    more2-options-packages-daemon-src-log-ts: needs_you
+2026-12-20T00:39:09.247Z  planner     more2-options-packages-daemon-src-night-ts: step 1 of 7, plan
+2026-12-20T00:39:09.311Z  worker      more2-options-packages-daemon-src-night-ts: step 2 of 7, worktree
+2026-12-20T00:39:19.495Z  worker      more2-options-packages-daemon-src-night-ts: step 3 of 7, tirion
+2026-12-20T00:40:34.918Z  verifier    more2-options-packages-daemon-src-night-ts: step 4 of 7, verify
+2026-12-20T00:40:47.118Z  verifier    more2-options-packages-daemon-src-night-ts: step 5 of 7, commit
+2026-12-20T00:40:47.227Z  verifier    more2-options-packages-daemon-src-night-ts: step 6 of 7, gate
+2026-12-20T00:40:47.231Z  reporter    more2-options-packages-daemon-src-night-ts: step 7 of 7, record
+2026-12-20T00:40:50.879Z  reporter    more2-options-packages-daemon-src-night-ts: done
+2026-12-20T00:40:51.484Z  planner     more2-options-packages-daemon-src-stop-ts: step 1 of 7, plan
+2026-12-20T00:40:51.541Z  worker      more2-options-packages-daemon-src-stop-ts: step 2 of 7, worktree
+2026-12-20T00:41:00.583Z  worker      more2-options-packages-daemon-src-stop-ts: step 3 of 7, tirion
+2026-12-20T00:42:06.676Z  verifier    more2-options-packages-daemon-src-stop-ts: step 4 of 7, verify
+2026-12-20T00:42:18.665Z  verifier    more2-options-packages-daemon-src-stop-ts: step 5 of 7, commit
+2026-12-20T00:42:18.769Z  verifier    more2-options-packages-daemon-src-stop-ts: step 6 of 7, gate
+2026-12-20T00:42:18.772Z  reporter    more2-options-packages-daemon-src-stop-ts: step 7 of 7, record
+2026-12-20T00:42:22.253Z  reporter    more2-options-packages-daemon-src-stop-ts: done
+2026-12-20T00:42:22.867Z  planner     more2-options-packages-daemon-src-task-ts: step 1 of 7, plan
+2026-12-20T00:42:22.921Z  worker      more2-options-packages-daemon-src-task-ts: step 2 of 7, worktree
+2026-12-20T00:42:31.937Z  worker      more2-options-packages-daemon-src-task-ts: step 3 of 7, tirion
+2026-12-20T00:43:30.243Z  verifier    more2-options-packages-daemon-src-task-ts: step 4 of 7, verify
+2026-12-20T00:43:42.759Z  verifier    more2-options-packages-daemon-src-task-ts: step 5 of 7, commit
+2026-12-20T00:43:42.873Z  verifier    more2-options-packages-daemon-src-task-ts: step 6 of 7, gate
+2026-12-20T00:43:42.877Z  reporter    more2-options-packages-daemon-src-task-ts: step 7 of 7, record
+2026-12-20T00:43:46.360Z  reporter    more2-options-packages-daemon-src-task-ts: done
+2026-12-20T00:43:46.968Z  planner     more2-options-packages-policy-src-index-ts: step 1 of 7, plan
+2026-12-20T00:43:47.025Z  worker      more2-options-packages-policy-src-index-ts: step 2 of 7, worktree
+2026-12-20T00:43:56.133Z  worker      more2-options-packages-policy-src-index-ts: step 3 of 7, tirion
+2026-12-20T00:45:03.912Z  verifier    more2-options-packages-policy-src-index-ts: step 4 of 7, verify
+2026-12-20T00:45:04.274Z  verifier    more2-options-packages-policy-src-index-ts: step 5 of 7, commit
+2026-12-20T00:45:04.278Z  verifier    more2-options-packages-policy-src-index-ts: step 6 of 7, gate
+2026-12-20T00:45:04.283Z  reporter    more2-options-packages-policy-src-index-ts: step 7 of 7, record
+2026-12-20T00:45:07.925Z  reporter    more2-options-packages-policy-src-index-ts: blocked
+2026-12-20T00:45:08.518Z  planner     more2-scale-packages-agents-src-config-ts: step 1 of 7, plan
+2026-12-20T00:45:08.576Z  worker      more2-scale-packages-agents-src-config-ts: step 2 of 7, worktree
+2026-12-20T00:45:17.587Z  worker      more2-scale-packages-agents-src-config-ts: step 3 of 7, tirion
+2026-12-20T00:46:01.685Z  verifier    more2-scale-packages-agents-src-config-ts: step 4 of 7, verify
+2026-12-20T00:46:13.777Z  verifier    more2-scale-packages-agents-src-config-ts: step 5 of 7, commit
+2026-12-20T00:46:13.875Z  verifier    more2-scale-packages-agents-src-config-ts: step 6 of 7, gate
+2026-12-20T00:46:13.878Z  reporter    more2-scale-packages-agents-src-config-ts: step 7 of 7, record
+2026-12-20T00:46:17.447Z  reporter    more2-scale-packages-agents-src-config-ts: done
+2026-12-20T00:46:18.065Z  planner     more2-scale-packages-agents-src-dispatcher-ts: step 1 of 7, plan
+2026-12-20T00:46:18.120Z  worker      more2-scale-packages-agents-src-dispatcher-ts: step 2 of 7, worktree
+2026-12-20T00:46:27.260Z  worker      more2-scale-packages-agents-src-dispatcher-ts: step 3 of 7, tirion
+2026-12-20T00:47:36.976Z  verifier    more2-scale-packages-agents-src-dispatcher-ts: step 4 of 7, verify
+2026-12-20T00:47:49.106Z  verifier    more2-scale-packages-agents-src-dispatcher-ts: step 5 of 7, commit
+2026-12-20T00:47:49.206Z  verifier    more2-scale-packages-agents-src-dispatcher-ts: step 6 of 7, gate
+2026-12-20T00:47:49.210Z  reporter    more2-scale-packages-agents-src-dispatcher-ts: step 7 of 7, record
+2026-12-20T00:47:52.685Z  reporter    more2-scale-packages-agents-src-dispatcher-ts: done
+2026-12-20T00:47:53.464Z  planner     more2-scale-packages-agents-src-exec-ts: step 1 of 7, plan
+2026-12-20T00:47:53.523Z  worker      more2-scale-packages-agents-src-exec-ts: step 2 of 7, worktree
+2026-12-20T00:48:02.559Z  worker      more2-scale-packages-agents-src-exec-ts: step 3 of 7, tirion
+2026-12-20T00:49:00.259Z  verifier    more2-scale-packages-agents-src-exec-ts: step 4 of 7, verify
+2026-12-20T00:49:13.288Z  verifier    more2-scale-packages-agents-src-exec-ts: step 5 of 7, commit
+2026-12-20T00:49:13.404Z  verifier    more2-scale-packages-agents-src-exec-ts: step 6 of 7, gate
+2026-12-20T00:49:13.409Z  reporter    more2-scale-packages-agents-src-exec-ts: step 7 of 7, record
+2026-12-20T00:49:17.589Z  reporter    more2-scale-packages-agents-src-exec-ts: done
+2026-12-20T00:49:18.499Z  planner     more2-scale-packages-agents-src-gate-ts: step 1 of 7, plan
+2026-12-20T00:49:18.572Z  worker      more2-scale-packages-agents-src-gate-ts: step 2 of 7, worktree
+2026-12-20T00:49:32.051Z  worker      more2-scale-packages-agents-src-gate-ts: step 3 of 7, tirion
+2026-12-20T00:51:58.673Z  verifier    more2-scale-packages-agents-src-gate-ts: step 4 of 7, verify
+2026-12-20T00:52:10.681Z  verifier    more2-scale-packages-agents-src-gate-ts: step 5 of 7, commit
+2026-12-20T00:52:10.785Z  verifier    more2-scale-packages-agents-src-gate-ts: step 6 of 7, gate
+2026-12-20T00:52:10.789Z  reporter    more2-scale-packages-agents-src-gate-ts: step 7 of 7, record
+2026-12-20T00:52:14.286Z  reporter    more2-scale-packages-agents-src-gate-ts: done
+2026-12-20T00:52:14.887Z  planner     more2-scale-packages-agents-src-git-ts: step 1 of 7, plan
+2026-12-20T00:52:14.942Z  worker      more2-scale-packages-agents-src-git-ts: step 2 of 7, worktree
+2026-12-20T00:52:24.035Z  worker      more2-scale-packages-agents-src-git-ts: step 3 of 7, tirion
+2026-12-20T00:54:57.614Z  verifier    more2-scale-packages-agents-src-git-ts: step 4 of 7, verify
+2026-12-20T00:55:45.111Z  verifier    more2-scale-packages-agents-src-git-ts: step 5 of 7, commit
+2026-12-20T00:55:45.211Z  verifier    more2-scale-packages-agents-src-git-ts: step 6 of 7, gate
+2026-12-20T00:55:45.215Z  reporter    more2-scale-packages-agents-src-git-ts: step 7 of 7, record
+2026-12-20T00:55:48.793Z  reporter    more2-scale-packages-agents-src-git-ts: done
+2026-12-20T00:55:49.421Z  planner     more2-scale-packages-agents-src-goals-ts: step 1 of 7, plan
+2026-12-20T00:55:49.476Z  worker      more2-scale-packages-agents-src-goals-ts: step 2 of 7, worktree
+2026-12-20T00:55:58.371Z  worker      more2-scale-packages-agents-src-goals-ts: step 3 of 7, tirion
+2026-12-20T00:57:07.841Z  verifier    more2-scale-packages-agents-src-goals-ts: step 4 of 7, verify
+2026-12-20T00:57:20.023Z  verifier    more2-scale-packages-agents-src-goals-ts: step 5 of 7, commit
+2026-12-20T00:57:20.122Z  verifier    more2-scale-packages-agents-src-goals-ts: step 6 of 7, gate
+2026-12-20T00:57:20.126Z  reporter    more2-scale-packages-agents-src-goals-ts: step 7 of 7, record
+2026-12-20T00:57:23.577Z  reporter    more2-scale-packages-agents-src-goals-ts: done
+2026-12-20T00:57:24.169Z  planner     more2-scale-packages-agents-src-index-ts: step 1 of 7, plan
+2026-12-20T00:57:24.234Z  worker      more2-scale-packages-agents-src-index-ts: step 2 of 7, worktree
+2026-12-20T00:57:33.441Z  worker      more2-scale-packages-agents-src-index-ts: step 3 of 7, tirion
+2026-12-20T00:58:48.107Z  verifier    more2-scale-packages-agents-src-index-ts: step 4 of 7, verify
+2026-12-20T00:59:00.215Z  verifier    more2-scale-packages-agents-src-index-ts: step 5 of 7, commit
+2026-12-20T00:59:00.312Z  verifier    more2-scale-packages-agents-src-index-ts: step 6 of 7, gate
+2026-12-20T00:59:00.315Z  reporter    more2-scale-packages-agents-src-index-ts: step 7 of 7, record
+2026-12-20T00:59:03.884Z  reporter    more2-scale-packages-agents-src-index-ts: done
+2026-12-20T00:59:04.471Z  planner     more2-scale-packages-agents-src-planner-ts: step 1 of 7, plan
+2026-12-20T00:59:04.524Z  worker      more2-scale-packages-agents-src-planner-ts: step 2 of 7, worktree
+2026-12-20T00:59:13.532Z  worker      more2-scale-packages-agents-src-planner-ts: step 3 of 7, tirion
+2026-12-20T00:59:26.512Z  worker      more2-scale-packages-agents-src-planner-ts: Tirion's quota is used up; waiting 102 min for it to reset
+2026-12-20T02:42:57.879Z  verifier    more2-scale-packages-agents-src-planner-ts: step 4 of 7, verify
+2026-12-20T02:43:10.517Z  verifier    more2-scale-packages-agents-src-planner-ts: step 5 of 7, commit
+2026-12-20T02:43:10.624Z  verifier    more2-scale-packages-agents-src-planner-ts: step 6 of 7, gate
+2026-12-20T02:43:10.629Z  reporter    more2-scale-packages-agents-src-planner-ts: step 7 of 7, record
+2026-12-20T02:43:14.014Z  reporter    more2-scale-packages-agents-src-planner-ts: done
+2026-12-20T02:43:14.744Z  planner     more2-scale-packages-agents-src-reporter-ts: step 1 of 7, plan
+2026-12-20T02:43:14.798Z  worker      more2-scale-packages-agents-src-reporter-ts: step 2 of 7, worktree
+2026-12-20T02:43:24.031Z  worker      more2-scale-packages-agents-src-reporter-ts: step 3 of 7, tirion
+2026-12-20T02:44:33.926Z  verifier    more2-scale-packages-agents-src-reporter-ts: step 4 of 7, verify
+2026-12-20T02:44:46.098Z  verifier    more2-scale-packages-agents-src-reporter-ts: step 5 of 7, commit
+2026-12-20T02:44:46.194Z  verifier    more2-scale-packages-agents-src-reporter-ts: step 6 of 7, gate
+2026-12-20T02:44:46.198Z  reporter    more2-scale-packages-agents-src-reporter-ts: step 7 of 7, record
+2026-12-20T02:44:49.705Z  reporter    more2-scale-packages-agents-src-reporter-ts: done
+2026-12-20T02:44:50.309Z  planner     more2-scale-packages-agents-src-sonar-ts: step 1 of 7, plan
+2026-12-20T02:44:50.363Z  worker      more2-scale-packages-agents-src-sonar-ts: step 2 of 7, worktree
+2026-12-20T02:44:59.333Z  worker      more2-scale-packages-agents-src-sonar-ts: step 3 of 7, tirion
+2026-12-20T02:46:23.330Z  verifier    more2-scale-packages-agents-src-sonar-ts: step 4 of 7, verify
+2026-12-20T02:46:35.588Z  verifier    more2-scale-packages-agents-src-sonar-ts: step 5 of 7, commit
+2026-12-20T02:46:35.689Z  verifier    more2-scale-packages-agents-src-sonar-ts: step 6 of 7, gate
+2026-12-20T02:46:35.693Z  reporter    more2-scale-packages-agents-src-sonar-ts: step 7 of 7, record
+2026-12-20T02:46:39.171Z  reporter    more2-scale-packages-agents-src-sonar-ts: done
+2026-12-20T02:46:39.781Z  planner     more2-scale-packages-agents-src-verifier-ts: step 1 of 7, plan
+2026-12-20T02:46:39.838Z  worker      more2-scale-packages-agents-src-verifier-ts: step 2 of 7, worktree
+2026-12-20T02:47:00.193Z  worker      more2-scale-packages-agents-src-verifier-ts: step 3 of 7, tirion
+2026-12-20T02:50:01.207Z  verifier    more2-scale-packages-agents-src-verifier-ts: step 4 of 7, verify
+2026-12-20T02:51:53.173Z  verifier    more2-scale-packages-agents-src-verifier-ts: step 5 of 7, commit
+2026-12-20T02:51:53.272Z  verifier    more2-scale-packages-agents-src-verifier-ts: step 6 of 7, gate
+2026-12-20T02:51:53.276Z  reporter    more2-scale-packages-agents-src-verifier-ts: step 7 of 7, record
+2026-12-20T02:51:57.044Z  reporter    more2-scale-packages-agents-src-verifier-ts: done
+2026-12-20T02:51:57.700Z  planner     more2-scale-packages-agents-src-worker-ts: step 1 of 7, plan
+2026-12-20T02:51:57.759Z  worker      more2-scale-packages-agents-src-worker-ts: step 2 of 7, worktree
+2026-12-20T02:52:06.782Z  worker      more2-scale-packages-agents-src-worker-ts: step 3 of 7, tirion
+2026-12-20T02:53:17.181Z  verifier    more2-scale-packages-agents-src-worker-ts: step 4 of 7, verify
+2026-12-20T02:53:29.344Z  verifier    more2-scale-packages-agents-src-worker-ts: step 5 of 7, commit
+2026-12-20T02:53:29.453Z  verifier    more2-scale-packages-agents-src-worker-ts: step 6 of 7, gate
+2026-12-20T02:53:29.457Z  reporter    more2-scale-packages-agents-src-worker-ts: step 7 of 7, record
+2026-12-20T02:53:32.986Z  reporter    more2-scale-packages-agents-src-worker-ts: done
+2026-12-20T02:53:33.598Z  planner     more2-scale-packages-api-src-index-ts: step 1 of 7, plan
+2026-12-20T02:53:33.654Z  worker      more2-scale-packages-api-src-index-ts: step 2 of 7, worktree
+2026-12-20T02:53:42.694Z  worker      more2-scale-packages-api-src-index-ts: step 3 of 7, tirion
+2026-12-20T02:55:27.551Z  verifier    more2-scale-packages-api-src-index-ts: step 4 of 7, verify
+2026-12-20T02:55:39.672Z  verifier    more2-scale-packages-api-src-index-ts: step 5 of 7, commit
+2026-12-20T02:55:39.766Z  verifier    more2-scale-packages-api-src-index-ts: step 6 of 7, gate
+2026-12-20T02:55:39.770Z  reporter    more2-scale-packages-api-src-index-ts: step 7 of 7, record
+2026-12-20T02:55:43.122Z  reporter    more2-scale-packages-api-src-index-ts: done
+2026-12-20T02:55:43.726Z  planner     more2-scale-packages-api-src-pairing-ts: step 1 of 7, plan
+2026-12-20T02:55:43.783Z  worker      more2-scale-packages-api-src-pairing-ts: step 2 of 7, worktree
+2026-12-20T02:55:52.775Z  worker      more2-scale-packages-api-src-pairing-ts: step 3 of 7, tirion
+2026-12-20T02:57:27.085Z  verifier    more2-scale-packages-api-src-pairing-ts: step 4 of 7, verify
+2026-12-20T02:57:39.103Z  verifier    more2-scale-packages-api-src-pairing-ts: step 5 of 7, commit
+2026-12-20T02:57:39.217Z  verifier    more2-scale-packages-api-src-pairing-ts: step 6 of 7, gate
+2026-12-20T02:57:39.222Z  reporter    more2-scale-packages-api-src-pairing-ts: step 7 of 7, record
+2026-12-20T02:57:42.766Z  reporter    more2-scale-packages-api-src-pairing-ts: done
+2026-12-20T02:57:43.372Z  planner     more2-scale-packages-api-src-server-ts: step 1 of 7, plan
+2026-12-20T02:57:43.429Z  worker      more2-scale-packages-api-src-server-ts: step 2 of 7, worktree
+2026-12-20T02:57:52.278Z  worker      more2-scale-packages-api-src-server-ts: step 3 of 7, tirion
+2026-12-20T02:59:14.842Z  verifier    more2-scale-packages-api-src-server-ts: step 4 of 7, verify
+2026-12-20T02:59:26.679Z  verifier    more2-scale-packages-api-src-server-ts: step 5 of 7, commit
+2026-12-20T02:59:26.797Z  verifier    more2-scale-packages-api-src-server-ts: step 6 of 7, gate
+2026-12-20T02:59:26.801Z  reporter    more2-scale-packages-api-src-server-ts: step 7 of 7, record
+2026-12-20T02:59:30.299Z  reporter    more2-scale-packages-api-src-server-ts: done
+2026-12-20T02:59:30.898Z  planner     more2-scale-packages-awake-src-awake-ts: step 1 of 7, plan
+2026-12-20T02:59:30.956Z  worker      more2-scale-packages-awake-src-awake-ts: step 2 of 7, worktree
+2026-12-20T02:59:39.760Z  worker      more2-scale-packages-awake-src-awake-ts: step 3 of 7, tirion
+2026-12-20T03:00:55.004Z  verifier    more2-scale-packages-awake-src-awake-ts: step 4 of 7, verify
+2026-12-20T03:01:07.121Z  verifier    more2-scale-packages-awake-src-awake-ts: step 5 of 7, commit
+2026-12-20T03:01:07.224Z  verifier    more2-scale-packages-awake-src-awake-ts: step 6 of 7, gate
+2026-12-20T03:01:07.228Z  reporter    more2-scale-packages-awake-src-awake-ts: step 7 of 7, record
+2026-12-20T03:01:10.649Z  reporter    more2-scale-packages-awake-src-awake-ts: done
+2026-12-20T03:01:11.241Z  planner     more2-scale-packages-awake-src-index-ts: step 1 of 7, plan
+2026-12-20T03:01:11.298Z  worker      more2-scale-packages-awake-src-index-ts: step 2 of 7, worktree
+2026-12-20T03:01:20.230Z  worker      more2-scale-packages-awake-src-index-ts: step 3 of 7, tirion
+2026-12-20T03:02:33.381Z  verifier    more2-scale-packages-awake-src-index-ts: step 4 of 7, verify
+2026-12-20T03:02:45.524Z  verifier    more2-scale-packages-awake-src-index-ts: step 5 of 7, commit
+2026-12-20T03:02:45.621Z  verifier    more2-scale-packages-awake-src-index-ts: step 6 of 7, gate
+2026-12-20T03:02:45.626Z  reporter    more2-scale-packages-awake-src-index-ts: step 7 of 7, record
+2026-12-20T03:02:49.143Z  reporter    more2-scale-packages-awake-src-index-ts: done
+2026-12-20T03:02:49.708Z  planner     more2-scale-packages-awake-src-power-ts: step 1 of 7, plan
+2026-12-20T03:02:49.774Z  worker      more2-scale-packages-awake-src-power-ts: step 2 of 7, worktree
+2026-12-20T03:02:58.679Z  worker      more2-scale-packages-awake-src-power-ts: step 3 of 7, tirion
+2026-12-20T03:04:05.707Z  verifier    more2-scale-packages-awake-src-power-ts: step 4 of 7, verify
+2026-12-20T03:05:15.136Z  verifier    more2-scale-packages-awake-src-power-ts: step 5 of 7, commit
+2026-12-20T03:05:15.249Z  verifier    more2-scale-packages-awake-src-power-ts: step 6 of 7, gate
+2026-12-20T03:05:15.254Z  reporter    more2-scale-packages-awake-src-power-ts: step 7 of 7, record
+2026-12-20T03:05:18.727Z  reporter    more2-scale-packages-awake-src-power-ts: done
+2026-12-20T03:05:19.302Z  planner     more2-scale-packages-awake-src-runner-ts: step 1 of 7, plan
+2026-12-20T03:05:19.358Z  worker      more2-scale-packages-awake-src-runner-ts: step 2 of 7, worktree
+2026-12-20T03:05:28.314Z  worker      more2-scale-packages-awake-src-runner-ts: step 3 of 7, tirion
+2026-12-20T03:06:33.271Z  verifier    more2-scale-packages-awake-src-runner-ts: step 4 of 7, verify
+2026-12-20T03:06:45.579Z  verifier    more2-scale-packages-awake-src-runner-ts: step 5 of 7, commit
+2026-12-20T03:06:45.697Z  verifier    more2-scale-packages-awake-src-runner-ts: step 6 of 7, gate
+2026-12-20T03:06:45.701Z  reporter    more2-scale-packages-awake-src-runner-ts: step 7 of 7, record
+2026-12-20T03:06:49.220Z  reporter    more2-scale-packages-awake-src-runner-ts: done
+2026-12-20T03:06:49.836Z  planner     more2-scale-packages-budget-src-index-ts: step 1 of 7, plan
+2026-12-20T03:06:49.894Z  worker      more2-scale-packages-budget-src-index-ts: step 2 of 7, worktree
+2026-12-20T03:06:59.757Z  worker      more2-scale-packages-budget-src-index-ts: step 3 of 7, tirion
+2026-12-20T03:08:32.117Z  verifier    more2-scale-packages-budget-src-index-ts: step 4 of 7, verify
+2026-12-20T03:08:44.369Z  verifier    more2-scale-packages-budget-src-index-ts: step 5 of 7, commit
+2026-12-20T03:08:44.464Z  verifier    more2-scale-packages-budget-src-index-ts: step 6 of 7, gate
+2026-12-20T03:08:44.467Z  reporter    more2-scale-packages-budget-src-index-ts: step 7 of 7, record
+2026-12-20T03:08:47.952Z  reporter    more2-scale-packages-budget-src-index-ts: done
+2026-12-20T03:08:48.546Z  planner     more2-scale-packages-cli-src-index-ts: step 1 of 7, plan
+2026-12-20T03:08:48.603Z  worker      more2-scale-packages-cli-src-index-ts: step 2 of 7, worktree
+2026-12-20T03:08:57.904Z  worker      more2-scale-packages-cli-src-index-ts: step 3 of 7, tirion
+2026-12-20T03:10:12.949Z  verifier    more2-scale-packages-cli-src-index-ts: step 4 of 7, verify
+2026-12-20T03:10:24.973Z  verifier    more2-scale-packages-cli-src-index-ts: step 5 of 7, commit
+2026-12-20T03:10:25.078Z  verifier    more2-scale-packages-cli-src-index-ts: step 6 of 7, gate
+2026-12-20T03:10:25.082Z  reporter    more2-scale-packages-cli-src-index-ts: step 7 of 7, record
+2026-12-20T03:10:28.648Z  reporter    more2-scale-packages-cli-src-index-ts: done
+2026-12-20T03:10:29.245Z  planner     more2-scale-packages-daemon-src-chaos-ts: step 1 of 7, plan
+2026-12-20T03:10:29.304Z  worker      more2-scale-packages-daemon-src-chaos-ts: step 2 of 7, worktree
+2026-12-20T03:10:38.384Z  worker      more2-scale-packages-daemon-src-chaos-ts: step 3 of 7, tirion
+2026-12-20T03:12:02.129Z  verifier    more2-scale-packages-daemon-src-chaos-ts: step 4 of 7, verify
+2026-12-20T03:12:14.208Z  verifier    more2-scale-packages-daemon-src-chaos-ts: step 5 of 7, commit
+2026-12-20T03:12:14.307Z  verifier    more2-scale-packages-daemon-src-chaos-ts: step 6 of 7, gate
+2026-12-20T03:12:14.310Z  reporter    more2-scale-packages-daemon-src-chaos-ts: step 7 of 7, record
+2026-12-20T03:12:17.790Z  reporter    more2-scale-packages-daemon-src-chaos-ts: done
+2026-12-20T03:12:18.426Z  planner     more2-scale-packages-daemon-src-inbox-ts: step 1 of 7, plan
+2026-12-20T03:12:18.482Z  worker      more2-scale-packages-daemon-src-inbox-ts: step 2 of 7, worktree
+2026-12-20T03:12:27.725Z  worker      more2-scale-packages-daemon-src-inbox-ts: step 3 of 7, tirion
+2026-12-20T03:13:24.864Z  verifier    more2-scale-packages-daemon-src-inbox-ts: step 4 of 7, verify
+2026-12-20T03:13:36.987Z  verifier    more2-scale-packages-daemon-src-inbox-ts: step 5 of 7, commit
+2026-12-20T03:13:37.091Z  verifier    more2-scale-packages-daemon-src-inbox-ts: step 6 of 7, gate
+2026-12-20T03:13:37.095Z  reporter    more2-scale-packages-daemon-src-inbox-ts: step 7 of 7, record
+2026-12-20T03:13:40.704Z  reporter    more2-scale-packages-daemon-src-inbox-ts: done
+2026-12-20T03:13:41.282Z  planner     more2-scale-packages-daemon-src-index-ts: step 1 of 7, plan
+2026-12-20T03:13:41.344Z  worker      more2-scale-packages-daemon-src-index-ts: step 2 of 7, worktree
+2026-12-20T03:13:50.183Z  worker      more2-scale-packages-daemon-src-index-ts: step 3 of 7, tirion
+2026-12-20T03:14:06.277Z  verifier    more2-scale-packages-daemon-src-index-ts: step 4 of 7, verify
+2026-12-20T03:14:06.513Z  verifier    more2-scale-packages-daemon-src-index-ts: step 5 of 7, commit
+2026-12-20T03:14:06.517Z  verifier    more2-scale-packages-daemon-src-index-ts: step 6 of 7, gate
+2026-12-20T03:14:06.520Z  reporter    more2-scale-packages-daemon-src-index-ts: step 7 of 7, record
+2026-12-20T03:14:10.372Z  reporter    more2-scale-packages-daemon-src-index-ts: needs_you
+2026-12-20T03:14:10.972Z  planner     more2-scale-packages-daemon-src-ledger-ts: step 1 of 7, plan
+2026-12-20T03:14:11.027Z  worker      more2-scale-packages-daemon-src-ledger-ts: step 2 of 7, worktree
+2026-12-20T03:14:20.283Z  worker      more2-scale-packages-daemon-src-ledger-ts: step 3 of 7, tirion
+2026-12-20T03:15:31.484Z  verifier    more2-scale-packages-daemon-src-ledger-ts: step 4 of 7, verify
+2026-12-20T03:15:43.430Z  verifier    more2-scale-packages-daemon-src-ledger-ts: step 5 of 7, commit
+2026-12-20T03:15:43.545Z  verifier    more2-scale-packages-daemon-src-ledger-ts: step 6 of 7, gate
+2026-12-20T03:15:43.549Z  reporter    more2-scale-packages-daemon-src-ledger-ts: step 7 of 7, record
+2026-12-20T03:15:47.083Z  reporter    more2-scale-packages-daemon-src-ledger-ts: done
+2026-12-20T03:15:47.686Z  planner     more2-scale-packages-daemon-src-lock-ts: step 1 of 7, plan
+2026-12-20T03:15:47.737Z  worker      more2-scale-packages-daemon-src-lock-ts: step 2 of 7, worktree
+2026-12-20T03:15:56.776Z  worker      more2-scale-packages-daemon-src-lock-ts: step 3 of 7, tirion
+2026-12-20T03:16:57.997Z  verifier    more2-scale-packages-daemon-src-lock-ts: step 4 of 7, verify
+2026-12-20T03:17:10.383Z  verifier    more2-scale-packages-daemon-src-lock-ts: step 5 of 7, commit
+2026-12-20T03:17:10.490Z  verifier    more2-scale-packages-daemon-src-lock-ts: step 6 of 7, gate
+2026-12-20T03:17:10.495Z  reporter    more2-scale-packages-daemon-src-lock-ts: step 7 of 7, record
+2026-12-20T03:17:14.023Z  reporter    more2-scale-packages-daemon-src-lock-ts: done
+2026-12-20T03:17:14.604Z  planner     more2-scale-packages-daemon-src-log-ts: step 1 of 7, plan
+2026-12-20T03:17:14.663Z  worker      more2-scale-packages-daemon-src-log-ts: step 2 of 7, worktree
+2026-12-20T03:17:23.609Z  worker      more2-scale-packages-daemon-src-log-ts: step 3 of 7, tirion
+2026-12-20T03:18:27.855Z  verifier    more2-scale-packages-daemon-src-log-ts: step 4 of 7, verify
+2026-12-20T03:18:40.015Z  verifier    more2-scale-packages-daemon-src-log-ts: step 5 of 7, commit
+2026-12-20T03:18:40.126Z  verifier    more2-scale-packages-daemon-src-log-ts: step 6 of 7, gate
+2026-12-20T03:18:40.130Z  reporter    more2-scale-packages-daemon-src-log-ts: step 7 of 7, record
+2026-12-20T03:18:43.644Z  reporter    more2-scale-packages-daemon-src-log-ts: done
+2026-12-20T03:18:44.255Z  planner     more2-scale-packages-daemon-src-night-ts: step 1 of 7, plan
+2026-12-20T03:18:44.314Z  worker      more2-scale-packages-daemon-src-night-ts: step 2 of 7, worktree
+2026-12-20T03:18:53.399Z  worker      more2-scale-packages-daemon-src-night-ts: step 3 of 7, tirion
+2026-12-20T03:20:31.169Z  verifier    more2-scale-packages-daemon-src-night-ts: step 4 of 7, verify
+2026-12-20T03:20:43.330Z  verifier    more2-scale-packages-daemon-src-night-ts: step 5 of 7, commit
+2026-12-20T03:20:43.444Z  verifier    more2-scale-packages-daemon-src-night-ts: step 6 of 7, gate
+2026-12-20T03:20:43.448Z  reporter    more2-scale-packages-daemon-src-night-ts: step 7 of 7, record
+2026-12-20T03:20:46.937Z  reporter    more2-scale-packages-daemon-src-night-ts: done
+2026-12-20T03:20:47.505Z  planner     more2-scale-packages-daemon-src-stop-ts: step 1 of 7, plan
+2026-12-20T03:20:47.568Z  worker      more2-scale-packages-daemon-src-stop-ts: step 2 of 7, worktree
+2026-12-20T03:20:56.480Z  worker      more2-scale-packages-daemon-src-stop-ts: step 3 of 7, tirion
+2026-12-20T03:22:01.986Z  verifier    more2-scale-packages-daemon-src-stop-ts: step 4 of 7, verify
+2026-12-20T03:22:14.044Z  verifier    more2-scale-packages-daemon-src-stop-ts: step 5 of 7, commit
+2026-12-20T03:22:14.148Z  verifier    more2-scale-packages-daemon-src-stop-ts: step 6 of 7, gate
+2026-12-20T03:22:14.151Z  reporter    more2-scale-packages-daemon-src-stop-ts: step 7 of 7, record
+2026-12-20T03:22:17.565Z  reporter    more2-scale-packages-daemon-src-stop-ts: done
+2026-12-20T03:22:18.163Z  planner     more2-scale-packages-daemon-src-task-ts: step 1 of 7, plan
+2026-12-20T03:22:18.216Z  worker      more2-scale-packages-daemon-src-task-ts: step 2 of 7, worktree
+2026-12-20T03:22:27.104Z  worker      more2-scale-packages-daemon-src-task-ts: step 3 of 7, tirion
+2026-12-20T03:25:31.720Z  verifier    more2-scale-packages-daemon-src-task-ts: step 4 of 7, verify
+2026-12-20T03:25:43.620Z  verifier    more2-scale-packages-daemon-src-task-ts: step 5 of 7, commit
+2026-12-20T03:25:43.721Z  verifier    more2-scale-packages-daemon-src-task-ts: step 6 of 7, gate
+2026-12-20T03:25:43.727Z  reporter    more2-scale-packages-daemon-src-task-ts: step 7 of 7, record
+2026-12-20T03:25:47.324Z  reporter    more2-scale-packages-daemon-src-task-ts: done
+2026-12-20T03:25:47.931Z  planner     more2-scale-packages-policy-src-index-ts: step 1 of 7, plan
+2026-12-20T03:25:47.990Z  worker      more2-scale-packages-policy-src-index-ts: step 2 of 7, worktree
+2026-12-20T03:25:56.969Z  worker      more2-scale-packages-policy-src-index-ts: step 3 of 7, tirion
+2026-12-20T03:27:08.905Z  verifier    more2-scale-packages-policy-src-index-ts: step 4 of 7, verify
+2026-12-20T03:27:09.273Z  verifier    more2-scale-packages-policy-src-index-ts: step 5 of 7, commit
+2026-12-20T03:27:09.277Z  verifier    more2-scale-packages-policy-src-index-ts: step 6 of 7, gate
+2026-12-20T03:27:09.281Z  reporter    more2-scale-packages-policy-src-index-ts: step 7 of 7, record
+2026-12-20T03:27:12.933Z  reporter    more2-scale-packages-policy-src-index-ts: blocked
+2026-12-20T03:27:13.521Z  planner     more2-state-packages-agents-src-config-ts: step 1 of 7, plan
+2026-12-20T03:27:13.576Z  worker      more2-state-packages-agents-src-config-ts: step 2 of 7, worktree
+2026-12-20T03:27:22.767Z  worker      more2-state-packages-agents-src-config-ts: step 3 of 7, tirion
+2026-12-20T03:28:40.426Z  verifier    more2-state-packages-agents-src-config-ts: step 4 of 7, verify
+2026-12-20T03:28:52.593Z  verifier    more2-state-packages-agents-src-config-ts: step 5 of 7, commit
+2026-12-20T03:28:52.701Z  verifier    more2-state-packages-agents-src-config-ts: step 6 of 7, gate
+2026-12-20T03:28:52.705Z  reporter    more2-state-packages-agents-src-config-ts: step 7 of 7, record
+2026-12-20T03:28:56.235Z  reporter    more2-state-packages-agents-src-config-ts: done
+2026-12-20T03:28:56.828Z  planner     more2-state-packages-agents-src-dispatcher-ts: step 1 of 7, plan
+2026-12-20T03:28:56.884Z  worker      more2-state-packages-agents-src-dispatcher-ts: step 2 of 7, worktree
+2026-12-20T03:29:06.114Z  worker      more2-state-packages-agents-src-dispatcher-ts: step 3 of 7, tirion
+2026-12-20T03:30:07.071Z  verifier    more2-state-packages-agents-src-dispatcher-ts: step 4 of 7, verify
+2026-12-20T03:30:19.129Z  verifier    more2-state-packages-agents-src-dispatcher-ts: step 5 of 7, commit
+2026-12-20T03:30:19.231Z  verifier    more2-state-packages-agents-src-dispatcher-ts: step 6 of 7, gate
+2026-12-20T03:30:19.235Z  reporter    more2-state-packages-agents-src-dispatcher-ts: step 7 of 7, record
+2026-12-20T03:30:22.738Z  reporter    more2-state-packages-agents-src-dispatcher-ts: done
+2026-12-20T03:30:23.311Z  planner     more2-state-packages-agents-src-exec-ts: step 1 of 7, plan
+2026-12-20T03:30:23.367Z  worker      more2-state-packages-agents-src-exec-ts: step 2 of 7, worktree
+2026-12-20T03:30:32.570Z  worker      more2-state-packages-agents-src-exec-ts: step 3 of 7, tirion
+2026-12-20T03:31:41.641Z  verifier    more2-state-packages-agents-src-exec-ts: step 4 of 7, verify
+2026-12-20T03:31:53.840Z  verifier    more2-state-packages-agents-src-exec-ts: step 5 of 7, commit
+2026-12-20T03:31:53.934Z  verifier    more2-state-packages-agents-src-exec-ts: step 6 of 7, gate
+2026-12-20T03:31:53.937Z  reporter    more2-state-packages-agents-src-exec-ts: step 7 of 7, record
+2026-12-20T03:31:57.418Z  reporter    more2-state-packages-agents-src-exec-ts: done
+2026-12-20T03:31:58.029Z  planner     more2-state-packages-agents-src-gate-ts: step 1 of 7, plan
+2026-12-20T03:31:58.086Z  worker      more2-state-packages-agents-src-gate-ts: step 2 of 7, worktree
+2026-12-20T03:32:07.141Z  worker      more2-state-packages-agents-src-gate-ts: step 3 of 7, tirion
+2026-12-20T03:33:11.455Z  verifier    more2-state-packages-agents-src-gate-ts: step 4 of 7, verify
+2026-12-20T03:33:23.461Z  verifier    more2-state-packages-agents-src-gate-ts: step 5 of 7, commit
+2026-12-20T03:33:23.563Z  verifier    more2-state-packages-agents-src-gate-ts: step 6 of 7, gate
+2026-12-20T03:33:23.568Z  reporter    more2-state-packages-agents-src-gate-ts: step 7 of 7, record
+2026-12-20T03:33:26.998Z  reporter    more2-state-packages-agents-src-gate-ts: done
+2026-12-20T03:33:27.616Z  planner     more2-state-packages-agents-src-git-ts: step 1 of 7, plan
+2026-12-20T03:33:27.673Z  worker      more2-state-packages-agents-src-git-ts: step 2 of 7, worktree
+2026-12-20T03:33:36.816Z  worker      more2-state-packages-agents-src-git-ts: step 3 of 7, tirion
+2026-12-20T03:35:13.531Z  verifier    more2-state-packages-agents-src-git-ts: step 4 of 7, verify
+2026-12-20T03:35:27.203Z  verifier    more2-state-packages-agents-src-git-ts: step 5 of 7, commit
+2026-12-20T03:35:27.319Z  verifier    more2-state-packages-agents-src-git-ts: step 6 of 7, gate
+2026-12-20T03:35:27.324Z  reporter    more2-state-packages-agents-src-git-ts: step 7 of 7, record
+2026-12-20T03:35:30.870Z  reporter    more2-state-packages-agents-src-git-ts: done
+2026-12-20T03:35:31.459Z  planner     more2-state-packages-agents-src-goals-ts: step 1 of 7, plan
+2026-12-20T03:35:31.515Z  worker      more2-state-packages-agents-src-goals-ts: step 2 of 7, worktree
+2026-12-20T03:35:40.366Z  worker      more2-state-packages-agents-src-goals-ts: step 3 of 7, tirion
+2026-12-20T03:36:52.083Z  verifier    more2-state-packages-agents-src-goals-ts: step 4 of 7, verify
+2026-12-20T03:37:04.206Z  verifier    more2-state-packages-agents-src-goals-ts: step 5 of 7, commit
+2026-12-20T03:37:04.308Z  verifier    more2-state-packages-agents-src-goals-ts: step 6 of 7, gate
+2026-12-20T03:37:04.311Z  reporter    more2-state-packages-agents-src-goals-ts: step 7 of 7, record
+2026-12-20T03:37:07.823Z  reporter    more2-state-packages-agents-src-goals-ts: done
+2026-12-20T03:37:08.466Z  planner     more2-state-packages-agents-src-index-ts: step 1 of 7, plan
+2026-12-20T03:37:08.521Z  worker      more2-state-packages-agents-src-index-ts: step 2 of 7, worktree
+2026-12-20T03:37:17.560Z  worker      more2-state-packages-agents-src-index-ts: step 3 of 7, tirion
+2026-12-20T03:37:33.041Z  verifier    more2-state-packages-agents-src-index-ts: step 4 of 7, verify
+2026-12-20T03:37:33.313Z  verifier    more2-state-packages-agents-src-index-ts: step 5 of 7, commit
+2026-12-20T03:37:33.318Z  verifier    more2-state-packages-agents-src-index-ts: step 6 of 7, gate
+2026-12-20T03:37:33.322Z  reporter    more2-state-packages-agents-src-index-ts: step 7 of 7, record
+2026-12-20T03:37:37.201Z  reporter    more2-state-packages-agents-src-index-ts: needs_you
+2026-12-20T03:37:37.808Z  planner     more2-state-packages-agents-src-planner-ts: step 1 of 7, plan
+2026-12-20T03:37:37.872Z  worker      more2-state-packages-agents-src-planner-ts: step 2 of 7, worktree
+2026-12-20T03:37:47.075Z  worker      more2-state-packages-agents-src-planner-ts: step 3 of 7, tirion
+2026-12-20T03:39:11.363Z  verifier    more2-state-packages-agents-src-planner-ts: step 4 of 7, verify
+2026-12-20T03:39:23.391Z  verifier    more2-state-packages-agents-src-planner-ts: step 5 of 7, commit
+2026-12-20T03:39:23.498Z  verifier    more2-state-packages-agents-src-planner-ts: step 6 of 7, gate
+2026-12-20T03:39:23.502Z  reporter    more2-state-packages-agents-src-planner-ts: step 7 of 7, record
+2026-12-20T03:39:27.056Z  reporter    more2-state-packages-agents-src-planner-ts: done
+2026-12-20T03:39:27.671Z  planner     more2-state-packages-agents-src-reporter-ts: step 1 of 7, plan
+2026-12-20T03:39:27.727Z  worker      more2-state-packages-agents-src-reporter-ts: step 2 of 7, worktree
+2026-12-20T03:39:36.994Z  worker      more2-state-packages-agents-src-reporter-ts: step 3 of 7, tirion
+2026-12-20T03:41:02.684Z  verifier    more2-state-packages-agents-src-reporter-ts: step 4 of 7, verify
+2026-12-20T03:41:14.967Z  verifier    more2-state-packages-agents-src-reporter-ts: step 5 of 7, commit
+2026-12-20T03:41:15.064Z  verifier    more2-state-packages-agents-src-reporter-ts: step 6 of 7, gate
+2026-12-20T03:41:15.068Z  reporter    more2-state-packages-agents-src-reporter-ts: step 7 of 7, record
+2026-12-20T03:41:18.534Z  reporter    more2-state-packages-agents-src-reporter-ts: done
+2026-12-20T03:41:19.144Z  planner     more2-state-packages-agents-src-sonar-ts: step 1 of 7, plan
+2026-12-20T03:41:19.198Z  worker      more2-state-packages-agents-src-sonar-ts: step 2 of 7, worktree
+2026-12-20T03:41:28.388Z  worker      more2-state-packages-agents-src-sonar-ts: step 3 of 7, tirion
+2026-12-20T03:42:56.481Z  verifier    more2-state-packages-agents-src-sonar-ts: step 4 of 7, verify
+2026-12-20T03:43:08.706Z  verifier    more2-state-packages-agents-src-sonar-ts: step 5 of 7, commit
+2026-12-20T03:43:08.809Z  verifier    more2-state-packages-agents-src-sonar-ts: step 6 of 7, gate
+2026-12-20T03:43:08.813Z  reporter    more2-state-packages-agents-src-sonar-ts: step 7 of 7, record
+2026-12-20T03:43:12.330Z  reporter    more2-state-packages-agents-src-sonar-ts: done
+2026-12-20T03:43:12.985Z  planner     more2-state-packages-agents-src-verifier-ts: step 1 of 7, plan
+2026-12-20T03:43:13.046Z  worker      more2-state-packages-agents-src-verifier-ts: step 2 of 7, worktree
+2026-12-20T03:43:22.380Z  worker      more2-state-packages-agents-src-verifier-ts: step 3 of 7, tirion
+2026-12-20T03:44:46.875Z  verifier    more2-state-packages-agents-src-verifier-ts: step 4 of 7, verify
+2026-12-20T03:45:01.656Z  verifier    more2-state-packages-agents-src-verifier-ts: step 5 of 7, commit
+2026-12-20T03:45:01.754Z  verifier    more2-state-packages-agents-src-verifier-ts: step 6 of 7, gate
+2026-12-20T03:45:01.758Z  reporter    more2-state-packages-agents-src-verifier-ts: step 7 of 7, record
+2026-12-20T03:45:05.226Z  reporter    more2-state-packages-agents-src-verifier-ts: done
+2026-12-20T03:45:06.046Z  planner     more2-state-packages-agents-src-worker-ts: step 1 of 7, plan
+2026-12-20T03:45:06.103Z  worker      more2-state-packages-agents-src-worker-ts: step 2 of 7, worktree
+2026-12-20T03:45:14.980Z  worker      more2-state-packages-agents-src-worker-ts: step 3 of 7, tirion
+2026-12-20T03:46:19.845Z  verifier    more2-state-packages-agents-src-worker-ts: step 4 of 7, verify
+2026-12-20T03:46:31.957Z  verifier    more2-state-packages-agents-src-worker-ts: step 5 of 7, commit
+2026-12-20T03:46:32.053Z  verifier    more2-state-packages-agents-src-worker-ts: step 6 of 7, gate
+2026-12-20T03:46:32.057Z  reporter    more2-state-packages-agents-src-worker-ts: step 7 of 7, record
+2026-12-20T03:46:35.495Z  reporter    more2-state-packages-agents-src-worker-ts: done
+2026-12-20T03:46:36.093Z  planner     more2-state-packages-api-src-index-ts: step 1 of 7, plan
+2026-12-20T03:46:36.150Z  worker      more2-state-packages-api-src-index-ts: step 2 of 7, worktree
+2026-12-20T03:46:55.738Z  worker      more2-state-packages-api-src-index-ts: step 3 of 7, tirion
+2026-12-20T03:48:15.906Z  verifier    more2-state-packages-api-src-index-ts: step 4 of 7, verify
+2026-12-20T03:48:27.987Z  verifier    more2-state-packages-api-src-index-ts: step 5 of 7, commit
+2026-12-20T03:48:28.092Z  verifier    more2-state-packages-api-src-index-ts: step 6 of 7, gate
+2026-12-20T03:48:28.096Z  reporter    more2-state-packages-api-src-index-ts: step 7 of 7, record
+2026-12-20T03:48:31.471Z  reporter    more2-state-packages-api-src-index-ts: done
+2026-12-20T03:48:32.066Z  planner     more2-state-packages-api-src-pairing-ts: step 1 of 7, plan
+2026-12-20T03:48:32.122Z  worker      more2-state-packages-api-src-pairing-ts: step 2 of 7, worktree
+2026-12-20T03:48:40.856Z  worker      more2-state-packages-api-src-pairing-ts: step 3 of 7, tirion
+2026-12-20T03:49:54.017Z  verifier    more2-state-packages-api-src-pairing-ts: step 4 of 7, verify
+2026-12-20T03:50:06.404Z  verifier    more2-state-packages-api-src-pairing-ts: step 5 of 7, commit
+2026-12-20T03:50:06.511Z  verifier    more2-state-packages-api-src-pairing-ts: step 6 of 7, gate
+2026-12-20T03:50:06.516Z  reporter    more2-state-packages-api-src-pairing-ts: step 7 of 7, record
+2026-12-20T03:50:10.049Z  reporter    more2-state-packages-api-src-pairing-ts: done
+2026-12-20T03:50:10.637Z  planner     more2-state-packages-api-src-server-ts: step 1 of 7, plan
+2026-12-20T03:50:10.692Z  worker      more2-state-packages-api-src-server-ts: step 2 of 7, worktree
+2026-12-20T03:50:19.747Z  worker      more2-state-packages-api-src-server-ts: step 3 of 7, tirion
+2026-12-20T03:52:27.923Z  verifier    more2-state-packages-api-src-server-ts: step 4 of 7, verify
+2026-12-20T03:52:40.490Z  verifier    more2-state-packages-api-src-server-ts: step 5 of 7, commit
+2026-12-20T03:52:40.589Z  verifier    more2-state-packages-api-src-server-ts: step 6 of 7, gate
+2026-12-20T03:52:40.593Z  reporter    more2-state-packages-api-src-server-ts: step 7 of 7, record
+2026-12-20T03:52:43.988Z  reporter    more2-state-packages-api-src-server-ts: done
+2026-12-20T03:52:44.598Z  planner     more2-state-packages-awake-src-awake-ts: step 1 of 7, plan
+2026-12-20T03:52:44.662Z  worker      more2-state-packages-awake-src-awake-ts: step 2 of 7, worktree
+2026-12-20T03:52:53.400Z  worker      more2-state-packages-awake-src-awake-ts: step 3 of 7, tirion
+2026-12-20T03:54:12.284Z  verifier    more2-state-packages-awake-src-awake-ts: step 4 of 7, verify
+2026-12-20T03:54:24.879Z  verifier    more2-state-packages-awake-src-awake-ts: step 5 of 7, commit
+2026-12-20T03:54:24.992Z  verifier    more2-state-packages-awake-src-awake-ts: step 6 of 7, gate
+2026-12-20T03:54:24.995Z  reporter    more2-state-packages-awake-src-awake-ts: step 7 of 7, record
+2026-12-20T03:54:28.469Z  reporter    more2-state-packages-awake-src-awake-ts: done
+2026-12-20T03:54:29.082Z  planner     more2-state-packages-awake-src-index-ts: step 1 of 7, plan
+2026-12-20T03:54:29.138Z  worker      more2-state-packages-awake-src-index-ts: step 2 of 7, worktree
+2026-12-20T03:54:38.342Z  worker      more2-state-packages-awake-src-index-ts: step 3 of 7, tirion
+2026-12-20T03:54:53.514Z  verifier    more2-state-packages-awake-src-index-ts: step 4 of 7, verify
+2026-12-20T03:54:53.770Z  verifier    more2-state-packages-awake-src-index-ts: step 5 of 7, commit
+2026-12-20T03:54:53.775Z  verifier    more2-state-packages-awake-src-index-ts: step 6 of 7, gate
+2026-12-20T03:54:53.780Z  reporter    more2-state-packages-awake-src-index-ts: step 7 of 7, record
+2026-12-20T03:54:57.570Z  reporter    more2-state-packages-awake-src-index-ts: needs_you
+2026-12-20T03:54:58.171Z  planner     more2-state-packages-awake-src-power-ts: step 1 of 7, plan
+2026-12-20T03:54:58.234Z  worker      more2-state-packages-awake-src-power-ts: step 2 of 7, worktree
+2026-12-20T03:55:07.346Z  worker      more2-state-packages-awake-src-power-ts: step 3 of 7, tirion
+2026-12-20T03:56:18.639Z  verifier    more2-state-packages-awake-src-power-ts: step 4 of 7, verify
+2026-12-20T03:56:30.688Z  verifier    more2-state-packages-awake-src-power-ts: step 5 of 7, commit
+2026-12-20T03:56:30.788Z  verifier    more2-state-packages-awake-src-power-ts: step 6 of 7, gate
+2026-12-20T03:56:30.792Z  reporter    more2-state-packages-awake-src-power-ts: step 7 of 7, record
+2026-12-20T03:56:34.237Z  reporter    more2-state-packages-awake-src-power-ts: done
+2026-12-20T03:56:34.814Z  planner     more2-state-packages-awake-src-runner-ts: step 1 of 7, plan
+2026-12-20T03:56:34.871Z  worker      more2-state-packages-awake-src-runner-ts: step 2 of 7, worktree
+2026-12-20T03:56:43.900Z  worker      more2-state-packages-awake-src-runner-ts: step 3 of 7, tirion
+2026-12-20T03:57:52.679Z  verifier    more2-state-packages-awake-src-runner-ts: step 4 of 7, verify
+2026-12-20T03:58:04.984Z  verifier    more2-state-packages-awake-src-runner-ts: step 5 of 7, commit
+2026-12-20T03:58:05.091Z  verifier    more2-state-packages-awake-src-runner-ts: step 6 of 7, gate
+2026-12-20T03:58:05.094Z  reporter    more2-state-packages-awake-src-runner-ts: step 7 of 7, record
+2026-12-20T03:58:08.651Z  reporter    more2-state-packages-awake-src-runner-ts: done
+2026-12-20T03:58:09.254Z  planner     more2-state-packages-budget-src-index-ts: step 1 of 7, plan
+2026-12-20T03:58:09.313Z  worker      more2-state-packages-budget-src-index-ts: step 2 of 7, worktree
+2026-12-20T03:58:18.221Z  worker      more2-state-packages-budget-src-index-ts: step 3 of 7, tirion
+2026-12-20T03:59:33.371Z  verifier    more2-state-packages-budget-src-index-ts: step 4 of 7, verify
+2026-12-20T03:59:45.347Z  verifier    more2-state-packages-budget-src-index-ts: step 5 of 7, commit
+2026-12-20T03:59:45.447Z  verifier    more2-state-packages-budget-src-index-ts: step 6 of 7, gate
+2026-12-20T03:59:45.450Z  reporter    more2-state-packages-budget-src-index-ts: step 7 of 7, record
+2026-12-20T03:59:49.033Z  reporter    more2-state-packages-budget-src-index-ts: done
+2026-12-20T03:59:49.628Z  planner     more2-state-packages-cli-src-index-ts: step 1 of 7, plan
+2026-12-20T03:59:49.686Z  worker      more2-state-packages-cli-src-index-ts: step 2 of 7, worktree
+2026-12-20T03:59:58.900Z  worker      more2-state-packages-cli-src-index-ts: step 3 of 7, tirion
+2026-12-20T04:02:55.928Z  verifier    more2-state-packages-cli-src-index-ts: step 4 of 7, verify
+2026-12-20T04:03:08.137Z  verifier    more2-state-packages-cli-src-index-ts: step 5 of 7, commit
+2026-12-20T04:03:08.246Z  verifier    more2-state-packages-cli-src-index-ts: step 6 of 7, gate
+2026-12-20T04:03:08.250Z  reporter    more2-state-packages-cli-src-index-ts: step 7 of 7, record
+2026-12-20T04:03:11.974Z  reporter    more2-state-packages-cli-src-index-ts: done
+2026-12-20T04:03:12.630Z  planner     more2-state-packages-daemon-src-chaos-ts: step 1 of 7, plan
+2026-12-20T04:03:12.686Z  worker      more2-state-packages-daemon-src-chaos-ts: step 2 of 7, worktree
+2026-12-20T04:03:22.096Z  worker      more2-state-packages-daemon-src-chaos-ts: step 3 of 7, tirion
+2026-12-20T04:04:27.314Z  verifier    more2-state-packages-daemon-src-chaos-ts: step 4 of 7, verify
+2026-12-20T04:04:39.488Z  verifier    more2-state-packages-daemon-src-chaos-ts: step 5 of 7, commit
+2026-12-20T04:04:39.600Z  verifier    more2-state-packages-daemon-src-chaos-ts: step 6 of 7, gate
+2026-12-20T04:04:39.605Z  reporter    more2-state-packages-daemon-src-chaos-ts: step 7 of 7, record
+2026-12-20T04:04:43.149Z  reporter    more2-state-packages-daemon-src-chaos-ts: done
+2026-12-20T04:04:43.675Z  planner     more2-state-packages-daemon-src-inbox-ts: step 1 of 7, plan
+2026-12-20T04:04:44.010Z  worker      more2-state-packages-daemon-src-inbox-ts: step 2 of 7, worktree
+2026-12-20T04:04:53.131Z  worker      more2-state-packages-daemon-src-inbox-ts: step 3 of 7, tirion
+2026-12-20T04:06:00.145Z  verifier    more2-state-packages-daemon-src-inbox-ts: step 4 of 7, verify
+2026-12-20T04:06:12.138Z  verifier    more2-state-packages-daemon-src-inbox-ts: step 5 of 7, commit
+2026-12-20T04:06:12.247Z  verifier    more2-state-packages-daemon-src-inbox-ts: step 6 of 7, gate
+2026-12-20T04:06:12.251Z  reporter    more2-state-packages-daemon-src-inbox-ts: step 7 of 7, record
+2026-12-20T04:06:15.742Z  reporter    more2-state-packages-daemon-src-inbox-ts: done
+2026-12-20T04:06:16.317Z  planner     more2-state-packages-daemon-src-index-ts: step 1 of 7, plan
+2026-12-20T04:06:16.375Z  worker      more2-state-packages-daemon-src-index-ts: step 2 of 7, worktree
+2026-12-20T04:06:25.584Z  worker      more2-state-packages-daemon-src-index-ts: step 3 of 7, tirion
+2026-12-20T04:06:40.174Z  verifier    more2-state-packages-daemon-src-index-ts: step 4 of 7, verify
+2026-12-20T04:06:40.415Z  verifier    more2-state-packages-daemon-src-index-ts: step 5 of 7, commit
+2026-12-20T04:06:40.419Z  verifier    more2-state-packages-daemon-src-index-ts: step 6 of 7, gate
+2026-12-20T04:06:40.423Z  reporter    more2-state-packages-daemon-src-index-ts: step 7 of 7, record
+2026-12-20T04:06:44.117Z  reporter    more2-state-packages-daemon-src-index-ts: needs_you
+2026-12-20T04:06:44.748Z  planner     more2-state-packages-daemon-src-ledger-ts: step 1 of 7, plan
+2026-12-20T04:06:44.802Z  worker      more2-state-packages-daemon-src-ledger-ts: step 2 of 7, worktree
+2026-12-20T04:06:54.002Z  worker      more2-state-packages-daemon-src-ledger-ts: step 3 of 7, tirion
+2026-12-20T04:08:08.063Z  verifier    more2-state-packages-daemon-src-ledger-ts: step 4 of 7, verify
+2026-12-20T04:08:20.208Z  verifier    more2-state-packages-daemon-src-ledger-ts: step 5 of 7, commit
+2026-12-20T04:08:20.317Z  verifier    more2-state-packages-daemon-src-ledger-ts: step 6 of 7, gate
+2026-12-20T04:08:20.321Z  reporter    more2-state-packages-daemon-src-ledger-ts: step 7 of 7, record
+2026-12-20T04:08:23.843Z  reporter    more2-state-packages-daemon-src-ledger-ts: done
+2026-12-20T04:08:24.459Z  planner     more2-state-packages-daemon-src-lock-ts: step 1 of 7, plan
+2026-12-20T04:08:24.516Z  worker      more2-state-packages-daemon-src-lock-ts: step 2 of 7, worktree
+2026-12-20T04:08:33.788Z  worker      more2-state-packages-daemon-src-lock-ts: step 3 of 7, tirion
+2026-12-20T04:09:32.733Z  verifier    more2-state-packages-daemon-src-lock-ts: step 4 of 7, verify
+2026-12-20T04:09:44.935Z  verifier    more2-state-packages-daemon-src-lock-ts: step 5 of 7, commit
+2026-12-20T04:09:45.039Z  verifier    more2-state-packages-daemon-src-lock-ts: step 6 of 7, gate
+2026-12-20T04:09:45.043Z  reporter    more2-state-packages-daemon-src-lock-ts: step 7 of 7, record
+2026-12-20T04:09:48.574Z  reporter    more2-state-packages-daemon-src-lock-ts: done
+2026-12-20T04:09:49.168Z  planner     more2-state-packages-daemon-src-log-ts: step 1 of 7, plan
+2026-12-20T04:09:49.226Z  worker      more2-state-packages-daemon-src-log-ts: step 2 of 7, worktree
+2026-12-20T04:09:58.212Z  worker      more2-state-packages-daemon-src-log-ts: step 3 of 7, tirion
+2026-12-20T04:11:09.154Z  verifier    more2-state-packages-daemon-src-log-ts: step 4 of 7, verify
+2026-12-20T04:11:21.204Z  verifier    more2-state-packages-daemon-src-log-ts: step 5 of 7, commit
+2026-12-20T04:11:21.316Z  verifier    more2-state-packages-daemon-src-log-ts: step 6 of 7, gate
+2026-12-20T04:11:21.319Z  reporter    more2-state-packages-daemon-src-log-ts: step 7 of 7, record
+2026-12-20T04:11:24.898Z  reporter    more2-state-packages-daemon-src-log-ts: done
+2026-12-20T04:11:25.492Z  planner     more2-state-packages-daemon-src-night-ts: step 1 of 7, plan
+2026-12-20T04:11:25.547Z  worker      more2-state-packages-daemon-src-night-ts: step 2 of 7, worktree
+2026-12-20T04:11:34.701Z  worker      more2-state-packages-daemon-src-night-ts: step 3 of 7, tirion
+2026-12-20T04:13:06.131Z  verifier    more2-state-packages-daemon-src-night-ts: step 4 of 7, verify
+2026-12-20T04:13:18.121Z  verifier    more2-state-packages-daemon-src-night-ts: step 5 of 7, commit
+2026-12-20T04:13:18.223Z  verifier    more2-state-packages-daemon-src-night-ts: step 6 of 7, gate
+2026-12-20T04:13:18.227Z  reporter    more2-state-packages-daemon-src-night-ts: step 7 of 7, record
+2026-12-20T04:13:21.811Z  reporter    more2-state-packages-daemon-src-night-ts: done
+2026-12-20T04:13:22.457Z  planner     more2-state-packages-daemon-src-stop-ts: step 1 of 7, plan
+2026-12-20T04:13:22.520Z  worker      more2-state-packages-daemon-src-stop-ts: step 2 of 7, worktree
+2026-12-20T04:13:31.796Z  worker      more2-state-packages-daemon-src-stop-ts: step 3 of 7, tirion
+2026-12-20T04:14:41.246Z  verifier    more2-state-packages-daemon-src-stop-ts: step 4 of 7, verify
+2026-12-20T04:14:53.404Z  verifier    more2-state-packages-daemon-src-stop-ts: step 5 of 7, commit
+2026-12-20T04:14:53.509Z  verifier    more2-state-packages-daemon-src-stop-ts: step 6 of 7, gate
+2026-12-20T04:14:53.513Z  reporter    more2-state-packages-daemon-src-stop-ts: step 7 of 7, record
+2026-12-20T04:14:56.962Z  reporter    more2-state-packages-daemon-src-stop-ts: done
+2026-12-20T04:14:57.569Z  planner     more2-state-packages-daemon-src-task-ts: step 1 of 7, plan
+2026-12-20T04:14:57.622Z  worker      more2-state-packages-daemon-src-task-ts: step 2 of 7, worktree
+2026-12-20T04:15:06.820Z  worker      more2-state-packages-daemon-src-task-ts: step 3 of 7, tirion
+2026-12-20T04:17:08.976Z  verifier    more2-state-packages-daemon-src-task-ts: step 4 of 7, verify
+2026-12-20T04:17:21.145Z  verifier    more2-state-packages-daemon-src-task-ts: step 5 of 7, commit
+2026-12-20T04:17:21.262Z  verifier    more2-state-packages-daemon-src-task-ts: step 6 of 7, gate
+2026-12-20T04:17:21.267Z  reporter    more2-state-packages-daemon-src-task-ts: step 7 of 7, record
+2026-12-20T04:17:25.428Z  reporter    more2-state-packages-daemon-src-task-ts: done
+2026-12-20T04:17:26.033Z  planner     more2-state-packages-policy-src-index-ts: step 1 of 7, plan
+2026-12-20T04:17:26.092Z  worker      more2-state-packages-policy-src-index-ts: step 2 of 7, worktree
+2026-12-20T04:17:35.218Z  worker      more2-state-packages-policy-src-index-ts: step 3 of 7, tirion
+2026-12-20T04:18:44.746Z  verifier    more2-state-packages-policy-src-index-ts: step 4 of 7, verify
+2026-12-20T04:18:45.093Z  verifier    more2-state-packages-policy-src-index-ts: step 5 of 7, commit
+2026-12-20T04:18:45.098Z  verifier    more2-state-packages-policy-src-index-ts: step 6 of 7, gate
+2026-12-20T04:18:45.101Z  reporter    more2-state-packages-policy-src-index-ts: step 7 of 7, record
+2026-12-20T04:18:48.865Z  reporter    more2-state-packages-policy-src-index-ts: blocked
+2026-12-20T04:18:49.532Z  reporter    morning report written to ~\OneDrive\Desktop\Moonlighter\runs\2026-12-19-e9b740ae\report.md
