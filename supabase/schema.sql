@@ -34,7 +34,7 @@ create table if not exists public.events (
 create table if not exists public.commands (
   id         uuid primary key default gen_random_uuid(),
   user_id    uuid not null default auth.uid() references auth.users(id) on delete cascade,
-  type       text not null check (type in ('prompt', 'topup', 'stop')),
+  type       text not null check (type in ('prompt', 'topup', 'stop', 'instruction', 'approve', 'reject')),
   payload    jsonb not null default '{}'::jsonb,        -- prompt: {"text": "..."}; topup: {"tokens": 500000}
   status     text not null default 'pending' check (status in ('pending', 'taken', 'done', 'rejected')),
   note       text,                                      -- why a command was rejected, set by the laptop
@@ -42,6 +42,11 @@ create table if not exists public.commands (
   taken_at   timestamptz,
   check (char_length(payload::text) <= 4000)
 );
+
+-- A database that already has the table keeps its old check; widen it to the newer command types.
+alter table public.commands drop constraint if exists commands_type_check;
+alter table public.commands add constraint commands_type_check
+  check (type in ('prompt', 'topup', 'stop', 'instruction', 'approve', 'reject'));
 
 create index if not exists sessions_user_started on public.sessions (user_id, started_at desc);
 create index if not exists events_session_ts on public.events (session_id, id);

@@ -412,6 +412,61 @@ describe("CloudBridge commands", () => {
   });
 });
 
+describe("CloudBridge instruction and approval commands", () => {
+  it("posts an instruction, an approval and a rejection to the inbox and marks them done", async () => {
+    const { stateDir, cloud, make } = setup();
+    command(cloud, "instruction", { text: "skip M3" });
+    command(cloud, "approve", { stage: "stage-1" });
+    command(cloud, "reject", { stage: "M2" });
+    await make().tick();
+    expect(cloud.commands.map((c) => c.status)).toEqual(["done", "done", "done"]);
+    expect(takeInbox(stateDir, ["instruction"])).toMatchObject([{ type: "instruction", kind: "instruction", text: "skip M3" }]);
+    expect(takeInbox(stateDir, ["approval"])).toMatchObject([
+      { type: "approval", stage: "stage-1", decision: "approve" },
+      { type: "approval", stage: "M2", decision: "reject" },
+    ]);
+  });
+
+  it("cleans the instruction text and cuts it to 1000 characters", async () => {
+    const { stateDir, cloud, make } = setup();
+    command(cloud, "instruction", { text: "  fix   C:\\Users\\bob\\x \n now " });
+    command(cloud, "instruction", { text: "y".repeat(5000) });
+    await make().tick();
+    expect(cloud.commands.map((c) => c.status)).toEqual(["done", "done"]);
+    const messages = takeInbox(stateDir, ["instruction"]);
+    expect(messages).toHaveLength(2);
+    expect(messages[0]!.text).toBe("fix ~\\x now");
+    expect(messages[1]!.text.length).toBeLessThanOrEqual(1000);
+    expect(messages[1]!.text.length).toBeGreaterThan(900);
+  });
+
+  it("rejects bad instruction, approve and reject payloads with a note", async () => {
+    const { stateDir, cloud, make } = setup();
+    command(cloud, "instruction", { text: "" });
+    command(cloud, "instruction", { text: "   " });
+    command(cloud, "instruction", { text: 5 });
+    command(cloud, "instruction", null);
+    command(cloud, "approve", {});
+    command(cloud, "approve", { stage: "" });
+    command(cloud, "approve", { stage: "a".repeat(41) });
+    command(cloud, "approve", { stage: "bad stage" });
+    command(cloud, "reject", { stage: 7 });
+    command(cloud, "reject", { stage: "../etc" });
+    await make().tick();
+    expect(cloud.commands).toHaveLength(10);
+    expect(cloud.commands.every((c) => c.status === "rejected" && typeof c.note === "string" && c.note.length > 0)).toBe(true);
+    expect(takeInbox(stateDir)).toEqual([]);
+  });
+
+  it("never runs anything from the instruction text", async () => {
+    const { stateDir, cloud, make } = setup();
+    command(cloud, "instruction", { text: "stop" });
+    await make().tick();
+    expect(existsSync(join(stateDir, STOP_FLAG))).toBe(false);
+    expect(takeInbox(stateDir)).toMatchObject([{ type: "instruction", text: "stop" }]);
+  });
+});
+
 describe("CloudBridge loop", () => {
   it("never overlaps ticks and stop() resolves", async () => {
     const { make } = setup();
