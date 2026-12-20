@@ -4,7 +4,7 @@ const handlers = new Map<string, (event: any) => void>();
 const store = new Map<string, Map<string, unknown>>();
 const cache = {
   addAll: vi.fn(async () => {}),
-  put: vi.fn(async (req: any, res: unknown) => void store.get("moonlighter-web-v1")?.set(req.url, res)),
+  put: vi.fn(async (req: any, res: unknown) => void store.get("moonlighter-web-v2")?.set(req.url, res)),
 };
 const fake: any = {
   addEventListener: (name: string, fn: (event: any) => void) => handlers.set(name, fn),
@@ -14,12 +14,12 @@ const fake: any = {
   fetch: vi.fn(),
   caches: {
     open: vi.fn(async () => cache),
-    keys: vi.fn(async () => ["old-cache", "moonlighter-web-v1"]),
+    keys: vi.fn(async () => ["old-cache", "moonlighter-web-v2"]),
     delete: vi.fn(async () => true),
-    match: vi.fn(async (req: any) => store.get("moonlighter-web-v1")?.get(req.url)),
+    match: vi.fn(async (req: any) => store.get("moonlighter-web-v2")?.get(req.url)),
   },
 };
-store.set("moonlighter-web-v1", new Map());
+store.set("moonlighter-web-v2", new Map());
 vi.stubGlobal("self", fake);
 const path = "../public/sw.js";
 await import(/* @vite-ignore */ path);
@@ -42,7 +42,7 @@ describe("service worker", () => {
     handlers.get("activate")!(activate);
     await activate.waitUntil.mock.calls[0][0];
     expect(fake.caches.delete).toHaveBeenCalledWith("old-cache");
-    expect(fake.caches.delete).not.toHaveBeenCalledWith("moonlighter-web-v1");
+    expect(fake.caches.delete).not.toHaveBeenCalledWith("moonlighter-web-v2");
     expect(fake.clients.claim).toHaveBeenCalled();
   });
 
