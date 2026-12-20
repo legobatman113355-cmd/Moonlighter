@@ -7,6 +7,7 @@ import { parseArgs } from "node:util";
 import qrcode from "qrcode-terminal";
 import { createPairingToken, createServer, describeDevices, listDevices, pairingUrl, revokeDevice, type PhoneServer } from "@moonlighter/api";
 import { describeGoals, git, loadConfig, type Config, type Outcome, type Task } from "@moonlighter/agents";
+import { readPlanFile } from "@moonlighter/builder";
 import {
   Ledger,
   describeSessions,
@@ -21,9 +22,11 @@ import {
   requestTopup,
   runNight,
   runServe,
+  UnattendedError,
 } from "@moonlighter/daemon";
 import { CloudBridge } from "../../cloud/src/bridge.ts";
 import { SupabaseClient } from "../../cloud/src/client.ts";
+import { buildCommand, buildStart } from "./build-command.ts";
 import { checkPrompt, childArgs, cloudWiring } from "./helpers.ts";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
@@ -57,6 +60,12 @@ const HELP = `moonlighter: a night crew for your tech debt
   moonlighter morning   Print the latest morning report.
   moonlighter undo <task-id>
       Delete the local branch a finished task produced.
+  moonlighter build lint|preview <plan-file> [--budget <tokens>]
+      Check a build plan (exit 1 on any error) or show its milestones in order. Needs no config.
+  moonlighter build start <plan-file> [--deploy] [--pull-the-plug <minutes>]
+      Build the project in the plan: its milestones, then the local integration, then (with
+      --deploy) the deploy. Needs the build guardrail profile. Writes build-report.md next to the
+      night's report. Exit 0 all done, 1 something needs you, 2 stopped, 3 tripwire.
 
   --config <file>   Config file (default: moonlighter.yaml)`;
 
@@ -67,7 +76,9 @@ const { values, positionals } = parseArgs({
     tasks: { type: "string" },
     "pull-the-plug": { type: "string" },
     force: { type: "boolean", default: false },
+    deploy: { type: "boolean", default: false },
     revoke: { type: "string" },
+    budget: { type: "string" },
     json: { type: "boolean", default: false },
     help: { type: "boolean", short: "h" },
   },
@@ -95,6 +106,11 @@ async function night(config: Config): Promise<number> {
     });
     return status === "tripwire" ? EXIT_TRIPWIRE : 0;
   } catch (error) {
+    if (error instanceof UnattendedError) {
+      for (const problem of error.problems) console.error(problem);
+      console.error("moonlighter: require_awake is on, so the night was not started.");
+      return EXIT_TRIPWIRE;
+    }
     fail((error as Error).message);
   }
 }
@@ -226,18 +242,61 @@ async function superviseNight(): Promise<number> {
   }
 }
 
+/** Reads a plan file after checking it is a .md file inside the current folder; exits with the reason if not. */
+function readPlanFileOrFail(file: string): string {
+  try {
+    return readPlanFile(file);
+  } catch (error) {
+    return fail(error instanceof Error ? error.message : String(error));
+  }
+}
+
+function build(subcommand: string | undefined, file: string | undefined): number {
+  if (subcommand === undefined || file === undefined) fail("usage: moonlighter build lint|preview <plan-file> [--budget <tokens>]");
+  const budget = values.budget === undefined ? undefined : Number(values.budget);
+  if (budget !== undefined && !(budget > 0)) fail("--budget takes a number of tokens above 0");
+  const { code, lines } = buildCommand(subcommand, readPlanFileOrFail(file), { budgetTokens: budget });
+  for (const line of lines) console.log(line);
+  return code;
+}
+
+async function buildStartCommand(config: Config, file: string | undefined): Promise<number> {
+  if (file === undefined) fail("usage: moonlighter build start <plan-file> [--deploy] [--pull-the-plug <minutes>]");
+  readPlanFileOrFail(file);
+  const minutes = values["pull-the-plug"] === undefined ? undefined : Number(values["pull-the-plug"]);
+  if (minutes !== undefined && !(minutes > 0)) fail("--pull-the-plug takes a number of minutes above 0");
+  try {
+    const result = await buildStart(config, {
+      planFile: file,
+      deploy: values.deploy === true,
+      ...(minutes === undefined ? {} : { pullThePlugMinutes: minutes }),
+    });
+    for (const line of result.lines) console.log(line);
+    return result.code;
+  } catch (error) {
+    if (error instanceof UnattendedError) {
+      for (const problem of error.problems) console.error(problem);
+      console.error("moonlighter: require_awake is on, so the build was not started.");
+      return EXIT_TRIPWIRE;
+    }
+    return fail((error as Error).message);
+  }
+}
+
 async function main(): Promise<number> {
-  const [command, argument] = positionals;
+  const [command, argument, second] = positionals;
   if (values.help || !command) {
     console.log(HELP);
     return 0;
   }
+  if (command === "build" && argument !== "start") return build(argument, second);
   let config: Config;
   try {
     config = loadConfig(values.config);
   } catch (error) {
     fail((error as Error).message);
   }
+  if (command === "build") return buildStartCommand(config, second);
   if (command === "start" || command === "serve") return supervise(config);
 
   switch (command) {

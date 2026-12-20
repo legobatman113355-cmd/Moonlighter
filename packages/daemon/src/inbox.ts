@@ -7,7 +7,10 @@ import { daemonRunning } from "./stop.ts";
 export type InboxMessage =
   | { type: "topup"; tokens: number; at: string }
   | { type: "task"; text: string; at: string }
-  | { type: "instruction"; kind: "instruction" | "goal"; text: string; at: string };
+  | { type: "instruction"; kind: "instruction" | "goal"; text: string; at: string }
+  | { type: "approval"; stage: string; decision: "approve" | "reject"; at: string };
+
+const STAGE_PATTERN = /^[A-Za-z0-9-]{1,40}$/;
 
 /** Longest instruction text, in characters. */
 export const MAX_INSTRUCTION_CHARS = 2000;
@@ -53,7 +56,21 @@ function parseMessage(text: string): InboxMessage | null {
   ) {
     return { type: "instruction", kind: value.kind, text: value.text, at: value.at };
   }
+  if (
+    value?.type === "approval" &&
+    typeof value.stage === "string" &&
+    STAGE_PATTERN.test(value.stage) &&
+    (value.decision === "approve" || value.decision === "reject") &&
+    typeof value.at === "string"
+  ) {
+    return { type: "approval", stage: value.stage, decision: value.decision, at: value.at };
+  }
   return null;
+}
+
+/** Posts an approval or rejection of a build stage. Returns the message file's path. */
+export function postApproval(stateDir: string, stage: string, decision: "approve" | "reject", at: string): string {
+  return postToInbox(stateDir, { type: "approval", stage, decision, at });
 }
 
 const stamp = (name: string): number => Number.parseInt(name, 10) || 0;

@@ -3,7 +3,7 @@ import { evaluateGoals, isUnder, type Goal } from "./goals.ts";
 import type { FileCoverage, SonarIssue } from "./sonar.ts";
 
 export interface Task extends Budgeted {
-  kind: "sonar-fix" | "add-tests" | "custom";
+  kind: "sonar-fix" | "add-tests" | "custom" | "build-milestone";
   title: string;
   risk: "low" | "medium";
   path: string;
@@ -13,6 +13,12 @@ export interface Task extends Budgeted {
   severities?: string[];
   /** Title of the unmet goal this task serves; its value is boosted. */
   goal?: string;
+  /** Id of the task whose result this task builds on; it starts from that task's commit. */
+  stackOn?: string;
+  /** Ids of tasks that must be done before this one runs. */
+  dependsOn?: string[];
+  /** Extra shell commands the verifier runs in the worktree after the tests; all must exit 0. */
+  checks?: string[];
 }
 
 /** Test and spec files are never planned for coverage. */

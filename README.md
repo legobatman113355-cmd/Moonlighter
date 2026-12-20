@@ -116,16 +116,31 @@ What happened, including the parts that went wrong:
 
 The crew has not merged anything. Nothing it makes reaches `main` without a person. The pull-the-plug behaviour is covered by the crash tests (kill before, during and after each step) and is shown in the demo video.
 
-## Roadmap: building a project from a plan
+## Builder (experimental): building a project from a plan
 
-Today the crew repairs an existing repo with small, independent tasks. The next step is a project mode, where you hand it a plan file and it builds toward it overnight. None of this exists yet.
+Besides repairing an existing repo, Moonlighter can build a small project from a `plan.md` file. The code is written by Tirion and is listed phase by phase in [`docs/BUILT_WITH.md`](docs/BUILT_WITH.md). A template for the plan is in [`docs/project-plan-template.md`](docs/project-plan-template.md).
 
-- **Plan to milestones.** The Planner would read a plan file and turn it into ordered milestones, each with its own checks (build passes, migrations apply to a local database, a smoke test).
-- **Stacked branches.** Each milestone would start from the previous one's branch, so later work can build on earlier work. Today every task starts from the same base.
-- **Deployment steps stay with a person.** Tools such as the Supabase CLI could be allowed against a local or preview target only. Anything that changes production would be written to the morning report as a step for you, along with what the crew did to verify the build.
-- **A morning report with three parts.** What was built, where it got stuck, and where a guardrail stopped it.
+```
+moonlighter build lint plan.md      # checks the plan before any token is spent
+moonlighter build preview plan.md   # the milestones in order, with an estimate
+moonlighter build start plan.md     # builds locally; add --deploy to let it deploy
+```
 
-Some of this depends on checking what headless Tirion can reach from its sandbox, which has not been tested.
+The plan must be a `.md` file inside the folder you run the command from (under 1 MB); anything else is refused before it is read.
+
+What it does:
+
+- **Plan to milestones.** Each milestone has checks a machine can run. A vague plan fails lint.
+- **Stacked branches.** Each milestone starts from the previous one's commit on one branch, `moonlighter/<night>/build`. A milestone whose dependency did not finish is skipped, not built on a broken base.
+- **Local check.** If the plan has a `run:` block, the services are started on free ports, the end-to-end command runs, and a failure gets at most a few Tirion repair rounds.
+- **Deploys are deterministic.** Supabase, Render and Vercel are driven by plain code that finds a resource by name before creating one, so a restart never creates a second one. Tirion never holds cloud credentials, and a deploy only happens with `--deploy` and a vault file. Production changes stay a manual step unless you opt in.
+- **A build report** lists what was built, what needs you, where a guardrail stopped it, and the manual steps.
+
+What has and has not been proven:
+
+- A real run with Tirion: a two-milestone plan (a slug function, then a command line tool that uses it) built as two stacked commits whose tests pass. It used about 184 thousand tokens and nothing was deployed.
+- Everything else, including the deploy stages and the repair loop, is covered by tests that use fakes: no real Supabase, Render or Vercel account has been touched, and the API paths in `packages/deploy` have not been checked against the live services.
+- Replans and approvals sent from the phone reach the night's inbox, but the running night does not act on them yet.
 
 ## Tools used to build this
 

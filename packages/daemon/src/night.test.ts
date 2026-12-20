@@ -26,7 +26,7 @@ vi.mock("./task.ts", () => ({ runTask: mocks.runTask, STEPS: [] }));
 
 import { postToInbox, takeInbox } from "./inbox.ts";
 import { Ledger } from "./ledger.ts";
-import { goalStatuses, ledgerPath, planFromSonar, planWithGoals, reportDir, runNight } from "./night.ts";
+import { goalStatuses, ledgerPath, planFromSonar, planWithGoals, reportDir, runNight, UnattendedError } from "./night.ts";
 
 const root = mkdtempSync(join(tmpdir(), "moonlighter-night-"));
 afterAll(() => rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }));
@@ -447,6 +447,29 @@ describe("awake mode, power watchdog and stop", () => {
     await runNight(makeConfig({ awake: false }), { plan: async () => [task("a")], awake });
     expect(awake.startAwake).not.toHaveBeenCalled();
     expect(awake.readPower).not.toHaveBeenCalled();
+  });
+
+  it("refuses the night when require_awake is on and awake mode is not confirmed", async () => {
+    const awake = fakeAwake([{ onBattery: false, percent: null }]);
+    awake.startAwake.mockResolvedValueOnce({ notes: ["could not read LIDACTION from powercfg; it is left alone"], release: awake.release });
+    const plan = vi.fn(async () => [task("a")]);
+    const config = makeConfig({ ...AWAKE_CONFIG, requireAwake: true });
+    await expect(runNight(config, { plan, awake })).rejects.toBeInstanceOf(UnattendedError);
+    expect(plan).not.toHaveBeenCalled();
+    expect(awake.release).toHaveBeenCalledTimes(1);
+  });
+
+  it("refuses the night when require_awake is on but awake is off in the config", async () => {
+    const awake = fakeAwake([{ onBattery: false, percent: null }]);
+    const config = makeConfig({ awake: false, requireAwake: true });
+    await expect(runNight(config, { plan: async () => [task("a")], awake })).rejects.toThrow(/awake: false/);
+  });
+
+  it("runs the night when require_awake is on and awake mode is confirmed", async () => {
+    recordWith("done");
+    const awake = fakeAwake([{ onBattery: false, percent: null }]);
+    const config = makeConfig({ ...AWAKE_CONFIG, requireAwake: true });
+    expect(await runNight(config, { plan: async () => [task("a")], awake })).toBe("finished");
   });
 
   it("releases awake mode even when the night throws", async () => {

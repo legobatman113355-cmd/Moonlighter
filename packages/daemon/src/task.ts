@@ -45,7 +45,7 @@ interface Plan { base: string; branch: string }
 interface Work { ok: boolean; summary: string; tree: string }
 type Commit = { sha: string } | null;
 
-interface Context {
+export interface Context {
   config: Config;
   policy: Policy;
   ledger: Ledger;
@@ -57,7 +57,7 @@ interface Context {
 /** A task waits for a used-up quota to reset at most this many times. */
 const MAX_QUOTA_WAITS = 3;
 
-function steps(ctx: Context): Record<Step, () => Promise<unknown>> {
+export function steps(ctx: Context): Record<Step, () => Promise<unknown>> {
   const { config, ledger, log, night, task } = ctx;
   const worktree = join(config.stateDir, "work", night.id, task.id);
   const pidFile = `${worktree}.pid`;
@@ -103,14 +103,23 @@ function steps(ctx: Context): Record<Step, () => Promise<unknown>> {
     // Start from exactly what the worker produced, even if a killed test run left files behind.
     await git(worktree, "read-tree", "--reset", "-u", attempt.tree);
     await git(worktree, "clean", "-fd");
-    return verify(config, ctx.policy, worktree, get<Plan>("plan").base, pidFile);
+    return verify(config, ctx.policy, worktree, get<Plan>("plan").base, pidFile, task.checks ?? []);
   };
 
   return {
-    plan: async (): Promise<Plan> => ({
-      base: (await git(config.repo, "rev-parse", `${config.baseBranch}^{commit}`)).trim(),
-      branch: `moonlighter/${night.id}/${task.id}`,
-    }),
+    plan: async (): Promise<Plan> => {
+      if (task.stackOn) {
+        const previous = ledger.step<Outcome>(night.id, task.stackOn, "record");
+        if (previous?.status !== "done") {
+          throw new Error(`${task.id} is stacked on ${task.stackOn}, which has no done outcome`);
+        }
+        return { base: previous.sha, branch: `moonlighter/${night.id}/build` };
+      }
+      return {
+        base: (await git(config.repo, "rev-parse", `${config.baseBranch}^{commit}`)).trim(),
+        branch: `moonlighter/${night.id}/${task.id}`,
+      };
+    },
 
     worktree: async () => {
       killOrphan(pidFile);

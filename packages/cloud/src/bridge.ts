@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { Outcome } from "@moonlighter/agents";
-import { Ledger, MAX_INSTRUCTION_CHARS, STEPS, postToInbox, writeStopRequest, type Night } from "@moonlighter/daemon";
+import { Ledger, MAX_INSTRUCTION_CHARS, STEPS, postApproval, postToInbox, writeStopRequest, type Night } from "@moonlighter/daemon";
 import type { Row, SupabaseClient } from "./client.ts";
 import { cleanText } from "./sanitize.ts";
 
@@ -37,6 +37,8 @@ const BATCH = 100;
 const EVENT_TEXT_MAX = 200;
 const MAX_BACKOFF_MS = 60_000;
 const COMMAND_BATCH = 10;
+const MAX_NOTE_CHARS = 1000;
+const STAGE_PATTERN = /^[A-Za-z0-9-]{1,40}$/;
 const CURSOR_FILE = "cloud-cursor.json";
 
 const DEFAULT_TOPUP_WAIT_MINUTES = 30;
@@ -403,6 +405,21 @@ export class CloudBridge {
           return `topup needs a whole number of tokens from 1 to ${maxTopupTokens}`;
         }
         postToInbox(stateDir, { type: "topup", tokens, at });
+        return null;
+      }
+      case "instruction": {
+        const text = typeof payload.text === "string" ? cleanText(payload.text, MAX_NOTE_CHARS) : "";
+        if (text === "") return `instruction needs text of 1 to ${MAX_NOTE_CHARS} characters`;
+        postToInbox(stateDir, { type: "instruction", kind: "instruction", text, at });
+        return null;
+      }
+      case "approve":
+      case "reject": {
+        const stage = payload.stage;
+        if (typeof stage !== "string" || !STAGE_PATTERN.test(stage)) {
+          return `${command.type} needs a stage of 1 to 40 letters, digits or dashes`;
+        }
+        postApproval(stateDir, stage, command.type, at);
         return null;
       }
       case "stop":

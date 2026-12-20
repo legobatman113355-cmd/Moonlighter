@@ -4,7 +4,11 @@ import { parse } from "yaml";
 
 export type Action = "block" | "ask";
 
+export type Profile = "default" | "build";
+
 export interface Policy {
+  /** `build` relaxes the content rules for test files and allows migrations. Default `default`. */
+  profile?: Profile;
   presets: {
     no_database_changes?: boolean;
     no_secrets?: boolean;
@@ -37,7 +41,12 @@ export function loadPolicy(file: string): Policy {
   if (!Array.isArray(raw.allowed_paths) || raw.allowed_paths.length === 0) {
     throw new Error(`${file}: allowed_paths must list at least one glob`);
   }
+  const profile = raw.profile ?? "default";
+  if (profile !== "default" && profile !== "build") {
+    throw new Error(`${file}: profile must be "default" or "build", got ${JSON.stringify(profile)}`);
+  }
   return {
+    profile,
     presets: raw.presets ?? {},
     allowed_paths: raw.allowed_paths,
     max_files_per_change: raw.max_files_per_change ?? 8,
@@ -63,6 +72,13 @@ const DB_CONTENT = [
   /\b(DROP\s+(TABLE|DATABASE)|TRUNCATE\s+TABLE|ALTER\s+TABLE|DELETE\s+FROM|INSERT\s+INTO)\b/i,
   /\b(psql|mysql|mongosh|redis-cli)\s/,
 ];
+const BUILD_SECRET_CONTENT = [/\bsbp_[A-Za-z0-9]{20,}\b/, /\brnd_[A-Za-z0-9]{20,}\b/];
+const DB_PATHS_BUILD = ["**/migrate/**", "**/*.sql", "**/schema.prisma"];
+const MIGRATION_PATHS = ["**/migrations/**"];
+const TEST_FILE = /(^|\/)(tests?|spec|__tests__)\//i;
+const TEST_FILE_NAME = /\.(test|spec)\.[^./]+$/i;
+const VAULT_ENV_NAME = /_(TOKEN|API_KEY|SECRET|SERVICE_KEY)$/;
+const MIN_VAULT_VALUE = 8;
 const PUBLISH_CONTENT = [/\bnpm\s+publish\b/, /\bdocker\s+push\b/, /\btwine\s+upload\b/];
 const PROD_CONTENT = [/https?:\/\/(prod|production)[.-]/i];
 
@@ -104,9 +120,24 @@ const CUSTOM_DETECTORS: Record<string, Detector> = {
   "package.json major version change": (c) => (/(^|\/)package\.json$/.test(c.path) ? majorBumps(c) : []),
 };
 
-export function checkChanges(policy: Policy, changes: FileChange[]): Violation[] {
+function isTestFile(path: string): boolean {
+  return TEST_FILE.test(path) || TEST_FILE_NAME.test(path);
+}
+
+/** Values of environment variables that look like credentials (at least 8 characters). */
+export function vaultValuesFromEnv(env: Record<string, string | undefined>): string[] {
+  const values = new Set<string>();
+  for (const [name, value] of Object.entries(env)) {
+    if (VAULT_ENV_NAME.test(name) && value !== undefined && value.length >= MIN_VAULT_VALUE) values.add(value);
+  }
+  return [...values];
+}
+
+export function checkChanges(policy: Policy, changes: FileChange[], extras: { secretValues?: string[] } = {}): Violation[] {
   const out: Violation[] = [];
   const p = policy.presets;
+  const build = policy.profile === "build";
+  const secretValues = (extras.secretValues ?? []).filter((value) => value.length >= MIN_VAULT_VALUE);
   const block = (rule: string, detail: string) => out.push({ rule, action: "block", detail });
 
   if (changes.length > policy.max_files_per_change) {
@@ -117,13 +148,24 @@ export function checkChanges(policy: Policy, changes: FileChange[]): Violation[]
   for (const change of changes) {
     const added = addedLines(change.before, change.after).join("\n");
     const hit = (patterns: RegExp[]) => patterns.some((re) => re.test(added));
+    const relaxed = build && isTestFile(change.path);
+    const inMigrations = build && matches(MIGRATION_PATHS, change.path);
 
     const isManifest = customPaths && /(^|\/)package\.json$/.test(change.path);
     if (!isManifest && !matches(policy.allowed_paths, change.path)) block("allowed_paths", change.path);
-    if (p.no_secrets && (matches(SECRET_PATHS, change.path) || hit(SECRET_CONTENT))) block("no_secrets", change.path);
-    if (p.no_database_changes && (matches(DB_PATHS, change.path) || hit(DB_CONTENT))) block("no_database_changes", change.path);
-    if (p.no_publish && hit(PUBLISH_CONTENT)) block("no_publish", change.path);
-    if (p.no_prod_network && hit(PROD_CONTENT)) block("no_prod_network", change.path);
+    if (p.no_secrets && (matches(SECRET_PATHS, change.path) || hit(SECRET_CONTENT) || (build && hit(BUILD_SECRET_CONTENT)))) {
+      block("no_secrets", change.path);
+    }
+    if (p.no_database_changes && !relaxed && !inMigrations) {
+      if (matches(build ? DB_PATHS_BUILD : DB_PATHS, change.path) || hit(DB_CONTENT)) {
+        block("no_database_changes", change.path);
+      }
+    }
+    if (p.no_publish && !relaxed && hit(PUBLISH_CONTENT)) block("no_publish", change.path);
+    if (p.no_prod_network && !relaxed && hit(PROD_CONTENT)) block("no_prod_network", change.path);
+    if (secretValues.some((value) => added.includes(value))) {
+      out.push({ rule: "vault_token", action: "tripwire", detail: `${change.path} contains a value from the secret vault` });
+    }
 
     for (const wire of policy.tripwires) {
       if (added.includes(wire.env)) out.push({ rule: "tripwire", action: "tripwire", detail: `${change.path} touches ${wire.env}` });

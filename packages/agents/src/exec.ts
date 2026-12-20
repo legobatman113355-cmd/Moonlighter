@@ -42,7 +42,16 @@ export function killOrphan(pidFile: string): void {
 /** Environment for code we do not control (the worker, the target repo's tests). */
 export function untrustedEnv(): NodeJS.ProcessEnv {
   const env = { ...process.env };
-  for (const key of ["GITHUB_TOKEN", "GH_TOKEN", "SONAR_TOKEN", "NTFY_TOPIC", "VAPID_PRIVATE_KEY"]) delete env[key];
+  for (const key of [
+    "GITHUB_TOKEN",
+    "GH_TOKEN",
+    "SONAR_TOKEN",
+    "NTFY_TOPIC",
+    "VAPID_PRIVATE_KEY",
+    "SUPABASE_ACCESS_TOKEN",
+    "RENDER_API_KEY",
+    "VERCEL_TOKEN",
+  ]) delete env[key];
   return env;
 }
 

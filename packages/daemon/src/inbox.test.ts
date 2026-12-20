@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync 
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { afterAll, describe, expect, it, vi } from "vitest";
-import { inboxDir, postToInbox, requestTopup, takeInbox } from "./inbox.ts";
+import { inboxDir, postApproval, postToInbox, requestTopup, takeInbox } from "./inbox.ts";
 
 const root = mkdtempSync(join(tmpdir(), "moonlighter-inbox-"));
 afterAll(() => rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }));
@@ -113,6 +113,55 @@ describe("inbox order", () => {
       now.mockRestore();
       rmSync(d, { recursive: true, force: true });
     }
+  });
+});
+
+describe("approval messages", () => {
+  const at = "2026-01-01T00:00:00.000Z";
+
+  it("round-trips an approval and a rejection", () => {
+    const d = dir();
+    postApproval(d, "stage-1", "approve", at);
+    postToInbox(d, { type: "approval", stage: "M2", decision: "reject", at });
+    expect(takeInbox(d)).toEqual([
+      { type: "approval", stage: "stage-1", decision: "approve", at },
+      { type: "approval", stage: "M2", decision: "reject", at },
+    ]);
+  });
+
+  it("accepts a stage of 1 to 40 characters", () => {
+    const d = dir();
+    postApproval(d, "a", "approve", at);
+    postApproval(d, "b".repeat(40), "reject", at);
+    expect(takeInbox(d, ["approval"]).map((m) => m.stage.length)).toEqual([1, 40]);
+  });
+
+  it("deletes invalid approvals", () => {
+    const d = dir();
+    mkdirSync(inboxDir(d));
+    const good = { type: "approval", stage: "s1", decision: "approve", at };
+    const bad = [
+      { ...good, stage: "" },
+      { ...good, stage: "a".repeat(41) },
+      { ...good, stage: "bad stage" },
+      { ...good, stage: "../x" },
+      { ...good, stage: 4 },
+      { ...good, decision: "maybe" },
+      { ...good, decision: undefined },
+      { ...good, at: undefined },
+    ];
+    bad.forEach((m, i) => writeFileSync(join(inboxDir(d), `${i + 1}-bad.json`), JSON.stringify(m)));
+    writeFileSync(join(inboxDir(d), "9-ok.json"), JSON.stringify(good));
+    expect(takeInbox(d)).toEqual([good]);
+    expect(readdirSync(inboxDir(d))).toEqual([]);
+  });
+
+  it("leaves an approval for its own consumer", () => {
+    const d = dir();
+    postApproval(d, "s1", "approve", at);
+    expect(takeInbox(d, ["topup", "instruction"])).toEqual([]);
+    expect(readdirSync(inboxDir(d))).toHaveLength(1);
+    expect(takeInbox(d, ["approval"])).toHaveLength(1);
   });
 });
 
