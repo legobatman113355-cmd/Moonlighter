@@ -110,6 +110,58 @@ describe("lintPlan", () => {
   });
 });
 
+describe("lintPlan run-valid", () => {
+  function withRun(run: BuildPlan["run"]): BuildPlan {
+    const plan = sample();
+    if (run) plan.run = run;
+    return plan;
+  }
+
+  const good = { name: "backend", command: "node server.js", cwd: "backend" };
+
+  it("accepts a plan without a run block", () => {
+    expect(rules(lintPlan(withRun(undefined)))).toEqual([]);
+  });
+
+  it("accepts a valid run block", () => {
+    const plan = withRun({
+      services: [good, { ...good, name: "frontend", cwd: "frontend/app" }],
+      e2e: { command: "npm run e2e", cwd: "." },
+    });
+    expect(lintPlan(plan)).toEqual([]);
+  });
+
+  it("flags duplicate service names", () => {
+    const issues = lintPlan(withRun({ services: [good, { ...good }] }));
+    expect(rules(issues)).toEqual(["run-valid"]);
+    expect(issues[0]?.message).toContain("more than once");
+  });
+
+  it("flags an empty or odd service name", () => {
+    expect(rules(lintPlan(withRun({ services: [{ ...good, name: "" }] })))).toEqual(["run-valid"]);
+    expect(rules(lintPlan(withRun({ services: [{ ...good, name: "a b" }] })))).toEqual(["run-valid"]);
+  });
+
+  it("flags an empty command, for a service and for e2e", () => {
+    expect(rules(lintPlan(withRun({ services: [{ ...good, command: "  " }] })))).toEqual(["run-valid"]);
+    const e2e = { services: [good], e2e: { command: "", cwd: "." } };
+    expect(rules(lintPlan(withRun(e2e)))).toEqual(["run-valid"]);
+  });
+
+  it.each(["/etc", "C:\\work", "C:/work", "\\share", "..", "a/../b", "a\\..\\b", ""])(
+    "flags the unsafe cwd %j",
+    (cwd) => {
+      expect(rules(lintPlan(withRun({ services: [{ ...good, cwd }] })))).toEqual(["run-valid"]);
+      const e2e = { services: [good], e2e: { command: "x", cwd } };
+      expect(rules(lintPlan(withRun(e2e)))).toEqual(["run-valid"]);
+    },
+  );
+
+  it("accepts a dotted folder name that is not a parent segment", () => {
+    expect(lintPlan(withRun({ services: [{ ...good, cwd: "..hidden/x" }] }))).toEqual([]);
+  });
+});
+
 describe("preview", () => {
   it("lists ordered milestones and the estimate", () => {
     const expected = [

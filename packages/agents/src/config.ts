@@ -41,6 +41,52 @@ export interface Config {
   api: { enabled: boolean; host: string; port: number };
   /** The cloud relay (a Supabase database the web app and this laptop both reach). Off by default. */
   cloud: { enabled: boolean; syncSeconds: number };
+  /** Settings for `moonlighter build start`. */
+  build: BuildConfig;
+}
+
+export interface BuildConfig {
+  /** How many times the local integration or the smoke tests may ask for a repair. 1 to 5. */
+  repairRounds: number;
+  /** Deploy stages that wait for an approval message before they run. */
+  approveBefore: string[];
+  /** What happens to a gated stage when nobody answers in time. */
+  approvalDefault: "proceed" | "stop";
+  approvalWaitMinutes: number;
+  /** The deploy stops starting new stages after this many failed stages in a row. */
+  maxConsecutiveFailures: number;
+}
+
+function readBuild(path: string, value: unknown): BuildConfig {
+  const raw = (value ?? {}) as Record<string, unknown>;
+  if (typeof raw !== "object" || Array.isArray(raw)) throw new Error(`${path}: "build" must be a mapping`);
+  const repairRounds = raw.repair_rounds ?? 3;
+  if (typeof repairRounds !== "number" || !Number.isInteger(repairRounds) || repairRounds < 1 || repairRounds > 5) {
+    throw new Error(`${path}: "build.repair_rounds" must be a whole number from 1 to 5`);
+  }
+  const approveBefore = raw.approve_before ?? [];
+  if (!Array.isArray(approveBefore) || approveBefore.some((stage) => typeof stage !== "string" || stage.trim() === "")) {
+    throw new Error(`${path}: "build.approve_before" must be a list of stage names`);
+  }
+  const approvalDefault = raw.approval_default ?? "stop";
+  if (approvalDefault !== "proceed" && approvalDefault !== "stop") {
+    throw new Error(`${path}: "build.approval_default" must be "proceed" or "stop"`);
+  }
+  const waitMinutes = raw.approval_wait_minutes ?? 30;
+  if (typeof waitMinutes !== "number" || !Number.isFinite(waitMinutes) || waitMinutes < 0) {
+    throw new Error(`${path}: "build.approval_wait_minutes" must be a number, zero or more`);
+  }
+  const failures = raw.max_consecutive_failures ?? 3;
+  if (typeof failures !== "number" || !Number.isInteger(failures) || failures < 1) {
+    throw new Error(`${path}: "build.max_consecutive_failures" must be a whole number, 1 or more`);
+  }
+  return {
+    repairRounds,
+    approveBefore: (approveBefore as string[]).map((stage) => stage.trim()),
+    approvalDefault,
+    approvalWaitMinutes: waitMinutes,
+    maxConsecutiveFailures: failures,
+  };
 }
 
 function expandHome(value: string): string {
@@ -111,5 +157,6 @@ export function loadConfig(file: string): Config {
     },
     api: { enabled: api.enabled === true, host: api.host ?? "127.0.0.1", port: apiPort },
     cloud: { enabled: cloud.enabled === true, syncSeconds },
+    build: readBuild(path, raw.build),
   };
 }

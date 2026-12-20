@@ -11,6 +11,26 @@ export interface Milestone {
   body: string;
 }
 
+/** One local process the integration step starts. `cwd` is relative to the project. */
+export interface RunService {
+  name: string;
+  command: string;
+  cwd: string;
+  port?: number;
+  healthPath?: string;
+  env?: Record<string, string>;
+}
+
+export interface RunE2e {
+  command: string;
+  cwd: string;
+}
+
+export interface RunSpec {
+  services: RunService[];
+  e2e?: RunE2e;
+}
+
 export interface BuildPlan {
   name: string;
   stack: Record<string, string>;
@@ -19,6 +39,7 @@ export interface BuildPlan {
   schema: string;
   milestones: Milestone[];
   smokeTests: string[];
+  run?: RunSpec;
 }
 
 export type OrderRule = "dependency-cycle" | "dependency-missing";
@@ -91,7 +112,40 @@ function toEnvRecord(value: unknown): Record<string, string[]> {
   return result;
 }
 
-function parseFrontMatter(yamlText: string): Pick<BuildPlan, "name" | "stack" | "deploy" | "env"> {
+function optionalText(value: unknown): string | undefined {
+  return value === undefined || value === null ? undefined : String(value);
+}
+
+function parseService(value: unknown, index: number): RunService {
+  if (!isRecord(value)) throw new Error(`Front matter field 'run.services' entry ${index + 1} must be a mapping`);
+  const service: RunService = {
+    name: optionalText(value.name) ?? "",
+    command: optionalText(value.command) ?? "",
+    cwd: optionalText(value.cwd) ?? ".",
+  };
+  if (typeof value.port === "number") service.port = value.port;
+  const healthPath = optionalText(value.healthPath);
+  if (healthPath !== undefined) service.healthPath = healthPath;
+  if (isRecord(value.env)) service.env = toStringRecord(value.env, "run.services.env");
+  return service;
+}
+
+function parseRun(value: unknown): RunSpec | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (!isRecord(value)) throw new Error("Front matter field 'run' must be a mapping");
+  const services = value.services ?? [];
+  if (!Array.isArray(services)) throw new Error("Front matter field 'run.services' must be a list");
+  const run: RunSpec = { services: services.map(parseService) };
+  if (value.e2e !== undefined && value.e2e !== null) {
+    if (!isRecord(value.e2e)) throw new Error("Front matter field 'run.e2e' must be a mapping");
+    run.e2e = { command: optionalText(value.e2e.command) ?? "", cwd: optionalText(value.e2e.cwd) ?? "." };
+  }
+  return run;
+}
+
+type FrontMatter = Pick<BuildPlan, "name" | "stack" | "deploy" | "env"> & { run: RunSpec | undefined };
+
+function parseFrontMatter(yamlText: string): FrontMatter {
   let data: unknown;
   try {
     data = parse(yamlText);
@@ -108,6 +162,7 @@ function parseFrontMatter(yamlText: string): Pick<BuildPlan, "name" | "stack" | 
     stack: toStringRecord(data.stack, "stack"),
     deploy: toStringRecord(data.deploy, "deploy"),
     env: toEnvRecord(data.env),
+    run: parseRun(data.run),
   };
 }
 
@@ -222,10 +277,11 @@ function findSection(sections: Section[], title: string): NumberedLine[] {
 export function parsePlan(text: string): BuildPlan {
   const lines = text.split(/\r?\n/);
   const { yamlText, bodyStart } = splitFrontMatter(lines);
-  const front = parseFrontMatter(yamlText);
+  const { run, ...front } = parseFrontMatter(yamlText);
   const sections = splitSections(lines, bodyStart);
   return {
     ...front,
+    ...(run === undefined ? {} : { run }),
     schema: findSection(sections, "schema")
       .map((line) => line.text)
       .join("\n")

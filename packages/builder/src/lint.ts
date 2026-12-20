@@ -1,3 +1,4 @@
+import { isAbsolute } from "node:path";
 import { orderMilestones, PlanOrderError } from "./plan.ts";
 import type { BuildPlan, Milestone } from "./plan.ts";
 
@@ -119,6 +120,44 @@ function checkSmokeTests(plan: BuildPlan): LintIssue[] {
     : [error("smoke-test-present", "The plan has no smoke tests")];
 }
 
+const SERVICE_NAME = /^[A-Za-z0-9_-]+$/;
+
+/** True for a path that stays inside the project: relative, with no `..` segment. */
+export function isSafeRelativePath(path: string): boolean {
+  if (path.trim() === "" || isAbsolute(path) || path.startsWith("/") || path.startsWith("\\")) return false;
+  if (path.length > 1 && path[1] === ":") return false;
+  return !path.split(/[\\/]/).includes("..");
+}
+
+function checkRunEntry(label: string, command: string, cwd: string): LintIssue[] {
+  const issues: LintIssue[] = [];
+  if (command.trim() === "") issues.push(error("run-valid", `run: ${label} has an empty command`));
+  if (!isSafeRelativePath(cwd)) {
+    issues.push(error("run-valid", `run: ${label} has cwd "${cwd}", which must be a relative path inside the project without ".."`));
+  }
+  return issues;
+}
+
+function checkRun(plan: BuildPlan): LintIssue[] {
+  if (plan.run === undefined) return [];
+  const issues: LintIssue[] = [];
+  const seen = new Set<string>();
+  for (const service of plan.run.services) {
+    const label = `service "${service.name}"`;
+    if (service.name.trim() === "") {
+      issues.push(error("run-valid", "run: a service has no name"));
+    } else if (!SERVICE_NAME.test(service.name)) {
+      issues.push(error("run-valid", `run: ${label} may only use letters, digits, "-" and "_"`));
+    } else if (seen.has(service.name)) {
+      issues.push(error("run-valid", `run: service name "${service.name}" is used more than once`));
+    }
+    seen.add(service.name);
+    issues.push(...checkRunEntry(label, service.command, service.cwd));
+  }
+  if (plan.run.e2e) issues.push(...checkRunEntry("e2e", plan.run.e2e.command, plan.run.e2e.cwd));
+  return issues;
+}
+
 function checkUniqueIds(plan: BuildPlan): LintIssue[] {
   const seen = new Set<string>();
   const reported = new Set<string>();
@@ -167,6 +206,7 @@ export function lintPlan(plan: BuildPlan, options: LintOptions = {}): LintIssue[
     ...checkStack(plan),
     ...checkSmokeTests(plan),
     ...checkUniqueIds(plan),
+    ...checkRun(plan),
     ...checkSize(plan, options.budgetTokens),
     ...(options.rawText === undefined ? [] : checkSecrets(options.rawText)),
   ];

@@ -1,5 +1,10 @@
-import { describe, expect, it } from "vitest";
-import { buildCommand } from "./build-command.ts";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterAll, describe, expect, it, vi } from "vitest";
+import type { Config } from "@moonlighter/agents";
+import type { runNight } from "@moonlighter/daemon";
+import { buildCommand, buildProfileProblem, buildStart } from "./build-command.ts";
 
 function plan(acceptance: string): string {
   return [
@@ -81,6 +86,56 @@ describe("buildCommand preview", () => {
 
   it("exits 1 on a parse error", () => {
     expect(buildCommand("preview", "nope").code).toBe(1);
+  });
+});
+
+describe("buildStart", () => {
+  const root = mkdtempSync(join(tmpdir(), "moonlighter-build-cli-"));
+  afterAll(() => rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }));
+
+  function guardrails(name: string, text: string): string {
+    const file = join(root, name);
+    writeFileSync(file, text);
+    return file;
+  }
+
+  function configFor(guardrailsFile: string): Config {
+    return { guardrailsFile, budgetTokens: 2_000_000 } as unknown as Config;
+  }
+
+  const options = (planFile: string) => ({ planFile, deploy: false });
+
+  it("refuses the default guardrail profile and starts nothing", async () => {
+    const night = vi.fn<typeof runNight>();
+    const file = guardrails("default.yaml", "allowed_paths: ['src/**']\n");
+    const result = await buildStart(configFor(file), options("plan.md"), { runNight: night });
+    expect(result.code).toBe(1);
+    expect(result.lines).toHaveLength(1);
+    expect(result.lines[0]).toContain("profile: build");
+    expect(night).not.toHaveBeenCalled();
+  });
+
+  it("refuses a guardrails file that cannot be read", async () => {
+    const night = vi.fn<typeof runNight>();
+    const result = await buildStart(configFor(join(root, "missing.yaml")), options("plan.md"), { runNight: night });
+    expect(result.code).toBe(1);
+    expect(night).not.toHaveBeenCalled();
+  });
+
+  it("accepts the build profile", () => {
+    const file = guardrails("build.yaml", "profile: build\nallowed_paths: ['src/**']\n");
+    expect(buildProfileProblem(file)).toBeNull();
+  });
+
+  it("runs the build under the build profile and prints its summary", async () => {
+    const night = vi.fn<typeof runNight>();
+    const file = guardrails("build2.yaml", "profile: build\nallowed_paths: ['src/**']\n");
+    const planFile = join(root, "vague.md");
+    writeFileSync(planFile, plan("it works well"));
+    const result = await buildStart(configFor(file), options(planFile), { runNight: night });
+    expect(result.code).toBe(1);
+    expect(result.lines.join("\n")).toContain("acceptance-checkable");
+    expect(night).not.toHaveBeenCalled();
   });
 });
 

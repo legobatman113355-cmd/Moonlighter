@@ -1,7 +1,7 @@
 import type { Task } from "@moonlighter/agents";
 import { orderMilestones, type BuildPlan, type Milestone } from "./plan.ts";
 
-const BUILD_RULES = `Rules:
+export const BUILD_RULES = `Rules:
 - Build only what this milestone asks for, on top of the work already in the project.
 - New files and folders are allowed under the project root. Do not touch anything outside the project.
 - Do not touch .env files, secrets, CI config or lockfiles you were not asked to change.
@@ -12,7 +12,8 @@ const MILESTONE_TOKENS = 250_000;
 const BASE_VALUE = 100;
 const DEPTH_PENALTY = 5;
 
-function taskId(milestone: Milestone): string {
+/** The id of the task that builds this milestone. */
+export function milestoneTaskId(milestone: Pick<Milestone, "id">): string {
   return `m-${milestone.id.toLowerCase()}`;
 }
 
@@ -58,7 +59,7 @@ export function milestoneTasks(plan: BuildPlan): Task[] {
       .map(backtickedCommand)
       .filter((command): command is string => command !== undefined);
     const task: Task = {
-      id: taskId(milestone),
+      id: milestoneTaskId(milestone),
       kind: "build-milestone",
       title: milestone.title,
       risk: "medium",
@@ -69,7 +70,7 @@ export function milestoneTasks(plan: BuildPlan): Task[] {
       dependsOn: milestone.dependsOn.map((dependency) => `m-${dependency.toLowerCase()}`),
       checks,
     };
-    if (previous) task.stackOn = taskId(previous);
+    if (previous) task.stackOn = milestoneTaskId(previous);
     tasks.push(task);
   });
   return tasks;

@@ -41,6 +41,7 @@ describe("loadConfig", () => {
       sonar: { url: "https://sonarcloud.io", projectKey: null, gateTimeoutMinutes: 15 },
       api: { enabled: false, host: "127.0.0.1", port: 8787 },
       cloud: { enabled: false, syncSeconds: 4 },
+      build: { repairRounds: 3, approveBefore: [], approvalDefault: "stop", approvalWaitMinutes: 30, maxConsecutiveFailures: 3 },
     });
   });
 
@@ -113,5 +114,52 @@ describe("loadConfig", () => {
     expect(() => load({ test_command: "t" })).toThrow('"repo" is required');
     expect(() => load({ repo: "r", test_command: "" })).toThrow('"test_command" is required');
     expect(() => load("")).toThrow("is required");
+  });
+});
+
+describe("loadConfig build section", () => {
+  const base = { repo: "r", test_command: "t" };
+
+  it("reads every build setting", () => {
+    const config = load({
+      ...base,
+      build: {
+        repair_rounds: 5, approve_before: ["render", " vercel "], approval_default: "proceed",
+        approval_wait_minutes: 0, max_consecutive_failures: 1,
+      },
+    });
+    expect(config.build).toEqual({
+      repairRounds: 5, approveBefore: ["render", "vercel"], approvalDefault: "proceed",
+      approvalWaitMinutes: 0, maxConsecutiveFailures: 1,
+    });
+  });
+
+  it("keeps the defaults for an empty build section", () => {
+    expect(load({ ...base, build: {} }).build.repairRounds).toBe(3);
+    expect(load({ ...base, build: null }).build.approvalDefault).toBe("stop");
+  });
+
+  it.each([0, 6, 1.5, "3", -1])("rejects build.repair_rounds %s", (value) => {
+    expect(() => load({ ...base, build: { repair_rounds: value } })).toThrow('"build.repair_rounds" must be a whole number from 1 to 5');
+  });
+
+  it.each(["render", [""], [3]])("rejects build.approve_before %j", (value) => {
+    expect(() => load({ ...base, build: { approve_before: value } })).toThrow('"build.approve_before" must be a list of stage names');
+  });
+
+  it.each(["maybe", true, 1])("rejects build.approval_default %j", (value) => {
+    expect(() => load({ ...base, build: { approval_default: value } })).toThrow('"build.approval_default" must be "proceed" or "stop"');
+  });
+
+  it.each([-1, "soon"])("rejects build.approval_wait_minutes %j", (value) => {
+    expect(() => load({ ...base, build: { approval_wait_minutes: value } })).toThrow('"build.approval_wait_minutes" must be a number');
+  });
+
+  it.each([0, 2.5, "3"])("rejects build.max_consecutive_failures %j", (value) => {
+    expect(() => load({ ...base, build: { max_consecutive_failures: value } })).toThrow('"build.max_consecutive_failures" must be a whole number');
+  });
+
+  it.each([5, [1]])("rejects a build section that is not a mapping %j", (value) => {
+    expect(() => load({ ...base, build: value })).toThrow('"build" must be a mapping');
   });
 });
