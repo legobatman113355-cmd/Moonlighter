@@ -6,6 +6,7 @@ import { redact } from "@moonlighter/deploy";
 import { buildStageContext, checkVault, declaredEnv } from "./deploy-context.ts";
 import { runIntegration, type IntegrationResult, type IntegrationSpec } from "./integrate.ts";
 import { lintPlan, type LintIssue } from "./lint.ts";
+import { changeLines, liveReplanner, readReplans, rebuildState } from "./live-replan.ts";
 import { milestoneTaskId, milestoneTasks } from "./milestones.ts";
 import { orderMilestones, parsePlan, type BuildPlan, type Milestone } from "./plan.ts";
 import { renderBuildReport, type BuildReportInput, type GuardrailHit, type MilestoneReport, type ReportEvent } from "./report.ts";
@@ -28,6 +29,8 @@ export interface BuildOptions {
   pullThePlugMinutes?: number;
   /** How often to look for an approval message while a deploy stage waits. Default 5 seconds. */
   approvalPollMs?: number;
+  /** How often to look for a resume while a plan change has paused the night. Default 5 seconds. */
+  pausePollMs?: number;
 }
 
 export interface BuildOutcome {
@@ -40,7 +43,7 @@ export interface BuildOutcome {
 const FALLBACK_NAME = "Moonlighter";
 const FALLBACK_EMAIL = "moonlighter@localhost";
 const DEFAULT_APPROVAL_POLL_MS = 5000;
-const HIDDEN_EVENTS = ["step.start", "night.start", "goals", "instruction"];
+const HIDDEN_EVENTS = ["step.start", "night.start", "goals", "instruction", "replan", "replan-state", "requeue"];
 const SHORT_SHA = 10;
 
 export function defaultDeps(config: Config): BuildDeps {
@@ -114,6 +117,10 @@ interface NightRecord {
   tokens: { used: number; budget: number };
   /** The commit of the last milestone, when every milestone is done. */
   lastSha: string | null;
+  /** What the phone changed during the night, one line each, for the report. */
+  changes: string[];
+  /** The repair rounds after any change from the phone. */
+  repairRounds: number;
 }
 
 function milestoneReport(milestone: Milestone, outcome: Outcome | undefined, tokens: number, retries: number): MilestoneReport {
@@ -134,6 +141,7 @@ function milestoneReport(milestone: Milestone, outcome: Outcome | undefined, tok
 
 /** The night record in the ledger is the source of truth for what each milestone did. */
 function readNight(config: Config, plan: BuildPlan): NightRecord | null {
+  const repairRounds = config.build.repairRounds;
   const ledger = new Ledger(ledgerPath(config));
   try {
     const night = ledger.latestNight();
@@ -152,6 +160,9 @@ function readNight(config: Config, plan: BuildPlan): NightRecord | null {
         for (const violation of outcome.violations) guardrails.push({ rule: violation.rule, file: firstLine(violation.detail) });
       }
     }
+    const replans = readReplans(ledger, night.id);
+    const state = rebuildState(plan, repairRounds, replans);
+    const proposed = state.proposed.map((text) => `Proposed milestone, not built (no acceptance checks yet): ${text}`);
     const events = ledgerEvents
       .filter((event) => !HIDDEN_EVENTS.includes(event.kind) && !event.kind.startsWith("deploy-"))
       .map((event): ReportEvent => ({ at: event.at, kind: event.kind, message: event.detail }));
@@ -163,6 +174,8 @@ function readNight(config: Config, plan: BuildPlan): NightRecord | null {
       guardrails,
       tokens: { used: ledger.spent(night.id).tokens, budget: ledger.budget(night.id) },
       lastSha,
+      changes: [...changeLines(replans), ...proposed],
+      repairRounds: state.repairRounds,
     };
   } finally {
     ledger.close();
@@ -234,11 +247,11 @@ function integrationText(result: IntegrationResult): string {
   return `failed after ${result.rounds} repair round(s), last failure at ${last.stage}${service}: ${firstLine(last.output)}`;
 }
 
-function integrationSpec(config: Config, plan: BuildPlan, nightId: string, dir: string): IntegrationSpec {
+function integrationSpec(config: Config, plan: BuildPlan, nightId: string, dir: string, repairRounds: number): IntegrationSpec {
   const spec: IntegrationSpec = {
     services: (plan.run?.services ?? []).map((service) => ({ ...service, cwd: join(dir, service.cwd) })),
     pidDir: join(config.stateDir, "pids", nightId),
-    repairRounds: config.build.repairRounds,
+    repairRounds,
   };
   if (plan.run?.e2e) spec.e2e = { command: plan.run.e2e.command, cwd: join(dir, plan.run.e2e.cwd) };
   return spec;
@@ -315,7 +328,7 @@ class Build {
       deploy,
       events: this.events,
       guardrails: record.guardrails,
-      changes: [],
+      changes: record.changes,
       tokens: record.tokens,
       secrets: this.secrets,
       ...extra,
@@ -365,7 +378,7 @@ class Build {
     try {
       const dir = await this.workspace.get();
       let round = 0;
-      const spec = integrationSpec(this.config, this.plan, this.record.nightId, dir);
+      const spec = integrationSpec(this.config, this.plan, this.record.nightId, dir, this.record.repairRounds);
       const result = await this.deps.integrate(spec, (failure) => {
         round += 1;
         const service = failure.service === undefined ? {} : { service: failure.service };
@@ -403,7 +416,7 @@ class Build {
     const ledger = new Ledger(ledgerPath(config));
     try {
       const ctx = buildStageContext({
-        config,
+        config: { ...config, build: { ...config.build, repairRounds: record.repairRounds } },
         plan,
         nightId: record.nightId,
         branch: this.branch,
@@ -435,7 +448,7 @@ class Build {
 
 /**
  * Builds a project from a plan: the night's milestones, then the local integration, then the deploy.
- * Instruction messages in the inbox are not applied between milestones here; only approval messages are read.
+ * Instruction messages (skip, retry, pause, resume, add milestone, raise repair rounds) are applied between milestones.
  */
 export async function runBuild(config: Config, options: BuildOptions, partial: Partial<BuildDeps> = {}): Promise<BuildOutcome> {
   const deps: BuildDeps = { ...defaultDeps(config), ...partial };
@@ -462,8 +475,12 @@ export async function runBuild(config: Config, options: BuildOptions, partial: P
     return stop(1, problem);
   }
 
-  const nightOptions: NightOptions = { plan: async () => milestoneTasks(plan) };
+  const nightOptions: NightOptions = {
+    plan: async () => milestoneTasks(plan),
+    replan: liveReplanner(plan, config.build.repairRounds, deps.now),
+  };
   if (options.pullThePlugMinutes !== undefined) nightOptions.pullThePlugWithinMinutes = options.pullThePlugMinutes;
+  if (options.pausePollMs !== undefined) nightOptions.pausePollMs = options.pausePollMs;
   const status = await deps.runNight(config, nightOptions);
   const record = readNight(config, plan);
   if (record === null) return stop(1, "The night left no record in the ledger.");

@@ -7,13 +7,15 @@ import { daemonRunning } from "./stop.ts";
 export type InboxMessage =
   | { type: "topup"; tokens: number; at: string }
   | { type: "task"; text: string; at: string }
-  | { type: "instruction"; kind: "instruction" | "goal"; text: string; at: string }
+  | { type: "instruction"; kind: "instruction" | "goal"; text: string; at: string; device?: string }
   | { type: "approval"; stage: string; decision: "approve" | "reject"; at: string };
 
 const STAGE_PATTERN = /^[A-Za-z0-9-]{1,40}$/;
 
 /** Longest instruction text, in characters. */
 export const MAX_INSTRUCTION_CHARS = 2000;
+
+const MAX_DEVICE_CHARS = 60;
 
 export function inboxDir(stateDir: string): string {
   return join(stateDir, "inbox");
@@ -54,7 +56,8 @@ function parseMessage(text: string): InboxMessage | null {
     value.text.length <= MAX_INSTRUCTION_CHARS &&
     typeof value.at === "string"
   ) {
-    return { type: "instruction", kind: value.kind, text: value.text, at: value.at };
+    const device = typeof value.device === "string" && value.device.length >= 1 && value.device.length <= MAX_DEVICE_CHARS ? { device: value.device } : {};
+    return { type: "instruction", kind: value.kind, text: value.text, at: value.at, ...device };
   }
   if (
     value?.type === "approval" &&
@@ -83,6 +86,14 @@ export function takeInbox<T extends InboxMessage["type"] = InboxMessage["type"]>
   stateDir: string,
   types?: T[],
 ): Extract<InboxMessage, { type: T }>[] {
+  return takeInboxEntries(stateDir, types).map((entry) => entry.message);
+}
+
+/** Like `takeInbox`, but each message comes with its file name, which is its id and never changes. */
+export function takeInboxEntries<T extends InboxMessage["type"] = InboxMessage["type"]>(
+  stateDir: string,
+  types?: T[],
+): { id: string; message: Extract<InboxMessage, { type: T }> }[] {
   const dir = inboxDir(stateDir);
   let names: string[];
   try {
@@ -91,13 +102,13 @@ export function takeInbox<T extends InboxMessage["type"] = InboxMessage["type"]>
     return [];
   }
   names.sort((a, b) => stamp(a) - stamp(b) || a.localeCompare(b));
-  const messages: InboxMessage[] = [];
+  const messages: { id: string; message: InboxMessage }[] = [];
   for (const name of names) {
     const file = join(dir, name);
     try {
       const message = parseMessage(readFileSync(file, "utf8"));
       if (message && types && !(types as string[]).includes(message.type)) continue;
-      if (message) messages.push(message);
+      if (message) messages.push({ id: name, message });
     } catch {
       // Unreadable or not JSON: dropped below.
     }
@@ -107,7 +118,7 @@ export function takeInbox<T extends InboxMessage["type"] = InboxMessage["type"]>
       // A file that cannot be deleted is retried on the next call.
     }
   }
-  return messages as Extract<InboxMessage, { type: T }>[];
+  return messages as { id: string; message: Extract<InboxMessage, { type: T }> }[];
 }
 
 export interface TopupResult {

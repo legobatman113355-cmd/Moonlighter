@@ -4,6 +4,7 @@ export * from "./lint.ts";
 export * from "./milestones.ts";
 export * from "./integrate.ts";
 export * from "./replan.ts";
+export * from "./live-replan.ts";
 export * from "./stages.ts";
 export * from "./report.ts";
 export * from "./ledger-stores.ts";

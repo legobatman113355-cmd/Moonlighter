@@ -25,7 +25,7 @@ import {
   type Task,
 } from "@moonlighter/agents";
 import { loadPolicy } from "@moonlighter/policy";
-import { takeInbox } from "./inbox.ts";
+import { takeInbox, takeInboxEntries, type InboxMessage } from "./inbox.ts";
 import { Ledger, type Night } from "./ledger.ts";
 import { acquireLock } from "./lock.ts";
 import { fileLog } from "./log.ts";
@@ -52,6 +52,72 @@ export interface NightOptions {
   topupWaitMs?: number;
   /** How often to look for a top-up reply while waiting. Default 5 seconds. */
   topupPollMs?: number;
+  /**
+   * Called between tasks, never during one, with the instruction messages taken since the last call (often none).
+   * Returns what the loop must do now. It must be safe to call again after a restart.
+   */
+  replan?: (input: ReplanInput) => ReplanControl;
+  /** How often to look for a resume while the night is paused. Default 5 seconds. */
+  pausePollMs?: number;
+}
+
+/** An instruction message with the id of its inbox file. */
+export interface InstructionEntry {
+  id: string;
+  message: Extract<InboxMessage, { type: "instruction" }>;
+}
+
+export interface ReplanInput {
+  ledger: Ledger;
+  night: Night;
+  entries: InstructionEntry[];
+}
+
+/** The state the night loop must enforce. All three are recomputed from the ledger, so a restart gets the same answer. */
+export interface ReplanControl {
+  /** Tasks that must not run. A task that has already started is left alone. */
+  skip: string[];
+  /** Tasks that did not finish and must run again. `token` is unique per request, so one request acts once. */
+  requeue: { task: string; token: string }[];
+  /** No new task starts while this is true. */
+  paused: boolean;
+}
+
+/** Applies a replan's decisions to the ledger. Never touches a task that finished with `done`. */
+async function enforce(control: ReplanControl, config: Config, ledger: Ledger, night: Night, log: (who: string, message: string) => void): Promise<void> {
+  const id = night.id;
+  const known = new Set(night.tasks.map((t) => t.id));
+  for (const { task, token } of control.requeue) {
+    const key = `${task}:${token}`;
+    if (!known.has(task) || ledger.events(id).some((e) => e.kind === "requeue" && e.detail === key)) continue;
+    const outcome = ledger.step<Outcome>(id, task, "record");
+    if (outcome !== undefined && outcome.status !== "done") {
+      ledger.forgetTask(id, task);
+      rmSync(join(config.stateDir, "checkpoints", id, `${task}.json`), { force: true });
+      log("daemon", `${task}: queued to run again`);
+    }
+    ledger.event(id, "requeue", key);
+  }
+  for (const task of control.skip) {
+    if (!known.has(task) || ledger.step(id, task, "record") !== undefined || ledger.completedSteps(id, task).length > 0) continue;
+    const reason = "skipped: removed by a plan change";
+    log("daemon", `${task}: ${reason}`);
+    ledger.event(id, "skipped", `${task}: ${reason}`);
+    await ledger.once(id, task, "record", async (): Promise<Outcome> => ({ status: "needs_you", reason }));
+  }
+  restack(night, new Set(control.skip));
+}
+
+/** A task stacked on a skipped task builds on whatever that task was stacked on instead. */
+function restack(night: Night, skipped: Set<string>): void {
+  const byId = new Map(night.tasks.map((t) => [t.id, t]));
+  for (const task of night.tasks) {
+    while (task.stackOn !== undefined && skipped.has(task.stackOn)) {
+      const below = byId.get(task.stackOn)?.stackOn;
+      if (below === undefined) delete task.stackOn;
+      else task.stackOn = below;
+    }
+  }
 }
 
 /** `require_awake` is on and awake mode is not confirmed, so the night was not started. */
@@ -279,6 +345,7 @@ export async function runNight(config: Config, options: NightOptions): Promise<N
       log,
     };
     let status: "finished" | "tripwire" = "finished";
+    let wasPaused = false;
     for (;;) {
       // Between tasks only: a stop leaves the night `running` so the next start resumes it.
       if (takeStopRequest(config.stateDir) || (config.awake && (await waitForPower(gate)) === "stop")) {
@@ -286,11 +353,32 @@ export async function runNight(config: Config, options: NightOptions): Promise<N
         ledger.event(id, "stop", "stopped by `moonlighter stop`");
         return "stopped";
       }
-      for (const message of takeInbox(config.stateDir, ["instruction"])) {
+      const entries = takeInboxEntries(config.stateDir, ["instruction"]);
+      for (const { message } of entries) {
         ledger.event(id, "instruction", JSON.stringify({ kind: message.kind, text: message.text }));
         log("daemon", `message from you (${message.kind}): ${message.text}`);
       }
+      let paused = false;
+      if (options.replan) {
+        const control = options.replan({ ledger, night, entries });
+        await enforce(control, config, ledger, night, log);
+        paused = control.paused;
+      }
       const open = night.tasks.filter((t) => ledger.step(id, t.id, "record") === undefined);
+      if (paused && open.length > 0 && !open.some((t) => ledger.completedSteps(id, t.id).length > 0)) {
+        if (!wasPaused) {
+          wasPaused = true;
+          log("daemon", "paused by a plan change; no new task starts until it is resumed");
+          ledger.event(id, "paused", `${open.length} task(s) are waiting`);
+        }
+        await sleep(options.pausePollMs ?? 5000);
+        continue;
+      }
+      if (wasPaused) {
+        wasPaused = false;
+        log("daemon", "resumed; starting the next task");
+        ledger.event(id, "unpaused", "the night continues");
+      }
       // A task that was interrupted mid-way is finished before anything new is started.
       const ids = new Set(night.tasks.map((t) => t.id));
       const waiting = (t: Task): boolean =>
