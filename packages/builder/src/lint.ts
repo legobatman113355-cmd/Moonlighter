@@ -1,6 +1,7 @@
 import { isAbsolute } from "node:path";
 import { orderMilestones, PlanOrderError } from "./plan.ts";
 import type { BuildPlan, Milestone } from "./plan.ts";
+import { estimateMilestoneTokens } from "./milestones.ts";
 
 export interface LintIssue {
   rule: string;
@@ -21,7 +22,6 @@ export const SUPPORTED = {
   deploy: { backend: ["render"], frontend: ["vercel"] },
 };
 
-const TOKENS_PER_MILESTONE = 250000;
 const ENV_PREFIXES = ["SUPABASE_", "VITE_", "JWT_", "RENDER_", "VERCEL_"];
 const BACKTICK_COMMAND = /`[^`]+`/;
 const HTTP_CHECK = /^(GET|POST|PUT|PATCH|DELETE)\s+\S+\s+returns\s+\d{3}/i;
@@ -173,7 +173,7 @@ function checkUniqueIds(plan: BuildPlan): LintIssue[] {
 }
 
 export function estimateTokens(plan: BuildPlan): number {
-  return plan.milestones.length * TOKENS_PER_MILESTONE;
+  return plan.milestones.reduce((sum, milestone) => sum + estimateMilestoneTokens(milestone), 0);
 }
 
 function checkSize(plan: BuildPlan, budgetTokens: number | undefined): LintIssue[] {

@@ -144,7 +144,7 @@ What has and has not been proven:
 - A real run with Tirion: a two-milestone plan (a slug function, then a command line tool that uses it) built as two stacked commits whose tests pass. It used about 184 thousand tokens and nothing was deployed.
 - Everything else, including the deploy stages and the repair loop, is covered by tests that use fakes: no real Supabase, Render or Vercel account has been touched, and the API paths in `packages/deploy` have not been checked against the live services.
 - Replans from the phone are applied by the running night and tested with a fake Tirion, but not yet on a real long build. The Build screen is tested with fake data and has not been looked at on a real phone.
-- The estimate shown by `build lint`, `preview` and the pre-flight is still a flat 250,000 tokens per milestone; the night itself uses the size-based estimate and caps. Whether MCP servers could replace the HTTP adapters is undecided: see [`docs/SPIKE.md`](docs/SPIKE.md).
+- `build lint`, `preview` and the pre-flight use the same size-based estimate as the night. Whether MCP servers could replace the HTTP adapters is undecided: see [`docs/SPIKE.md`](docs/SPIKE.md).
 
 ## Tools used to build this
 

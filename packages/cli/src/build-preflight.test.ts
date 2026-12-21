@@ -92,7 +92,7 @@ describe("unattended build defaults", () => {
     await expect(buildStart(config(false), { planFile, deploy: true }, { runNight: night })).rejects.toBe(stopHere);
     const text = output();
     expect(text).toContain("Plan lint: 0 error(s)");
-    expect(text).toContain("Budget: estimated 250,000 tokens of 2,000,000");
+    expect(text).toContain("Budget: estimated 150,000 tokens of 2,000,000");
     expect(text).toContain("Deploy (--deploy): on");
     expect(text).toContain("present RENDER_API_KEY, VERCEL_TOKEN; missing SUPABASE_ACCESS_TOKEN, SUPABASE_ORG_ID, RENDER_OWNER_ID");
     expect(text).toContain("Publish: off");
