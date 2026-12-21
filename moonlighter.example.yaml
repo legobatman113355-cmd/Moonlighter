@@ -47,6 +47,7 @@ cloud:
 #   approval_default: stop             # proceed | stop, what a gated stage does when nobody answers
 #   approval_wait_minutes: 30
 #   max_consecutive_failures: 3        # the deploy stops starting stages after this many failures in a row
+#   milestone_wall_clock_minutes: 90   # a milestone running longer is parked and retried at the end of the night
 
 guardrails: guardrails.yaml
 # Goals the night works toward (coverage targets, issue limits); their tasks are planned first.

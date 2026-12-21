@@ -91,6 +91,18 @@ function dependantCounts(milestones: MilestoneReport[]): Map<string, number> {
   return totals;
 }
 
+/** What to do about a milestone that needs you. Parked and over-budget milestones have their own advice. */
+function failureAction(milestone: MilestoneReport): string {
+  const reason = milestone.reason ?? "";
+  if (reason.startsWith("parked:")) {
+    return "Check the provider status, then run the milestone again. Milestones that depend on it were not built.";
+  }
+  if (reason.startsWith("over budget:")) {
+    return "Split the milestone into smaller ones or raise the budget, then run it again. Its work was not kept.";
+  }
+  return `Look at ${milestone.branch ?? "the milestone branch"}, fix the failure, then run the milestone again.`;
+}
+
 function milestoneBlockers(milestones: MilestoneReport[]): Blocker[] {
   const dependants = dependantCounts(milestones);
   const blockers: Blocker[] = [];
@@ -105,7 +117,7 @@ function milestoneBlockers(milestones: MilestoneReport[]): Blocker[] {
       title: `${milestone.id} ${milestone.title}`,
       reason: milestone.reason ?? (failed ? fallback : skipReason),
       action: failed
-        ? `Look at ${milestone.branch ?? "the milestone branch"}, fix the failure, then run the milestone again.`
+        ? failureAction(milestone)
         : `Finish ${waiting.length > 0 ? waiting.join(", ") : "the earlier milestone"} first, then run it.`,
       weight: (dependants.get(milestone.id) ?? 0) * 2 + (failed ? 1 : 0),
       order,

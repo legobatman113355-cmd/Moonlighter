@@ -134,6 +134,7 @@ What it does:
 - **Stacked branches.** Each milestone starts from the previous one's commit on one branch, `moonlighter/<night>/build`. A milestone whose dependency did not finish is skipped, not built on a broken base.
 - **Local check.** If the plan has a `run:` block, the services are started on free ports, the end-to-end command runs, and a failure gets at most a few Tirion repair rounds.
 - **Deploys are deterministic.** Supabase, Render and Vercel are driven by plain code that finds a resource by name before creating one, so a restart never creates a second one. Tirion never holds cloud credentials, and a deploy only happens with `--deploy` and a vault file. Production changes stay a manual step unless you opt in.
+- **Time and token limits.** A milestone that runs longer than `build.milestone_wall_clock_minutes` (default 90) is parked: the night moves on to milestones that do not depend on it, its dependants keep waiting (they are not failed), and it is retried once at the end of the night. Still stuck, it ends as "Needs you". Each milestone's token estimate is `clamp(100,000 + 40,000 * A + 40 * C, 150,000, 800,000)`, rounded up to the next 1,000, where A is the number of acceptance lines and C the characters in its title, body and acceptance lines. Its hard cap is twice the estimate; going over ends it as "Needs you" and the night continues.
 - **A build report** lists what was built, what needs you, where a guardrail stopped it, and the manual steps.
 
 What has and has not been proven:

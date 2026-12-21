@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
 import {
   AgentWorkflowRunner,
   OmegaRuntime,
@@ -52,6 +53,29 @@ export interface Context {
   log: Log;
   night: Night;
   task: Task;
+  /** Aborted by the night loop when this task ran past its wall-clock limit: it stops at the next step or wait. */
+  signal?: AbortSignal;
+  /** Filled in when the task stops itself, so `runTask` can tell why. Created by `runTask` when absent. */
+  halt?: Halt;
+}
+
+export interface Halt {
+  /** Set when the task spent more than its `capTokens`. */
+  overBudget?: string;
+}
+
+/** What `runTask` returns: the recorded outcome, or "parked" when the task was stopped for running too long and left unrecorded. */
+export type TaskResult = Outcome | { status: "parked"; reason: string };
+
+/** Throws when this task must stop: it was parked, or it spent more than its cap. */
+function stopIfHalted(ctx: Context, halt: Halt): void {
+  const { ledger, night, task, signal } = ctx;
+  if (signal?.aborted) throw new Error(`${task.id} was parked: it ran past its wall-clock limit`);
+  if (task.capTokens === undefined) return;
+  const spent = ledger.spent(night.id, task.id).tokens;
+  if (spent <= task.capTokens) return;
+  halt.overBudget = `over budget: used ${spent} tokens, more than the cap of ${task.capTokens} (twice the estimate of ${task.estimatedTokens})`;
+  throw new Error(halt.overBudget);
 }
 
 /** A task waits for a used-up quota to reset at most this many times. */
@@ -59,8 +83,17 @@ const MAX_QUOTA_WAITS = 3;
 
 export function steps(ctx: Context): Record<Step, () => Promise<unknown>> {
   const { config, ledger, log, night, task } = ctx;
+  const halt = ctx.halt ?? {};
   const worktree = join(config.stateDir, "work", night.id, task.id);
   const pidFile = `${worktree}.pid`;
+  /** A wait that ends early when the task is parked; the next `stopIfHalted` then ends the task. */
+  const wait = async (ms: number): Promise<void> => {
+    try {
+      await sleep(ms, undefined, { signal: ctx.signal });
+    } catch (error) {
+      if (!ctx.signal?.aborted) throw error;
+    }
+  };
   const get = <T>(step: Step): T => {
     const value = ledger.step<T>(night.id, task.id, step);
     if (value === undefined) throw new Error(`step "${step}" has no recorded result`);
@@ -72,8 +105,10 @@ export function steps(ctx: Context): Record<Step, () => Promise<unknown>> {
     let waits = 0;
     let quotaWaits = 0;
     for (;;) {
+      stopIfHalted(ctx, halt);
       result = await runTirion(config, { worktree, prompt, pidFile, resultFile: `${worktree}.result.json` });
       ledger.addSpend(night.id, task.id, result.tokens, result.tokensEstimated);
+      stopIfHalted(ctx, halt);
       if (!result.transient) break;
       const quotaSeconds = result.quotaWaitSeconds;
       if (quotaSeconds !== undefined && quotaWaits < MAX_QUOTA_WAITS) {
@@ -82,7 +117,7 @@ export function steps(ctx: Context): Record<Step, () => Promise<unknown>> {
         const note = `${task.id}: Tirion's quota is used up; waiting ${Math.round(quotaSeconds / 60)} min for it to reset`;
         log("worker", note);
         ledger.event(night.id, "provider-wait", note);
-        await new Promise((resolve) => setTimeout(resolve, quotaSeconds * 1000));
+        await wait(quotaSeconds * 1000);
         continue;
       }
       if (waits >= config.providerRetries) break;
@@ -91,7 +126,7 @@ export function steps(ctx: Context): Record<Step, () => Promise<unknown>> {
       const note = `${task.id}: Tirion's provider failed (${result.summary.replace(/\s+/g, " ").slice(-160)}); waiting ${seconds}s, try ${waits + 2} of ${config.providerRetries + 1}`;
       log("worker", note);
       ledger.event(night.id, "provider-wait", note);
-      await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+      await wait(seconds * 1000);
       waits++;
     }
     const { tree } = await snapshot(worktree, get<Plan>("plan").base);
@@ -206,7 +241,9 @@ async function removeWorktree(config: Config, dir: string): Promise<void> {
 }
 
 /** Runs one task as an Omega workflow, resuming from its checkpoint if a previous process died. */
-export async function runTask(ctx: Context): Promise<Outcome> {
+export async function runTask(given: Context): Promise<TaskResult> {
+  const halt: Halt = given.halt ?? {};
+  const ctx: Context = { ...given, halt };
   const { config, ledger, log, night, task } = ctx;
   const actions = steps(ctx);
 
@@ -218,6 +255,7 @@ export async function runTask(ctx: Context): Promise<Outcome> {
         description: `Moonlighter step: ${name}`,
         inputSchema: {},
         execute: async () => {
+          stopIfHalted(ctx, halt);
           log(AGENT[name], `${task.id}: step ${index + 1} of ${STEPS.length}, ${name}`);
           return (await ledger.once(night.id, task.id, name, actions[name])) as any;
         },
@@ -264,6 +302,15 @@ export async function runTask(ctx: Context): Promise<Outcome> {
 
   const recorded = ledger.step<Outcome>(night.id, task.id, "record");
   if (recorded) return recorded;
+
+  if (halt.overBudget) {
+    const reason = halt.overBudget;
+    log("daemon", `${task.id}: ${reason}`);
+    ledger.event(night.id, "over-budget", `${task.id}: ${reason}`);
+    await removeWorktree(config, join(config.stateDir, "work", night.id, task.id));
+    return ledger.once(night.id, task.id, "record", async (): Promise<Outcome> => ({ status: "needs_you", reason }));
+  }
+  if (ctx.signal?.aborted) return { status: "parked", reason: "it ran past its wall-clock limit" };
 
   // A step threw (git, gh, a missing binary). Close the task out instead of retrying it all night.
   const reason = `Stopped by an error: ${JSON.stringify((result.output as any)?.error ?? result.status)}`;

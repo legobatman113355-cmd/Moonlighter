@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { freshWorktree, git, run, untrustedEnv, type Config, type Outcome } from "@moonlighter/agents";
+import { freshWorktree, git, milestoneWallClockMinutes, run, untrustedEnv, type Config, type Outcome } from "@moonlighter/agents";
 import { Ledger, ledgerPath, reportDir, runNight, type NightOptions, type NightStatus } from "@moonlighter/daemon";
 import { redact } from "@moonlighter/deploy";
 import { buildStageContext, checkVault, declaredEnv } from "./deploy-context.ts";
@@ -478,6 +478,7 @@ export async function runBuild(config: Config, options: BuildOptions, partial: P
   const nightOptions: NightOptions = {
     plan: async () => milestoneTasks(plan),
     replan: liveReplanner(plan, config.build.repairRounds, deps.now),
+    wallClockMinutes: milestoneWallClockMinutes(config.build),
   };
   if (options.pullThePlugMinutes !== undefined) nightOptions.pullThePlugWithinMinutes = options.pullThePlugMinutes;
   if (options.pausePollMs !== undefined) nightOptions.pausePollMs = options.pausePollMs;

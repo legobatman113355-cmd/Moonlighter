@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { milestoneTasks } from "./milestones.ts";
+import { estimateMilestoneTokens, milestoneTasks } from "./milestones.ts";
 import { parsePlan, type BuildPlan } from "./plan.ts";
 import { SAMPLE } from "./sample-plan.ts";
 
@@ -38,7 +38,9 @@ describe("milestoneTasks", () => {
     expect(tasks.map((t) => t.id)).toEqual(["m-m1", "m-m2", "m-m3"]);
     expect(tasks.map((t) => t.value)).toEqual([100, 95, 90]);
     expect(tasks.every((t) => t.kind === "build-milestone" && t.risk === "medium" && t.path === ".")).toBe(true);
-    expect(tasks.every((t) => t.estimatedTokens === 250_000)).toBe(true);
+    // The estimate follows each milestone's size in the plan, not a flat number.
+    const bySize = new Map(plan().milestones.map((m) => [`m-${m.id.toLowerCase()}`, estimateMilestoneTokens(m)]));
+    expect(tasks.map((t) => t.estimatedTokens)).toEqual(tasks.map((t) => bySize.get(t.id)));
     expect(tasks[0]?.title).toBe("Auth");
   });
 
