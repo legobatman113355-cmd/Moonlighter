@@ -55,6 +55,18 @@ export interface BuildConfig {
   approvalWaitMinutes: number;
   /** The deploy stops starting new stages after this many failed stages in a row. */
   maxConsecutiveFailures: number;
+  /**
+   * A milestone that runs longer than this many minutes is parked and retried at the end of the night.
+   * Only set when the config file sets it; read it with `milestoneWallClockMinutes()`.
+   */
+  milestoneWallClockMinutes?: number;
+}
+
+export const DEFAULT_MILESTONE_WALL_CLOCK_MINUTES = 90;
+
+/** The wall-clock cap of one milestone in minutes: the configured value, or 90. */
+export function milestoneWallClockMinutes(build: BuildConfig): number {
+  return build.milestoneWallClockMinutes ?? DEFAULT_MILESTONE_WALL_CLOCK_MINUTES;
 }
 
 function readBuild(path: string, value: unknown): BuildConfig {
@@ -80,13 +92,19 @@ function readBuild(path: string, value: unknown): BuildConfig {
   if (typeof failures !== "number" || !Number.isInteger(failures) || failures < 1) {
     throw new Error(`${path}: "build.max_consecutive_failures" must be a whole number, 1 or more`);
   }
-  return {
+  const wallClock = raw.milestone_wall_clock_minutes;
+  if (wallClock !== undefined && wallClock !== null && (typeof wallClock !== "number" || !Number.isFinite(wallClock) || wallClock <= 0)) {
+    throw new Error(`${path}: "build.milestone_wall_clock_minutes" must be a number greater than zero`);
+  }
+  const build: BuildConfig = {
     repairRounds,
     approveBefore: (approveBefore as string[]).map((stage) => stage.trim()),
     approvalDefault,
     approvalWaitMinutes: waitMinutes,
     maxConsecutiveFailures: failures,
   };
+  if (typeof wallClock === "number") build.milestoneWallClockMinutes = wallClock;
+  return build;
 }
 
 function expandHome(value: string): string {

@@ -403,6 +403,7 @@ export function buildConversation(session, events) {
   const blocks = [];
   const byTask = new Map();
   for (const event of events) {
+    if (event.kind === "build") continue;
     const parsed = event.task_id ? parseTaskEvent(event) : null;
     if (!parsed) {
       const line = escalationLine(event);
@@ -424,4 +425,107 @@ export function buildConversation(session, events) {
   }
   const opening = session?.kind === "prompt" ? { type: "prompt", text: session.title } : { type: "start", ts: session?.started_at };
   return [opening, ...blocks];
+}
+
+// ---- build: stages, milestones, approvals ------------------------------------------------------
+
+export const BUILD_STAGES = ["supabase", "render", "vercel", "smoke"];
+export const BUILD_STATE_LABELS = {
+  pending: "Pending",
+  running: "Running",
+  done: "Done",
+  needs_you: "Needs you",
+  parked: "Parked",
+  skipped: "Skipped",
+};
+export const STAGE_LABELS = { supabase: "Supabase", render: "Render", vercel: "Vercel", smoke: "Smoke tests" };
+const MILESTONE_ID = /^[A-Za-z0-9]{1,12}$/;
+
+/** "M3" for the task id "m-m3". */
+export function milestoneLabel(taskId) {
+  return String(taskId ?? "").replace(/^m-/i, "").toUpperCase();
+}
+
+/** A link is shown only for an https address; anything else stays plain text. */
+export function safeUrl(value) {
+  const text = typeof value === "string" ? value.trim() : "";
+  if (!text.startsWith("https://") || /\s/.test(text)) return "";
+  try {
+    return new URL(text).protocol === "https:" ? text : "";
+  } catch {
+    return "";
+  }
+}
+
+function stateOf(value, fallback) {
+  return Object.hasOwn(BUILD_STATE_LABELS, value) ? value : fallback;
+}
+
+function foldOutcome(milestone, parsed) {
+  if (parsed.status === "done") return { ...milestone, state: "done", reason: "" };
+  const skipped = parsed.reason.startsWith("skipped");
+  return { ...milestone, state: skipped ? "skipped" : "needs_you", reason: parsed.reason };
+}
+
+/**
+ * The Build screen from a session's events, in order: `build` rows (stage, milestone, approval, control) plus the
+ * step and outcome rows of the milestone tasks. Nothing here is markup; every string is shown as text.
+ */
+export function deriveBuild(events) {
+  const stages = new Map(BUILD_STAGES.map((name) => [name, { name, state: "pending", url: "", detail: "" }]));
+  const milestones = new Map();
+  const approvals = new Set();
+  let paused = false;
+  let isBuild = false;
+  for (const event of events ?? []) {
+    if (event?.kind === "build") {
+      const body = parseObject(event.text);
+      if (!body) continue;
+      isBuild = true;
+      if (body.type === "stage" && typeof body.stage === "string") {
+        const before = stages.get(body.stage) ?? { name: body.stage, state: "pending", url: "", detail: "" };
+        stages.set(body.stage, { name: body.stage, state: stateOf(body.state, before.state), url: String(body.url ?? ""), detail: String(body.detail ?? "") });
+      } else if (body.type === "milestone" && event.task_id) {
+        const before = milestones.get(event.task_id);
+        milestones.set(event.task_id, { id: event.task_id, title: String(body.title ?? before?.title ?? ""), state: stateOf(body.state, "pending"), reason: before?.reason ?? "" });
+      } else if (body.type === "approval" && typeof body.stage === "string") {
+        if (body.state === "waiting") approvals.add(body.stage);
+        else approvals.delete(body.stage);
+      } else if (body.type === "control") {
+        paused = body.paused === true;
+      }
+      continue;
+    }
+    const known = event?.task_id ? milestones.get(event.task_id) : undefined;
+    if (!known) continue;
+    const parsed = parseTaskEvent(event);
+    if (parsed?.type === "step") milestones.set(known.id, { ...known, state: "running", reason: "" });
+    else if (parsed?.type === "outcome") milestones.set(known.id, foldOutcome(known, parsed));
+  }
+  const stageList = [...stages.values()].map((stage) => {
+    const waiting = approvals.has(stage.name);
+    return { ...stage, state: waiting ? "needs_you" : stage.state, waiting, url: safeUrl(stage.url) };
+  });
+  const milestoneList = [...milestones.values()].map((m) => ({ ...m, label: milestoneLabel(m.id) }));
+  const current = milestoneList.find((m) => m.state === "running") ?? milestoneList.find((m) => m.state === "pending") ?? null;
+  const waitingExtra = [...approvals].filter((name) => !stages.has(name));
+  return {
+    isBuild,
+    paused,
+    stages: stageList,
+    milestones: milestoneList,
+    current,
+    urls: stageList.filter((s) => s.url !== "").map((s) => ({ stage: s.name, url: s.url })),
+    approvals: [...stageList.filter((s) => s.waiting).map((s) => s.name), ...waitingExtra],
+  };
+}
+
+/**
+ * The exact instruction text the laptop's replan parser accepts, or null for anything else.
+ * `action` is skip, retry, pause or resume; `id` is a milestone label such as M3 for skip and retry.
+ */
+export function instructionText(action, id) {
+  if (action === "pause" || action === "resume") return action;
+  if ((action === "skip" || action === "retry") && MILESTONE_ID.test(String(id ?? ""))) return `${action} ${String(id).toUpperCase()}`;
+  return null;
 }

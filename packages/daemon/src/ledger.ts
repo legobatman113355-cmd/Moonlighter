@@ -104,6 +104,11 @@ export class Ledger {
     return result;
   }
 
+  /** Forgets every recorded step of one task so it can run again. Spend and events stay. Used only to retry a task that did not finish. */
+  forgetTask(night: string, task: string): void {
+    this.db.prepare("DELETE FROM steps WHERE night = ? AND task = ?").run(night, task);
+  }
+
   addSpend(night: string, task: string, tokens: number, estimated: boolean): void {
     this.db.prepare("INSERT INTO spend VALUES (?, ?, ?, ?)").run(night, task, tokens, estimated ? 1 : 0);
   }
@@ -193,7 +198,7 @@ export class Ledger {
           return [];
         }
       }) as MessageReport[];
-    const notable = events.filter((e) => !["step.start", "night.start", "goals", "instruction"].includes(e.kind));
+    const notable = events.filter((e) => !["step.start", "night.start", "goals", "instruction", "replan-state", "requeue"].includes(e.kind));
     const report: NightReport = { id: night.id, startedAt: night.startedAt, status, budgetTokens, tasks, dropped, events: notable };
     if (messages.length) report.messages = messages;
     if (toppedUp > 0) report.toppedUpTokens = toppedUp;

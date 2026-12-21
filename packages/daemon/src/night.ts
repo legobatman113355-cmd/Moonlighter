@@ -25,12 +25,24 @@ import {
   type Task,
 } from "@moonlighter/agents";
 import { loadPolicy } from "@moonlighter/policy";
-import { takeInbox } from "./inbox.ts";
+import { takeInbox, takeInboxEntries, type InboxMessage } from "./inbox.ts";
 import { Ledger, type Night } from "./ledger.ts";
 import { acquireLock } from "./lock.ts";
 import { fileLog } from "./log.ts";
 import { stopFlagPath, takeStopRequest } from "./stop.ts";
-import { runTask } from "./task.ts";
+import { runTask, type Context, type TaskResult } from "./task.ts";
+
+/** The timer behind the wall-clock cap. Tests replace it with a fake that moves time on demand. */
+export interface Clock {
+  /** Resolves after `ms`. Rejects when `signal` aborts first. */
+  sleep: (ms: number, signal?: AbortSignal) => Promise<void>;
+}
+
+const realClock: Clock = {
+  sleep: async (ms, signal) => {
+    await sleep(ms, undefined, signal ? { signal } : {});
+  },
+};
 
 export interface NightOptions {
   /** Supplies the tasks for a new night. Not called when an interrupted night is being resumed. */
@@ -52,6 +64,81 @@ export interface NightOptions {
   topupWaitMs?: number;
   /** How often to look for a top-up reply while waiting. Default 5 seconds. */
   topupPollMs?: number;
+  /**
+   * Called between tasks, never during one, with the instruction messages taken since the last call (often none).
+   * Returns what the loop must do now. It must be safe to call again after a restart.
+   */
+  replan?: (input: ReplanInput) => ReplanControl;
+  /** How often to look for a resume while the night is paused. Default 5 seconds. */
+  pausePollMs?: number;
+  /**
+   * A task that runs longer than this many minutes is parked: the night stops waiting for it, records a
+   * "parked" event, moves on to tasks that do not depend on it, and retries it once when nothing else can run.
+   * Tasks that depend on a parked task keep waiting. A task still stuck on its retry ends as "needs you".
+   * No cap when unset. A Tirion call already running is not killed; it is bounded by `task_timeout_minutes`.
+   */
+  wallClockMinutes?: number;
+  /** Replaces the timer behind `wallClockMinutes`. For tests. */
+  clock?: Clock;
+}
+
+/** An instruction message with the id of its inbox file. */
+export interface InstructionEntry {
+  id: string;
+  message: Extract<InboxMessage, { type: "instruction" }>;
+}
+
+export interface ReplanInput {
+  ledger: Ledger;
+  night: Night;
+  entries: InstructionEntry[];
+}
+
+/** The state the night loop must enforce. All three are recomputed from the ledger, so a restart gets the same answer. */
+export interface ReplanControl {
+  /** Tasks that must not run. A task that has already started is left alone. */
+  skip: string[];
+  /** Tasks that did not finish and must run again. `token` is unique per request, so one request acts once. */
+  requeue: { task: string; token: string }[];
+  /** No new task starts while this is true. */
+  paused: boolean;
+}
+
+/** Applies a replan's decisions to the ledger. Never touches a task that finished with `done`. */
+async function enforce(control: ReplanControl, config: Config, ledger: Ledger, night: Night, log: (who: string, message: string) => void): Promise<void> {
+  const id = night.id;
+  const known = new Set(night.tasks.map((t) => t.id));
+  for (const { task, token } of control.requeue) {
+    const key = `${task}:${token}`;
+    if (!known.has(task) || ledger.events(id).some((e) => e.kind === "requeue" && e.detail === key)) continue;
+    const outcome = ledger.step<Outcome>(id, task, "record");
+    if (outcome !== undefined && outcome.status !== "done") {
+      ledger.forgetTask(id, task);
+      rmSync(join(config.stateDir, "checkpoints", id, `${task}.json`), { force: true });
+      log("daemon", `${task}: queued to run again`);
+    }
+    ledger.event(id, "requeue", key);
+  }
+  for (const task of control.skip) {
+    if (!known.has(task) || ledger.step(id, task, "record") !== undefined || ledger.completedSteps(id, task).length > 0) continue;
+    const reason = "skipped: removed by a plan change";
+    log("daemon", `${task}: ${reason}`);
+    ledger.event(id, "skipped", `${task}: ${reason}`);
+    await ledger.once(id, task, "record", async (): Promise<Outcome> => ({ status: "needs_you", reason }));
+  }
+  restack(night, new Set(control.skip));
+}
+
+/** A task stacked on a skipped task builds on whatever that task was stacked on instead. */
+function restack(night: Night, skipped: Set<string>): void {
+  const byId = new Map(night.tasks.map((t) => [t.id, t]));
+  for (const task of night.tasks) {
+    while (task.stackOn !== undefined && skipped.has(task.stackOn)) {
+      const below = byId.get(task.stackOn)?.stackOn;
+      if (below === undefined) delete task.stackOn;
+      else task.stackOn = below;
+    }
+  }
 }
 
 /** `require_awake` is on and awake mode is not confirmed, so the night was not started. */
@@ -63,6 +150,64 @@ export class UnattendedError extends Error {
 }
 
 export type NightStatus = "finished" | "tripwire" | "stopped";
+
+/** Which tasks are parked right now and which were already retried once, from the night's events. */
+function parkedState(events: { kind: string; detail: string }[]): { parked: Set<string>; retried: Set<string>; everParked: boolean } {
+  const parked = new Set<string>();
+  const retried = new Set<string>();
+  let everParked = false;
+  for (const event of events) {
+    if (event.kind === "parked") {
+      parked.add(event.detail.split(":")[0] ?? "");
+      everParked = true;
+    } else if (event.kind === "parked-retry") {
+      parked.delete(event.detail);
+      retried.add(event.detail);
+    }
+  }
+  return { parked, retried, everParked };
+}
+
+/** The newest finished task of the stacked chain: the one a task must build on once a parked task left a gap. */
+function chainTip(night: Night, ledger: Ledger, newest: string | null, planned: Map<string, string | undefined>): string | undefined {
+  const chain = new Set<string>();
+  for (const [taskId, below] of planned) {
+    if (below !== undefined) chain.add(taskId).add(below);
+  }
+  const isDone = (taskId: string): boolean => ledger.step<Outcome>(night.id, taskId, "record")?.status === "done";
+  if (newest !== null && chain.has(newest) && isDone(newest)) return newest;
+  return night.tasks.map((t) => t.id).reverse().find((taskId) => chain.has(taskId) && isDone(taskId));
+}
+
+/** How long a parked task gets to stop and release its work folder, in real time, before the night moves on. */
+const PARK_SETTLE_MS = 20_000;
+
+/**
+ * Runs one task. When it runs longer than the wall-clock cap, tells it to stop at its next step or wait and
+ * returns "parked" once it has stopped (or after a short grace period).
+ */
+async function runWithinWallClock(ctx: Omit<Context, "signal">, minutes: number | undefined, clock: Clock): Promise<TaskResult> {
+  if (minutes === undefined) return runTask(ctx);
+  const park = new AbortController();
+  const timer = new AbortController();
+  const timeout = new Promise<"timeout">((resolve) => {
+    void clock.sleep(minutes * 60_000, timer.signal).then(
+      () => resolve("timeout"),
+      () => undefined,
+    );
+  });
+  const work = runTask({ ...ctx, signal: park.signal });
+  try {
+    const first = await Promise.race([work, timeout]);
+    if (first !== "timeout") return first;
+    park.abort();
+    // Give the stopped run a moment to let go of its work folder before anything retries the task.
+    await Promise.race([work.then(() => undefined, () => undefined), new Promise<void>((resolve) => setTimeout(resolve, PARK_SETTLE_MS).unref())]);
+    return { status: "parked", reason: `it ran longer than ${minutes} minute(s)` };
+  } finally {
+    timer.abort();
+  }
+}
 
 interface PowerGate {
   readPower: () => Promise<PowerStatus>;
@@ -279,6 +424,10 @@ export async function runNight(config: Config, options: NightOptions): Promise<N
       log,
     };
     let status: "finished" | "tripwire" = "finished";
+    let wasPaused = false;
+    let lastDone: string | null = null;
+    /** What each task was stacked on when it was planned, before a parked task or a skip changed it. */
+    const planned = new Map(night.tasks.map((t) => [t.id, t.stackOn]));
     for (;;) {
       // Between tasks only: a stop leaves the night `running` so the next start resumes it.
       if (takeStopRequest(config.stateDir) || (config.awake && (await waitForPower(gate)) === "stop")) {
@@ -286,42 +435,96 @@ export async function runNight(config: Config, options: NightOptions): Promise<N
         ledger.event(id, "stop", "stopped by `moonlighter stop`");
         return "stopped";
       }
-      for (const message of takeInbox(config.stateDir, ["instruction"])) {
+      const entries = takeInboxEntries(config.stateDir, ["instruction"]);
+      for (const { message } of entries) {
         ledger.event(id, "instruction", JSON.stringify({ kind: message.kind, text: message.text }));
         log("daemon", `message from you (${message.kind}): ${message.text}`);
       }
+      let paused = false;
+      if (options.replan) {
+        const control = options.replan({ ledger, night, entries });
+        await enforce(control, config, ledger, night, log);
+        paused = control.paused;
+      }
+      const { parked, retried, everParked } = parkedState(ledger.events(id));
       const open = night.tasks.filter((t) => ledger.step(id, t.id, "record") === undefined);
+      // A parked task that has since been recorded (for example as "needs you" after its retry) is no longer parked.
+      for (const parkedId of [...parked]) if (!open.some((t) => t.id === parkedId)) parked.delete(parkedId);
+      const pending = open.filter((t) => !parked.has(t.id));
+      if (paused && open.length > 0 && !open.some((t) => ledger.completedSteps(id, t.id).length > 0)) {
+        if (!wasPaused) {
+          wasPaused = true;
+          log("daemon", "paused by a plan change; no new task starts until it is resumed");
+          ledger.event(id, "paused", `${open.length} task(s) are waiting`);
+        }
+        await sleep(options.pausePollMs ?? 5000);
+        continue;
+      }
+      if (wasPaused) {
+        wasPaused = false;
+        log("daemon", "resumed; starting the next task");
+        ledger.event(id, "unpaused", "the night continues");
+      }
       // A task that was interrupted mid-way is finished before anything new is started.
       const ids = new Set(night.tasks.map((t) => t.id));
       const waiting = (t: Task): boolean =>
         (t.dependsOn ?? []).some((dep) => ids.has(dep) && ledger.step(id, dep, "record") === undefined);
-      let task = open.find((t) => ledger.completedSteps(id, t.id).length > 0) ?? null;
+      let task = pending.find((t) => ledger.completedSteps(id, t.id).length > 0) ?? null;
       if (!task) {
         const history = night.tasks
           .filter((t) => ledger.step(id, t.id, "record") !== undefined)
           .map((t) => ({ estimated: t.estimatedTokens, actual: ledger.spent(id, t.id).tokens }));
-        task = nextTask(open.filter((t) => !waiting(t)), ledger.budget(id), ledger.spent(id).tokens, history);
-        if (!task && open.length > 0) {
-          const answer = await awaitTopup({ config, options, ledger, night, open, history, log });
+        const runnable = pending.filter((t) => !waiting(t));
+        task = nextTask(runnable, ledger.budget(id), ledger.spent(id).tokens, history);
+        if (!task && runnable.length === 0 && parked.size > 0) {
+          // Nothing else can run: retry each parked task once. One that is stuck again ends as "needs you".
+          for (const parkedId of parked) {
+            if (retried.has(parkedId)) {
+              const reason = "parked: it ran past its wall-clock limit again on the retry";
+              log("daemon", `${parkedId}: ${reason}`);
+              await ledger.once(id, parkedId, "record", async (): Promise<Outcome> => ({ status: "needs_you", reason }));
+              continue;
+            }
+            log("daemon", `${parkedId}: retrying the parked task`);
+            ledger.event(id, "parked-retry", parkedId);
+            ledger.forgetTask(id, parkedId);
+            rmSync(join(config.stateDir, "checkpoints", id, `${parkedId}.json`), { force: true });
+          }
+          continue;
+        }
+        if (!task && pending.length > 0) {
+          const answer = await awaitTopup({ config, options, ledger, night, open: pending, history, log });
           if (answer === "stop") return "stopped";
           if (answer === "granted") continue;
         }
       }
       if (!task) {
-        if (open.length > 0) log("planner", `${open.length} task(s) do not fit in the remaining budget; stopping`);
+        if (pending.length > 0) log("planner", `${pending.length} task(s) do not fit in the remaining budget; stopping`);
         break;
       }
+      if (everParked && (planned.get(task.id) !== undefined || retried.has(task.id))) {
+        // A parked task left a gap in the stack. Build on the newest finished task instead.
+        const tip = chainTip(night, ledger, lastDone, planned);
+        if (tip === undefined) delete task.stackOn;
+        else task.stackOn = tip;
+      }
       const blocker = (task.dependsOn ?? []).find((dep) => ledger.step<Outcome>(id, dep, "record")?.status !== "done");
-      let outcome: Outcome;
+      let outcome: TaskResult;
       if (blocker) {
         const reason = `skipped: dependency ${blocker} did not finish`;
         log("daemon", `${task.id}: ${reason}`);
         ledger.event(id, "skipped", `${task.id}: ${reason}`);
         outcome = await ledger.once(id, task.id, "record", async (): Promise<Outcome> => ({ status: "needs_you", reason }));
       } else {
-        outcome = await runTask({ config, policy, ledger, log, night, task });
+        outcome = await runWithinWallClock({ config, policy, ledger, log, night, task }, options.wallClockMinutes, options.clock ?? realClock);
       }
       log("reporter", `${task.id}: ${outcome.status}`);
+      if (outcome.status === "parked") {
+        log("daemon", `${task.id}: parked (${outcome.reason}); moving on to tasks that do not depend on it`);
+        ledger.event(id, "parked", `${task.id}: ${outcome.reason}`);
+        continue;
+      }
+      if (outcome.status === "done") lastDone = task.id;
       if (outcome.status === "tripwire") {
         status = "tripwire";
         ledger.event(id, "tripwire", `${task.id} hit a tripwire; the night was stopped`);

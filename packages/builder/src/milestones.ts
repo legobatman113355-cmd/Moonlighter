@@ -8,9 +8,36 @@ export const BUILD_RULES = `Rules:
 - Do not silence a rule with NOSONAR or a disable comment, and do not skip or delete tests.
 - Do not commit, push or create branches. Leave your changes in the working tree.`;
 
-const MILESTONE_TOKENS = 250_000;
+const BASE_TOKENS = 100_000;
+const TOKENS_PER_ACCEPTANCE_LINE = 40_000;
+const TOKENS_PER_TEXT_CHAR = 40;
+const MIN_TOKENS = 150_000;
+const MAX_TOKENS = 800_000;
+const ROUND_TO = 1000;
+/** A milestone may spend at most this many times its estimate before it ends as "Needs you". */
+export const BUDGET_CAP_FACTOR = 2;
 const BASE_VALUE = 100;
 const DEPTH_PENALTY = 5;
+
+/**
+ * Estimated tokens for one milestone, from its size in the plan:
+ *
+ *   estimate = clamp(100,000 + 40,000 * A + 40 * C, 150,000, 800,000), rounded up to the next 1,000
+ *
+ * where A is the number of acceptance lines and C is the number of characters in the milestone's title, body
+ * and acceptance lines. The hard cap of a milestone is twice its estimate (`milestoneCap`).
+ */
+export function estimateMilestoneTokens(milestone: Pick<Milestone, "title" | "body" | "acceptance">): number {
+  const chars = milestone.title.length + milestone.body.length + milestone.acceptance.reduce((sum, line) => sum + line.length, 0);
+  const raw = BASE_TOKENS + TOKENS_PER_ACCEPTANCE_LINE * milestone.acceptance.length + TOKENS_PER_TEXT_CHAR * chars;
+  const clamped = Math.min(MAX_TOKENS, Math.max(MIN_TOKENS, raw));
+  return Math.ceil(clamped / ROUND_TO) * ROUND_TO;
+}
+
+/** The most tokens a milestone may spend: twice its estimate. */
+export function milestoneCap(estimate: number): number {
+  return estimate * BUDGET_CAP_FACTOR;
+}
 
 /** The id of the task that builds this milestone. */
 export function milestoneTaskId(milestone: Pick<Milestone, "id">): string {
@@ -58,6 +85,7 @@ export function milestoneTasks(plan: BuildPlan): Task[] {
     const checks = milestone.acceptance
       .map(backtickedCommand)
       .filter((command): command is string => command !== undefined);
+    const estimate = estimateMilestoneTokens(milestone);
     const task: Task = {
       id: milestoneTaskId(milestone),
       kind: "build-milestone",
@@ -65,7 +93,8 @@ export function milestoneTasks(plan: BuildPlan): Task[] {
       risk: "medium",
       path: ".",
       value: Math.max(1, BASE_VALUE - DEPTH_PENALTY * depth),
-      estimatedTokens: MILESTONE_TOKENS,
+      estimatedTokens: estimate,
+      capTokens: milestoneCap(estimate),
       prompt: buildPrompt(plan, milestone),
       dependsOn: milestone.dependsOn.map((dependency) => `m-${dependency.toLowerCase()}`),
       checks,

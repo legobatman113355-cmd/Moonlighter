@@ -4,6 +4,7 @@ import {
   needsCount,
   needsYouTasks,
   openEscalations,
+  instructionText,
   validatePrompt,
   validateTitle,
   validateTopup,
@@ -140,6 +141,7 @@ export function createStore({ api, storage, now = Date.now, isOnline = () => tru
   function navigate(route) {
     state.route = route;
     if (route.name === "session") void loadEvents(route.id).catch(() => {});
+    if (route.name === "build" && budgetSession()) void loadEvents(budgetSession().id).catch(() => {});
     for (const poller of pollers) poller.kick();
     emit();
   }
@@ -412,6 +414,35 @@ export function createStore({ api, storage, now = Date.now, isOnline = () => tru
     emit();
   }
 
+  /** Answers a stage that waits for approval with the cloud `approve` or `reject` command. */
+  async function answerStage(stage, decision) {
+    if (!/^[A-Za-z0-9-]{1,40}$/.test(String(stage)) || (decision !== "approve" && decision !== "reject")) {
+      return { ok: false, error: "That stage can't be answered" };
+    }
+    try {
+      await sendCommand(decision, { stage });
+      toast(decision === "approve" ? "Approval sent to your laptop" : "Rejection sent to your laptop");
+      return { ok: true };
+    } catch (error) {
+      toast(`Couldn't send: ${errorMessage(error)}`, "error");
+      return { ok: false, error: errorMessage(error) };
+    }
+  }
+
+  /** Sends skip, retry, pause or resume as the text the replan parser accepts. */
+  async function sendInstruction(action, id) {
+    const text = instructionText(action, id);
+    if (text === null) return { ok: false, error: "That instruction is not allowed" };
+    try {
+      await sendCommand("instruction", { text });
+      toast(`Sent “${text}” to your laptop`);
+      return { ok: true, text };
+    } catch (error) {
+      toast(`Couldn't send: ${errorMessage(error)}`, "error");
+      return { ok: false, error: errorMessage(error) };
+    }
+  }
+
   async function stopNight() {
     try {
       await sendCommand("stop");
@@ -438,6 +469,7 @@ export function createStore({ api, storage, now = Date.now, isOnline = () => tru
     const eventsPoller = createPoller({
       run: async () => {
         if (state.route.name === "session") await loadEvents(state.route.id);
+        else if (state.route.name === "build" && budgetSession()) await loadEvents(budgetSession().id);
       },
       delay: () => backoffDelay(current()?.status === "running" ? EVENTS_RUNNING_MS : EVENTS_IDLE_MS, state.connection.failures),
     });
@@ -536,6 +568,8 @@ export function createStore({ api, storage, now = Date.now, isOnline = () => tru
     cancelDraft,
     topUp,
     stopNight,
+    answerStage,
+    sendInstruction,
     start,
     stopPolling,
     signIn,

@@ -134,13 +134,17 @@ What it does:
 - **Stacked branches.** Each milestone starts from the previous one's commit on one branch, `moonlighter/<night>/build`. A milestone whose dependency did not finish is skipped, not built on a broken base.
 - **Local check.** If the plan has a `run:` block, the services are started on free ports, the end-to-end command runs, and a failure gets at most a few Tirion repair rounds.
 - **Deploys are deterministic.** Supabase, Render and Vercel are driven by plain code that finds a resource by name before creating one, so a restart never creates a second one. Tirion never holds cloud credentials, and a deploy only happens with `--deploy` and a vault file. Production changes stay a manual step unless you opt in.
+- **Time and token limits.** A milestone that runs longer than `build.milestone_wall_clock_minutes` (default 90) is parked: the night moves on to milestones that do not depend on it, its dependants keep waiting (they are not failed), and it is retried once at the end of the night. Still stuck, it ends as "Needs you". Each milestone's token estimate is `clamp(100,000 + 40,000 * A + 40 * C, 150,000, 800,000)`, rounded up to the next 1,000, where A is the number of acceptance lines and C the characters in its title, body and acceptance lines. Its hard cap is twice the estimate; going over ends it as "Needs you" and the night continues.
+- **Changes from the phone.** While a build runs, `skip M3`, `retry M3`, `pause`, `resume`, `add milestone: ...` and `raise repair rounds to 3` (1 to 5) are applied between tasks, never during one, once each, and listed in the report under "Changes during the night". The web app has a Build screen with the stages, milestones, live URLs and Approve/Reject buttons.
+- **Safer unattended starts.** `build start` prints a pre-flight summary (plan lint, budget estimate, whether `--deploy` is on, which vault names are present or missing, whether publish and the Sonar gate are on) and refuses to start if sleep protection cannot be confirmed, unless you pass `--allow-sleep`. When publish is off the report says in its first lines that the Sonar gate did not run.
 - **A build report** lists what was built, what needs you, where a guardrail stopped it, and the manual steps.
 
 What has and has not been proven:
 
 - A real run with Tirion: a two-milestone plan (a slug function, then a command line tool that uses it) built as two stacked commits whose tests pass. It used about 184 thousand tokens and nothing was deployed.
 - Everything else, including the deploy stages and the repair loop, is covered by tests that use fakes: no real Supabase, Render or Vercel account has been touched, and the API paths in `packages/deploy` have not been checked against the live services.
-- Replans and approvals sent from the phone reach the night's inbox, but the running night does not act on them yet.
+- Replans from the phone are applied by the running night and tested with a fake Tirion, but not yet on a real long build. The Build screen is tested with fake data and has not been looked at on a real phone.
+- `build lint`, `preview` and the pre-flight use the same size-based estimate as the night. Whether MCP servers could replace the HTTP adapters is undecided: see [`docs/SPIKE.md`](docs/SPIKE.md).
 
 ## Tools used to build this
 

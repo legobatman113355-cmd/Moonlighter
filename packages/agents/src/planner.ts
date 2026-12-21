@@ -19,6 +19,8 @@ export interface Task extends Budgeted {
   dependsOn?: string[];
   /** Extra shell commands the verifier runs in the worktree after the tests; all must exit 0. */
   checks?: string[];
+  /** Most tokens this task may spend. A task that goes over ends as "needs you". No cap when unset. */
+  capTokens?: number;
 }
 
 /** Test and spec files are never planned for coverage. */

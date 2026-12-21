@@ -89,7 +89,7 @@ describe("lintPlan", () => {
   });
 
   it("warns when the estimate exceeds the budget", () => {
-    const issues = lintPlan(sample(), { budgetTokens: 400000 });
+    const issues = lintPlan(sample(), { budgetTokens: 300000 });
     expect(issues).toHaveLength(1);
     expect(issues[0]?.rule).toBe("size-estimate");
     expect(issues[0]?.severity).toBe("warning");
@@ -171,7 +171,7 @@ describe("preview", () => {
       "2. M2 Dashboard page [frontend] depends on: M1",
       "   - `npm run build` succeeds",
       '   - e2e: login then see "Welcome"',
-      "Estimated tokens: 500000",
+      "Estimated tokens: 375000",
     ].join("\n");
     expect(preview(sample())).toBe(expected);
   });

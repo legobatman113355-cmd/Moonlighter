@@ -135,15 +135,22 @@ function approver(wiring: DeployWiring): (stage: string) => Promise<"approve" | 
     const waitMs = wiring.config.build.approvalWaitMinutes * 60_000;
     const deadline = Date.now() + waitMs;
     wiring.log("deploy", `waiting for your approval of ${stage}`);
+    wiring.ledger.event(wiring.nightId, "approval-request", stage);
     for (;;) {
       for (const message of takeInbox(wiring.config.stateDir, ["approval"])) {
         waiting.push({ stage: message.stage, decision: message.decision });
       }
       const index = waiting.findIndex((item) => item.stage === stage);
       const answer = index < 0 ? undefined : waiting.splice(index, 1)[0];
-      if (answer) return answer.decision;
+      if (answer) {
+        wiring.ledger.event(wiring.nightId, "approval-done", `${stage} ${answer.decision}`);
+        return answer.decision;
+      }
       const left = deadline - Date.now();
-      if (left <= 0) return "timeout";
+      if (left <= 0) {
+        wiring.ledger.event(wiring.nightId, "approval-done", `${stage} timeout`);
+        return "timeout";
+      }
       await sleep(Math.min(wiring.approvalPollMs, left));
     }
   };

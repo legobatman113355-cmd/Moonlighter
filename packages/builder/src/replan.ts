@@ -77,7 +77,7 @@ function findMilestone(plan: BuildPlan, id: string): Milestone | undefined {
 }
 
 /** The ids of every milestone that depends on `rootId`, directly or through others, in plan order. */
-function dependants(plan: BuildPlan, rootId: string): string[] {
+export function dependants(plan: BuildPlan, rootId: string): string[] {
   const reached = new Set<string>([rootId]);
   let grew = true;
   while (grew) {

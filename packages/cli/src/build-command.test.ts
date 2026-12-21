@@ -62,7 +62,7 @@ describe("buildCommand lint", () => {
   it("warns without failing when the estimate is over the budget", () => {
     const result = buildCommand("lint", plan("`npm test` passes"), { budgetTokens: 1000 });
     expect(result.code).toBe(0);
-    expect(result.lines[0]).toMatch(/^warning size-estimate: Estimated 500000 tokens exceeds the budget of 1000$/);
+    expect(result.lines[0]).toMatch(/^warning size-estimate: Estimated 300000 tokens exceeds the budget of 1000$/);
     expect(result.lines.at(-1)).toBe("0 error(s), 1 warning(s)");
   });
 
@@ -80,7 +80,7 @@ describe("buildCommand preview", () => {
     const text = result.lines.join("\n");
     expect(text).toContain("1. M1 Health endpoint [backend] depends on: none");
     expect(text).toContain("2. M2 Todo list [frontend] depends on: M1");
-    expect(text).toContain("Estimated tokens: 500000");
+    expect(text).toContain("Estimated tokens: 300000");
     expect(text).toContain("Budget tokens: 600000");
   });
 

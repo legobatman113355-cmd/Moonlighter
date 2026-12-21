@@ -185,12 +185,12 @@ button:disabled { cursor: default; }
 .scrim { display: none; }
 
 .nav-list { display: flex; flex-direction: column; gap: 2px; }
-.nav-item {
+.nav-item, .nav-link {
   display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 6px 12px;
   background: transparent; border: 0; border-radius: var(--radius); text-align: left;
   transition: background var(--ease);
 }
-.nav-item:hover, .nav-item[data-active="true"] { background: var(--hover); }
+.nav-item:hover, .nav-item[data-active="true"], .nav-link:hover, .nav-link[data-active="true"] { background: var(--hover); }
 .nav-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
 .nav-label { font-weight: 600; font-size: 14px; }
 .nav-sub { color: var(--muted-side); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -478,6 +478,26 @@ button.tonight-card:hover { background: var(--hover); }
   border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 700;
 }
 .topbar .icon-btn { position: relative; }
+
+/* ---- Build -------------------------------------------------------------------------------- */
+
+.build, .build-section, .build-list { display: flex; flex-direction: column; gap: 12px; }
+.build-list { margin: 0; padding: 0; list-style: none; }
+.build-item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.build-item.is-waiting { border: 2px solid var(--accent); }
+.build-item.is-current { border-color: var(--accent); }
+.build-name { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.build-id { color: var(--muted); font-family: var(--mono); font-size: 13px; }
+.build-note { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.build-link { flex-basis: 100%; color: var(--accent-strong); overflow-wrap: anywhere; }
+.build-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-basis: 100%; }
+.build-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.build-summary { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 14px; }
+.bstate { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.6; background: var(--stopped-bg); color: var(--stopped-fg); }
+.bstate-running { background: var(--running-bg); color: var(--running-fg); }
+.bstate-done { background: var(--done-bg); color: var(--done-fg); }
+.bstate-needs_you { background: var(--needs-bg); color: var(--needs-fg); }
+.bstate-parked { background: var(--failed-bg); color: var(--failed-fg); }
 .toggle-badge { display: none; position: absolute; top: 2px; right: 2px; min-width: 16px; height: 16px; font-size: 11px; }
 .toggle-badge[hidden] { display: none !important; }
 .banner-host:empty { display: none; }

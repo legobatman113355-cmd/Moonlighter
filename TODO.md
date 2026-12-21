@@ -21,7 +21,10 @@ Each item is sized for one Tirion session, in priority order. Run `npm run typec
 - [ ] Ink CLI styling and interactive `morning` (plan 4.8)
 
 ## Known gaps in what was built
-- [ ] Instructions and goals sent from the phone are saved and shown in the morning report, but the Planner does not act on them yet
+- [ ] Instructions and goals sent from the phone are saved and shown in the morning report, but in the repair mode the Planner does not act on them yet (in the builder, skip/retry/pause/resume/add milestone/repair rounds are applied between tasks)
+- [ ] Builder: nothing has run against real Supabase, Render or Vercel; the deploy API paths are unchecked
+- [x] Builder: `build lint`, `preview` and the pre-flight use the size-based estimate (five tests updated with your OK)
+- [ ] Builder: the Build screen is tested with fake data only; MCP versus HTTP adapters is undecided (docs/SPIKE.md)
 - [ ] Awake mode: checked for real on the dev laptop (settings identical before and after). Windows hides the lid-close setting there and un-hiding it needs an administrator terminal, so without admin the lid is left alone and closing it still sleeps the machine. Try it from an elevated terminal, and the power watchdog on a real battery drain
 - [ ] The phone app has not been tried on a real phone over Tailscale (headless Chrome only)
 
