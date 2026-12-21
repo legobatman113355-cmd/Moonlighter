@@ -62,8 +62,9 @@ const HELP = `moonlighter: a night crew for your tech debt
       Delete the local branch a finished task produced.
   moonlighter build lint|preview <plan-file> [--budget <tokens>]
       Check a build plan (exit 1 on any error) or show its milestones in order. Needs no config.
-  moonlighter build start <plan-file> [--deploy] [--pull-the-plug <minutes>]
-      Build the project in the plan: its milestones, then the local integration, then (with
+  moonlighter build start <plan-file> [--deploy] [--allow-sleep] [--pull-the-plug <minutes>]
+      Refuses to start when sleep protection cannot be confirmed, unless --allow-sleep is given.
+      Prints a pre-flight summary first. Build the project in the plan: its milestones, then the local integration, then (with
       --deploy) the deploy. Needs the build guardrail profile. Writes build-report.md next to the
       night's report. Exit 0 all done, 1 something needs you, 2 stopped, 3 tripwire.
 
@@ -77,6 +78,7 @@ const { values, positionals } = parseArgs({
     "pull-the-plug": { type: "string" },
     force: { type: "boolean", default: false },
     deploy: { type: "boolean", default: false },
+    "allow-sleep": { type: "boolean", default: false },
     revoke: { type: "string" },
     budget: { type: "string" },
     json: { type: "boolean", default: false },
@@ -269,6 +271,7 @@ async function buildStartCommand(config: Config, file: string | undefined): Prom
     const result = await buildStart(config, {
       planFile: file,
       deploy: values.deploy === true,
+      allowSleep: values["allow-sleep"] === true,
       ...(minutes === undefined ? {} : { pullThePlugMinutes: minutes }),
     });
     for (const line of result.lines) console.log(line);

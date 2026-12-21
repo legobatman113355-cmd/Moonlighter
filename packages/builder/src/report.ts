@@ -42,6 +42,8 @@ export interface BuildReportInput {
   tokens: { used: number; budget: number };
   /** Values that must never appear in the report. */
   secrets: string[];
+  /** False when the Sonar gate did not run (publish is off). Unset means unknown and says nothing. */
+  sonarGateRun?: boolean;
 }
 
 interface Blocker {
@@ -214,6 +216,7 @@ export function renderBuildReport(input: BuildReportInput): string {
     "",
     `Night \`${input.nightId}\`. ${summary}`,
     "",
+    ...(input.sonarGateRun === false ? ["Sonar gate: not run (publish is off, so nothing was checked by SonarQube).", ""] : []),
     "## Live URLs",
     "",
     ...bulletsOrNone(deployedLines(input)),

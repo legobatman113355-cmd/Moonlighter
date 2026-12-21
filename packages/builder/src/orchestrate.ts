@@ -9,6 +9,7 @@ import { lintPlan, type LintIssue } from "./lint.ts";
 import { changeLines, liveReplanner, readReplans, rebuildState } from "./live-replan.ts";
 import { milestoneTaskId, milestoneTasks } from "./milestones.ts";
 import { orderMilestones, parsePlan, type BuildPlan, type Milestone } from "./plan.ts";
+import { preflightLines } from "./preflight.ts";
 import { renderBuildReport, type BuildReportInput, type GuardrailHit, type MilestoneReport, type ReportEvent } from "./report.ts";
 import { buildBranchName, repairOnBuildBranch, type RepairInput } from "./repair.ts";
 import { runDeploy, type DeployResult } from "./stages.ts";
@@ -27,6 +28,8 @@ export interface BuildOptions {
   planFile: string;
   deploy: boolean;
   pullThePlugMinutes?: number;
+  /** Start even when sleep protection cannot be confirmed. */
+  allowSleep?: boolean;
   /** How often to look for an approval message while a deploy stage waits. Default 5 seconds. */
   approvalPollMs?: number;
   /** How often to look for a resume while a plan change has paused the night. Default 5 seconds. */
@@ -331,6 +334,7 @@ class Build {
       changes: record.changes,
       tokens: record.tokens,
       secrets: this.secrets,
+      sonarGateRun: this.config.publish === true,
       ...extra,
     };
     const body = [
@@ -482,6 +486,7 @@ export async function runBuild(config: Config, options: BuildOptions, partial: P
   };
   if (options.pullThePlugMinutes !== undefined) nightOptions.pullThePlugWithinMinutes = options.pullThePlugMinutes;
   if (options.pausePollMs !== undefined) nightOptions.pausePollMs = options.pausePollMs;
+  for (const line of preflightLines({ config, plan, issues, deploy: options.deploy, allowSleep: options.allowSleep === true })) console.log(line);
   const status = await deps.runNight(config, nightOptions);
   const record = readNight(config, plan);
   if (record === null) return stop(1, "The night left no record in the ledger.");
