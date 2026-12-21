@@ -4,6 +4,9 @@ import { icon, outcomeIconName, statusIconName } from "./icons.js";
 import {
   ASK_PLACEHOLDER,
   ASK_SUGGESTIONS,
+  BUILD_STATE_LABELS,
+  STAGE_LABELS,
+  deriveBuild,
   MAX_QUESTION,
   askErrorMessage,
   buildAskBody,
@@ -48,7 +51,7 @@ const SUGGESTIONS = [
 ];
 const COMPACT_QUERY = "(max-width: 759px)";
 const NEAR_BOTTOM_PX = 80;
-const TOP_TITLES = { budget: "Budget", needs: "Needs you" };
+const TOP_TITLES = { budget: "Budget", needs: "Needs you", build: "Build" };
 
 // ---- DOM helpers -----------------------------------------------------------------------------
 
@@ -450,6 +453,11 @@ export function createApp(options = {}) {
       store.navigate({ name: "needs" });
       closeDrawer();
     });
+    els.build = h("button", { type: "button", class: "nav-link", "data-nav": "build" });
+    els.build.addEventListener("click", () => {
+      store.navigate({ name: "build" });
+      closeDrawer();
+    });
     els.budget = navButton("budget", () => {
       store.navigate({ name: "budget" });
       closeDrawer();
@@ -468,7 +476,7 @@ export function createApp(options = {}) {
       { class: "sidebar", id: "sidebar", "aria-label": "Sessions" },
       h("div", { class: "brand" }, moonMark(22), h("span", { class: "brand-name" }, "Moonlighter")),
       els.newBtn,
-      h("div", { class: "nav-list" }, els.tonight, els.needs, els.budget),
+      h("div", { class: "nav-list" }, els.tonight, els.needs, els.budget, els.build),
       h("div", { class: "search-wrap" }, icon("search", 16), els.search),
       h("div", { class: "history-scroll" }, els.history),
       h("div", { class: "sidebar-foot" }, els.email, els.themeBtn, els.signOut),
@@ -529,6 +537,15 @@ export function createApp(options = {}) {
       els.toggle.setAttribute("aria-label", waiting > 0 ? `Toggle sidebar, ${waiting} waiting for you` : "Toggle sidebar");
     }
     document.title = pageTitle(waiting);
+    const buildInfo = deriveBuild(store.budgetSession() ? (state.events[store.budgetSession().id] ?? []) : []);
+    const buildWaiting = buildInfo.approvals.length;
+    if (changed("buildNav", [buildInfo.isBuild, buildInfo.current?.id, buildWaiting, route.name])) {
+      els.build.setAttribute("data-active", String(route.name === "build"));
+      els.build.replaceChildren(
+        icon("night", 16),
+        h("span", { class: "nav-text" }, h("span", { class: "nav-label" }, "Build"), h("span", { class: "nav-sub" }, buildWaiting > 0 ? `${buildWaiting} to approve` : (buildInfo.current ? `${buildInfo.current.label} ${buildInfo.current.title}` : "No build yet"))),
+      );
+    }
     const target = store.budgetSession();
     if (changed("budgetNav", [target?.tokens_used, target?.budget_tokens, route.name])) {
       els.budget.setAttribute("data-active", String(route.name === "budget"));
@@ -726,6 +743,7 @@ export function createApp(options = {}) {
     if (route.name === "draft") return draftView();
     if (route.name === "budget") return budgetView();
     if (route.name === "needs") return needsView();
+    if (route.name === "build") return buildScreen();
     return homeView();
   }
 
@@ -1210,7 +1228,99 @@ export function createApp(options = {}) {
     };
   }
 
+  // ---- build: stages, milestones, approvals and instructions ---------------------------------
+
+  function stateTag(state) {
+    return h("span", { class: `bstate bstate-${state}` }, BUILD_STATE_LABELS[state] ?? state);
+  }
+
+  /** One button that sends a command and stays disabled until the answer is in. */
+  function actionButton(label, aria, send, extra = "") {
+    const button = h("button", { type: "button", class: `btn ${extra}`.trim(), "aria-label": aria }, label);
+    button.addEventListener("click", () => {
+      button.disabled = true;
+      void send().then((result) => {
+        if (!result?.ok) button.disabled = false;
+      }).catch(() => {
+        button.disabled = false;
+      });
+    });
+    return button;
+  }
+
+  function stageItem(stage) {
+    const name = STAGE_LABELS[stage.name] ?? stage.name;
+    const parts = [h("span", { class: "build-name" }, name), stateTag(stage.state)];
+    if (stage.detail) parts.push(h("p", { class: "build-note" }, stage.detail));
+    if (stage.url) parts.push(h("a", { class: "build-link", href: stage.url, target: "_blank", rel: "noopener noreferrer" }, stage.url));
+    if (stage.waiting) {
+      parts.push(
+        h(
+          "div",
+          { class: "build-actions" },
+          actionButton("Approve", `Approve ${name}`, () => store.answerStage(stage.name, "approve"), "btn-primary"),
+          actionButton("Reject", `Reject ${name}`, () => store.answerStage(stage.name, "reject")),
+        ),
+      );
+    }
+    return h("li", { class: stage.waiting ? "build-item is-waiting" : "build-item" }, ...parts);
+  }
+
+  function milestoneItem(milestone, current) {
+    const parts = [h("span", { class: "build-id" }, milestone.label), h("span", { class: "build-name" }, milestone.title || milestone.label), stateTag(milestone.state)];
+    if (milestone.reason) parts.push(h("p", { class: "build-note" }, milestone.reason));
+    const actions = [];
+    if (milestone.state !== "done" && milestone.state !== "skipped") {
+      actions.push(actionButton("Skip", `Skip ${milestone.label}`, () => store.sendInstruction("skip", milestone.label)));
+    }
+    if (milestone.state === "needs_you" || milestone.state === "parked" || milestone.state === "skipped") {
+      actions.push(actionButton("Retry", `Retry ${milestone.label}`, () => store.sendInstruction("retry", milestone.label)));
+    }
+    if (actions.length > 0) parts.push(h("div", { class: "build-actions" }, ...actions));
+    return h("li", { class: current ? "build-item is-current" : "build-item" }, ...parts);
+  }
+
+  function buildScreen() {
+    const changed = createDiff();
+    const host = h("div", { class: "build", role: "region", "aria-label": "Build progress", "aria-live": "polite", "aria-relevant": "additions" });
+    const el = h("div", { class: "scroller" }, h("div", { class: "column" }, h("h1", { class: "page-title" }, "Build"), host));
+    return {
+      el,
+      update() {
+        const session = store.budgetSession();
+        const info = deriveBuild(session ? (state.events[session.id] ?? []) : []);
+        const sig = [session?.id, session?.tokens_used, session?.budget_tokens, info];
+        if (!changed("build", sig)) return;
+        if (!session || !info.isBuild) {
+          host.replaceChildren(h("p", { class: "muted" }, session ? "This session is not a build." : "No build yet."));
+          return;
+        }
+        const summary = h(
+          "div",
+          { class: "build-summary" },
+          h("span", null, `Current: ${info.current ? `${info.current.label} ${info.current.title}` : "none"}`),
+          h("span", null, tokensLine(session)),
+          info.paused ? h("span", null, "Paused") : null,
+        );
+        const controls = h(
+          "div",
+          { class: "build-controls" },
+          actionButton("Pause", "Pause the build", () => store.sendInstruction("pause")),
+          actionButton("Resume", "Resume the build", () => store.sendInstruction("resume")),
+        );
+        host.replaceChildren(
+          summary,
+          controls,
+          h("section", { class: "build-section", "aria-label": "Stages" }, h("h2", { class: "card-heading" }, "Stages"), h("ul", { class: "build-list" }, ...info.stages.map((s) => stageItem(s)))),
+          h("section", { class: "build-section", "aria-label": "Milestones" }, h("h2", { class: "card-heading" }, "Milestones"), h("ul", { class: "build-list" }, ...info.milestones.map((m) => milestoneItem(m, m.id === info.current?.id)))),
+        );
+      },
+    };
+  }
+
   function describeCommand(command) {
+    if (command.type === "instruction") return `Instruction: ${command.payload?.text ?? ""}`;
+    if (command.type === "approve" || command.type === "reject") return `${command.type === "approve" ? "Approve" : "Reject"} ${command.payload?.stage ?? "a stage"}`;
     if (command.type === "topup") return `Top-up of ${formatTokens(command.payload?.tokens)} tokens`;
     if (command.type === "stop") return "Stop the night";
     return "New prompt";

@@ -26,7 +26,7 @@ interface Cursor {
 }
 
 interface CloudEvent {
-  kind: "step" | "outcome" | "note" | "budget" | "system" | "escalation" | "escalation-done";
+  kind: "step" | "outcome" | "note" | "budget" | "system" | "escalation" | "escalation-done" | "build";
   taskId?: string;
   text: string;
 }
@@ -73,6 +73,83 @@ function cappedTokens(detail: string): number | null {
   return applied ? Number(applied[1]) : null;
 }
 
+const BUILD_STAGES = ["supabase", "render", "vercel", "smoke"];
+const DEPLOY_PREFIX = "deploy:";
+const STAGE_STATE: Record<string, string> = { done: "done", needs_you: "needs_you", skipped: "skipped", rolled_back: "needs_you" };
+const STAGE_DETAIL_MAX = 120;
+const STAGE_URL_MAX = 200;
+const MILESTONE_TITLE_MAX = 80;
+
+interface StageRecord {
+  status?: unknown;
+  url?: unknown;
+  detail?: unknown;
+}
+
+/** A `build` row: JSON the Build screen folds into its stage and milestone lists. Every body of one type has the same keys. */
+function buildEvent(body: Record<string, unknown>, taskId?: string): CloudEvent {
+  const event: CloudEvent = { kind: "build", text: JSON.stringify(body) };
+  if (taskId !== undefined) event.taskId = taskId;
+  return event;
+}
+
+function stageEvent(stage: string, state: string, url = "", detail = ""): CloudEvent {
+  return buildEvent({ type: "stage", stage, state, url: cleanText(url, STAGE_URL_MAX), detail: cleanText(detail, STAGE_DETAIL_MAX) });
+}
+
+function textOf(value: unknown): string {
+  return typeof value === "string" ? value : "";
+}
+
+/** The row for a deploy stage that just reached `record`, or "wait" while the record is still being written. */
+function stageRecorded(event: LedgerEvent, night: Night, ledger: Ledger, task: string, stage: string): CloudEvent[] | "wait" {
+  const record = ledger.step<StageRecord>(night.id, task, "record");
+  if (!record) return ledger.eventsAfter(event.id, 1).length === 0 ? "wait" : [stageEvent(stage, "running")];
+  const state = STAGE_STATE[textOf(record.status)] ?? "needs_you";
+  return [stageEvent(stage, state, textOf(record.url), textOf(record.detail))];
+}
+
+/**
+ * Build-screen rows for a ledger event, or `undefined` when the event is not one of them. Stage rows come from the
+ * `deploy:<stage>` steps, milestone rows from the night's own tasks, approvals from the deploy's approval events.
+ */
+function describeBuild(event: LedgerEvent, night: Night, ledger: Ledger): CloudEvent[] | "wait" | null | undefined {
+  const milestones = night.tasks.filter((t) => t.kind === "build-milestone");
+  const [first = "", second = ""] = event.detail.split(" ");
+  if (event.kind === "step.start" && first.startsWith(DEPLOY_PREFIX)) {
+    const stage = first.slice(DEPLOY_PREFIX.length);
+    if (!BUILD_STAGES.includes(stage)) return null;
+    return second === "record" ? stageRecorded(event, night, ledger, first, stage) : [stageEvent(stage, "running")];
+  }
+  if (event.kind === "approval-request" || event.kind === "approval-done") {
+    const stage = cleanText(first, 40);
+    if (!STAGE_PATTERN.test(stage)) return null;
+    const state = event.kind === "approval-request" ? "waiting" : cleanText(second, 20) || "timeout";
+    return [buildEvent({ type: "approval", stage, state })];
+  }
+  if (milestones.length === 0) return undefined;
+  switch (event.kind) {
+    case "night.start":
+      return [
+        { kind: "system", text: `Night started with ${night.tasks.length} tasks` },
+        ...milestones.map((t) => buildEvent({ type: "milestone", state: "pending", title: cleanText(t.title, MILESTONE_TITLE_MAX) }, t.id)),
+        ...BUILD_STAGES.map((stage) => stageEvent(stage, "pending")),
+      ];
+    case "skipped":
+    case "parked": {
+      const id = event.detail.split(":")[0] ?? "";
+      const found = milestones.find((t) => t.id === id);
+      if (!found) return null;
+      return [buildEvent({ type: "milestone", state: event.kind, title: cleanText(found.title, MILESTONE_TITLE_MAX) }, id)];
+    }
+    case "paused":
+    case "unpaused":
+      return [buildEvent({ type: "control", paused: event.kind === "paused" })];
+    default:
+      return undefined;
+  }
+}
+
 /** What a ledger event looks like in the app, `null` to leave it out, or "wait" when it is not ready to send. */
 function describe(
   event: LedgerEvent,
@@ -80,8 +157,10 @@ function describe(
   ledger: Ledger,
   nightStatus: string,
   waitMinutes: number,
-): CloudEvent | null | "wait" {
+): CloudEvent | CloudEvent[] | null | "wait" {
   const title = (id: string): string => cleanText(night.tasks.find((t) => t.id === id)?.title ?? id, 80);
+  const built = describeBuild(event, night, ledger);
+  if (built !== undefined) return built;
   switch (event.kind) {
     case "step.start": {
       const [taskId = "", step = ""] = event.detail.split(" ");
@@ -340,8 +419,10 @@ export class CloudBridge {
         if (line === "wait") break;
         last = event.id;
         if (!line) continue;
-        const row: Row = { session_id: sessionId, ts: event.at, kind: line.kind, task_id: line.taskId ?? null, text: line.kind.startsWith("escalation") ? line.text : cleanText(line.text, EVENT_TEXT_MAX) };
-        rows.push(row);
+        for (const one of Array.isArray(line) ? line : [line]) {
+          const structured = one.kind.startsWith("escalation") || one.kind === "build";
+          rows.push({ session_id: sessionId, ts: event.at, kind: one.kind, task_id: one.taskId ?? null, text: structured ? one.text : cleanText(one.text, EVENT_TEXT_MAX) });
+        }
       }
       if (rows.length > 0) await this.options.client.insert("events", rows);
       if (last !== cursor.lastEventId) {
